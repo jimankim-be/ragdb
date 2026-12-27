@@ -27,6 +27,8 @@
     "fixtures": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/gen-fixtures.ts",
     "fixtures:check": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/gen-fixtures.ts --check",
     "fixtures:bulk": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/gen-fixtures.ts --bulk",
+    "guide": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/guide.ts",
+    "guide:check": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/guide.ts --check",
     "e2e": "vitest run --config e2e/vitest.config.ts",
     "eval:search": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/eval-search.ts",
     "measure:scale": "node --experimental-strip-types --disable-warning=ExperimentalWarning e2e/measure-scale.ts",

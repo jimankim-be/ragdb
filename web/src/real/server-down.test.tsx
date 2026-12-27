@@ -37,8 +37,8 @@ describe('서버에 닿지 못할 때', () => {
     const notice = await page.findByTestId('server-down')
     expect(notice).toHaveTextContent('이 PC의 서버에 닿지 못했습니다.')
     expect(notice).toHaveTextContent('npm run serve:web')
-    if (notJson) expect(notice).toHaveTextContent('화면을 npm run dev:real 로 띄웠는지 확인해 주세요.')
-    else expect(notice).not.toHaveTextContent('npm run dev:real')
+    if (notJson) expect(notice).toHaveTextContent('화면을 npm run dev 로 띄웠는지 확인해 주세요.')
+    else expect(notice).not.toHaveTextContent('npm run dev')
 
     expect(page.getByTestId('real-connection')).toHaveTextContent('서버에 닿지 못했습니다')
     const view = await page.findByTestId('real-home')

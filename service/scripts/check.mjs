@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 점검 — 한 번에: 형식 검사 → 린트 → 시험 자료 대조 → 시험 → 시간을 재는 시험 → 명령줄 도구 실제 실행.
+ * 점검 — 한 번에: 형식 검사 → 린트 → 시험 자료 대조 → 문서 대조 → 시험 → 시간을 재는 시험 → 명령줄 도구 실제 실행.
  *
  *     npm run check                    전체
  *     npm run check:pkg -- ingest      꾸러미 하나만(형식 검사 · 린트 · 그 꾸러미의 시험)
@@ -77,6 +77,7 @@ if (pkgAt >= 0) {
   step('형식 검사', [bin.tsc, '-p', 'tsconfig.json'])
   step('린트', [bin.oxlint])
   step('시험 자료 대조', [...STRIP, join('scripts', 'gen-fixtures.ts'), '--check'])
+  step('문서 대조(guide/ 의 생성물과 문서가 가리키는 자리)', [...STRIP, join('scripts', 'guide.ts'), '--check'])
   // 시간을 재는 시험(*-scale.test.ts)은 다른 시험과 CPU 를 다투지 않게 따로, 한 파일씩 돌립니다. 기준은 같습니다.
   step('시험', [bin.vitest, 'run', '--exclude', '**/*-scale.test.ts'])
   step('시간을 재는 시험', [bin.vitest, 'run', 'scale.test.ts', '--no-file-parallelism'])

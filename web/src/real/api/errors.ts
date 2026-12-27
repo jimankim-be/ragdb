@@ -28,7 +28,7 @@ export function isServerDown(error: unknown): boolean {
 
 export const SERVER_DOWN_TEXT =
   '이 PC의 서버에 닿지 못했습니다. service 폴더에서 npm run serve:web 으로 서버를 띄운 뒤 다시 시도해 주세요.'
-export const NOT_JSON_TEXT = '화면을 npm run dev:real 로 띄웠는지 확인해 주세요.'
+export const NOT_JSON_TEXT = '화면을 npm run dev 로 띄웠는지 확인해 주세요.'
 export const FORBIDDEN_HINT =
   '서버가 이 화면의 요청을 받지 않았습니다. 서버를 npm run serve:web 으로 띄웠는지 확인해 주세요.'
 

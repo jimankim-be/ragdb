@@ -70,7 +70,7 @@
 
 자료는 목록에 한 번만 등록하고, 카테고리와 프로젝트는 그 자료를 가리킵니다. 그래서 파일을 복사하지 않고도 한 문서를 여러 프로젝트에 넣을 수 있습니다. 질문에 답하는 것은 사용자의 LLM이고, 이 프로그램은 LLM이 읽을 자료를 준비합니다.
 
-코드 구조는 [service](service/README.md)와 [web](web/README.md)의 README에 있습니다.
+넣기부터 디스크 정리까지 업무 단위로 나눈 그림은 [업무 흐름](docs/workflows/README.md)에 있습니다. 코드 구조는 [service](service/README.md)와 [web](web/README.md)의 README에 있습니다.
 
 ## 빠른 시작
 
@@ -190,6 +190,11 @@ node bin/ragdb.mjs export-index --out D:\index   # LLM용 Markdown 색인 내보
 |---|---|
 | [`service`](service/README.md) | 서버, 명령줄, MCP (Node.js, Fastify, SQLite) |
 | [`web`](web/README.md) | 화면 (React, Vite, Tailwind CSS) |
+| [`guide`](guide/index.md) | 구조, 흐름, API, 표, 용어, 코드 컨벤션 문서와 문서별 코드 위치 |
+| [`docs/workflows`](docs/workflows/README.md) | 업무 단위로 나눈 흐름 그림 |
+| [`.claude`](.claude) | 자주 하는 일의 스킬과 에이전트 역할 |
+
+LLM으로 코드를 읽거나 고칠 때는 [`CLAUDE.md`](CLAUDE.md)부터 읽게 합니다. 이 저장소도 프로젝트 공간과 같은 구조(지도, 문서, 코드 위치, 스킬)로 되어 있습니다. API 목록, 표 목록, 문서별 코드 위치는 코드에서 만들며, `service`에서 `npm run guide`로 다시 만듭니다.
 
 변경한 뒤에는 `web`과 `service`에서 각각 검사를 돌립니다. `service`는 처음 한 번 `npm run fixtures`로 시험 자료를 만듭니다.
 
