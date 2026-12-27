@@ -1,0 +1,272 @@
+{
+  "note": "형식 파일에 없는 제품 정의 값입니다. web 에 같은 경로의 파일이 있으면 packages/contract/scripts/snapshot-definitions.ts 가 거기서 뜨고, 없으면 이 파일이 원본입니다.",
+  "files": {
+    "mocks/data/world/datasets.ts": {
+      "READINESS_CHECKS": [
+        {
+          "no": 1,
+          "title": "모든 자료의 본문을 읽어 냈다(읽기 실패 0, 문자 인식 품질 기준 이상)",
+          "shortTitle": "본문 읽기",
+          "required": true,
+          "capability": "none",
+          "methodText": "없음"
+        },
+        {
+          "no": 2,
+          "title": "모든 자료에 필수 메타데이터(제목, 날짜, 출처, 유형, 카테고리)가 있다",
+          "shortTitle": "필수 메타데이터",
+          "required": true,
+          "capability": "none",
+          "methodText": "없음"
+        },
+        {
+          "no": 3,
+          "title": "완전 중복·거의 중복이 접혀 있고, 버전 사슬마다 정본이 정해졌다",
+          "shortTitle": "중복과 정본",
+          "required": true,
+          "capability": "none",
+          "methodText": "없음"
+        },
+        {
+          "no": 4,
+          "title": "민감정보 검사를 거쳤고 미처리 건이 없다",
+          "shortTitle": "민감정보",
+          "required": true,
+          "capability": "none",
+          "methodText": "없음"
+        },
+        {
+          "no": 5,
+          "title": "포함된 카테고리가 모두 '확정'이고, 반드시 묻는 질문이 남아 있지 않으며, 사람이 확인하지 않은 가정의 비율이 기준 이하다",
+          "shortTitle": "카테고리 확정과 가정",
+          "required": true,
+          "capability": "none",
+          "methodText": "없음"
+        },
+        {
+          "no": 6,
+          "title": "조각이 만들어졌고 크기 분포가 기준 안이다(너무 짧거나 긴 조각 비율)",
+          "shortTitle": "조각",
+          "required": true,
+          "capability": "none",
+          "methodText": "없음"
+        },
+        {
+          "no": 7,
+          "title": "모든 조각이 출처(자료 ID, 원본 위치, 쪽·줄 범위)를 달고 있다",
+          "shortTitle": "조각의 출처",
+          "required": true,
+          "capability": "none",
+          "methodText": "없음"
+        },
+        {
+          "no": 8,
+          "title": ".md 색인이 최신이고 끊어진 링크·실리지 않은 자료가 없다",
+          "shortTitle": ".md 색인",
+          "required": true,
+          "capability": "none",
+          "methodText": "없음"
+        },
+        {
+          "no": 9,
+          "title": "데이터세트 설명서가 있다(범위, 기간, 구성, 한계)",
+          "shortTitle": "설명서",
+          "required": true,
+          "capability": "none",
+          "methodText": "없음(틀) / LLM(문장)"
+        },
+        {
+          "no": 10,
+          "title": "자료별 한 줄 요약이 뽑아낸 요약 이상으로 채워져 있다",
+          "shortTitle": "요약",
+          "required": false,
+          "capability": "none",
+          "methodText": "없음"
+        },
+        {
+          "no": 11,
+          "title": "시험 질문 10개 이상으로 검색 시험을 했고 적중률이 기준 이상이다",
+          "shortTitle": "검색 시험",
+          "required": false,
+          "capability": "local",
+          "methodText": "로컬(검색) / LLM(질문 생성)"
+        },
+        {
+          "no": 12,
+          "title": "벡터가 만들어져 있거나, 카드 문장·조각이 벡터화 가능한 형태로 실려 있다",
+          "shortTitle": "벡터화 준비",
+          "required": false,
+          "capability": "none",
+          "methodText": "없음 / 로컬"
+        }
+      ],
+      "PORTAL_QUESTIONS": [
+        {
+          "no": 1,
+          "question": "누가 이 RAG에 물어보나요?",
+          "options": [
+            {
+              "id": "me",
+              "label": "나만"
+            },
+            {
+              "id": "team",
+              "label": "우리 팀"
+            },
+            {
+              "id": "outside",
+              "label": "외부 사람도"
+            }
+          ],
+          "decides": "민감 값 가림, 포함할 수 있는 카테고리, 권한",
+          "defaultOptionId": "me",
+          "why": "자료만 봐서는 알 수 없고, 답에 따라 가림 처리 여부가 달라져서 묻습니다."
+        },
+        {
+          "no": 2,
+          "question": "주로 무엇을 얻고 싶나요?",
+          "options": [
+            {
+              "id": "facts",
+              "label": "사실 찾기"
+            },
+            {
+              "id": "history",
+              "label": "경과 정리"
+            }
+          ],
+          "decides": "자르는 방식, 요약·맥락 문장의 필요 여부, 시험 질문의 종류",
+          "defaultOptionId": "facts",
+          "why": "자료에서 나온 쓸 곳 가운데 무엇을 중심에 둘지에 따라 조각과 요약의 기본값이 달라집니다."
+        },
+        {
+          "no": 3,
+          "question": "답이 얼마나 최신이어야 하나요?",
+          "options": [
+            {
+              "id": "snapshot",
+              "label": "지금 시점으로 충분"
+            },
+            {
+              "id": "live",
+              "label": "새 자료가 오면 반영"
+            }
+          ],
+          "decides": "고정된 판을 내보낼지, 수집 경로를 주기적으로 받아 자동으로 갱신할지",
+          "defaultOptionId": "snapshot",
+          "why": "자료가 계속 들어오는지는 알 수 있지만, 그것이 답에 바로 반영돼야 하는지는 알 수 없어서 묻습니다."
+        },
+        {
+          "no": 4,
+          "question": "자료가 어디까지 나가도 되나요?",
+          "options": [
+            {
+              "id": "local",
+              "label": "내 컴퓨터 안에서만"
+            },
+            {
+              "id": "my-llm",
+              "label": "내가 연결한 LLM까지"
+            },
+            {
+              "id": "external",
+              "label": "외부 저장 서비스까지"
+            }
+          ],
+          "decides": "임베딩을 내 컴퓨터에서 할지, LLM 요약을 쓸지, 내보낼 수 있는 길",
+          "defaultOptionId": "my-llm",
+          "why": "자료를 밖으로 보내는 일은 승인이 있어야 해서 묻습니다."
+        },
+        {
+          "no": 5,
+          "question": "어디에서 쓸 건가요?",
+          "options": [
+            {
+              "id": "claude",
+              "label": "내 Claude"
+            },
+            {
+              "id": "chatgpt",
+              "label": "내 ChatGPT"
+            },
+            {
+              "id": "own-app",
+              "label": "직접 만드는 프로그램"
+            },
+            {
+              "id": "unknown",
+              "label": "아직 모름"
+            }
+          ],
+          "decides": "꾸러미의 구성, 안내 파일 형식, MCP 연결 안내",
+          "defaultOptionId": "unknown",
+          "why": "쓰는 곳에 따라 꾸러미에 넣을 것과 안내가 달라집니다."
+        }
+      ]
+    },
+    "mocks/data/world/members.ts": {
+      "ROLE_PERMISSIONS": [
+        {
+          "key": "upload",
+          "label": "올리기",
+          "allowed": {
+            "owner": true,
+            "admin": true,
+            "uploader": true,
+            "viewer": false
+          }
+        },
+        {
+          "key": "manage-own",
+          "label": "자기 자료 관리",
+          "allowed": {
+            "owner": true,
+            "admin": true,
+            "uploader": true,
+            "viewer": false
+          }
+        },
+        {
+          "key": "reclassify-shared",
+          "label": "공유 구역 분류 바꾸기",
+          "allowed": {
+            "owner": true,
+            "admin": true,
+            "uploader": false,
+            "viewer": false
+          }
+        },
+        {
+          "key": "answer-questions",
+          "label": "질문함 답하기",
+          "allowed": {
+            "owner": true,
+            "admin": true,
+            "uploader": true,
+            "viewer": false
+          }
+        },
+        {
+          "key": "datasets",
+          "label": "데이터세트 만들기·내보내기",
+          "allowed": {
+            "owner": true,
+            "admin": true,
+            "uploader": false,
+            "viewer": false
+          }
+        },
+        {
+          "key": "members",
+          "label": "구성원 관리",
+          "allowed": {
+            "owner": true,
+            "admin": false,
+            "uploader": false,
+            "viewer": false
+          }
+        }
+      ]
+    }
+  }
+}

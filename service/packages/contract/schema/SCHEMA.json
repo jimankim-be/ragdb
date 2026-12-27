@@ -1,0 +1,264 @@
+{
+  "note": "이 폴더는 packages/contract/scripts/gen-schema.ts 가 화면 형식에서 만든 JSON Schema 입니다. 손으로 고치지 않습니다.",
+  "generatedAt": "2026-12-27T17:14:41.582Z",
+  "generator": {
+    "name": "ts-json-schema-generator",
+    "version": "3.0.0",
+    "options": [
+      "--no-type-check",
+      "--jsDoc",
+      "none",
+      "--expose",
+      "export"
+    ]
+  },
+  "source": "packages/contract/web-snapshot",
+  "snapshotTakenAt": "2026-12-27T17:14:37.645Z",
+  "files": [
+    {
+      "path": "model/activity.ts",
+      "sha256": "853ee7594ae857117e8fc76e721be0a6c11769dd14b1ad12b65fde8fb7328f7d",
+      "bytes": 3659,
+      "role": "typechecked"
+    },
+    {
+      "path": "model/category.ts",
+      "sha256": "475a177f611af4b1b1bc3c6b0cad865bd2a02298adaf25671bd1bf45f556c8bb",
+      "bytes": 5343,
+      "role": "typechecked"
+    },
+    {
+      "path": "model/common.ts",
+      "sha256": "2881bf0517e9276771a3d202a2ca99cfa05531aed724ad35d70d09ce8462aa71",
+      "bytes": 2087,
+      "role": "typechecked"
+    },
+    {
+      "path": "model/coordinator.ts",
+      "sha256": "4943e576f905150f1087461ef6b1d262483e052b2b474cd23ab84110d2353b4b",
+      "bytes": 15694,
+      "role": "typechecked"
+    },
+    {
+      "path": "model/dataset.ts",
+      "sha256": "e9450fd6657ba3dd307522bf963dc67f3085d06c2af3103af3b22292cd13fd0b",
+      "bytes": 10281,
+      "role": "typechecked"
+    },
+    {
+      "path": "model/dialogue.ts",
+      "sha256": "6dbed11d8bf7360daa1c6b1f372bf1038769837a72ed2ecba9838071b1f48f44",
+      "bytes": 6129,
+      "role": "typechecked"
+    },
+    {
+      "path": "model/ids.ts",
+      "sha256": "ea7dd2d5e267c87389f759cf73887a987a1acca37cfefbba5dd8483adc89d0a9",
+      "bytes": 5081,
+      "role": "typechecked"
+    },
+    {
+      "path": "model/index.ts",
+      "sha256": "a2fcce492d025f27294173ad2a8a37d15b5f90769ade2ada52eee1fbd1cd5315",
+      "bytes": 410,
+      "role": "typechecked"
+    },
+    {
+      "path": "model/item.ts",
+      "sha256": "b64c55313f5666a9ff58fc36c3a8e20d1715e5a6fa1f03e07156a4d6d30819a9",
+      "bytes": 21288,
+      "role": "typechecked"
+    },
+    {
+      "path": "model/llm.ts",
+      "sha256": "ca4d165aa3df2e07a41632a81f55aae5289f8f11e11314dde6bb3d59b8cc8a0f",
+      "bytes": 9659,
+      "role": "typechecked"
+    },
+    {
+      "path": "model/scene.ts",
+      "sha256": "5712ffc9d12a789913fbdd81c0544b669f7e14ffdf67d7fb01d0338770a6cc4d",
+      "bytes": 5370,
+      "role": "typechecked"
+    },
+    {
+      "path": "model/source.ts",
+      "sha256": "7d40178fb53cf5357ae420381153767506148e09a0c01311fd821f11f92b6332",
+      "bytes": 7003,
+      "role": "typechecked"
+    },
+    {
+      "path": "model/world.ts",
+      "sha256": "20c916077f2d202c6d05ca692e2637a1c988f1f84ab6067a5d3f842c73c0d85c",
+      "bytes": 2977,
+      "role": "typechecked"
+    },
+    {
+      "path": "demo/state.ts",
+      "sha256": "29cb7fd5085e33afd50121cab3c04819e9d341527589e90085ca6e46c551f717",
+      "bytes": 3074,
+      "role": "typechecked"
+    },
+    {
+      "path": "api/activity.ts",
+      "sha256": "f7f27d7f4558c7350488c9ab70b8db046d2fd8d4a436d5a844d057c350e96bbe",
+      "bytes": 1183,
+      "role": "reference"
+    },
+    {
+      "path": "api/answers.ts",
+      "sha256": "85c69b438ebe1cbb31af7cf64d71d9e34b983fa56ecf6a41feacc6863ad2c6c2",
+      "bytes": 2265,
+      "role": "reference"
+    },
+    {
+      "path": "api/categories.ts",
+      "sha256": "02609bfad666572618870b62544190f18ad9303c6a6675d1fab23de8076e7912",
+      "bytes": 2818,
+      "role": "reference"
+    },
+    {
+      "path": "api/client.ts",
+      "sha256": "0afd858c7a193673a33b1c5a1d5ff530c2702e848433d3185a794a2ce0216252",
+      "bytes": 3366,
+      "role": "reference"
+    },
+    {
+      "path": "api/coordinator.ts",
+      "sha256": "d1b79d9f082ffd45eea2cd3fb9f8d1eccbb4f3f4bd594fb4da290950ed4858f8",
+      "bytes": 4238,
+      "role": "reference"
+    },
+    {
+      "path": "api/datasets.ts",
+      "sha256": "11eb6cad3ff32afa00d0e853e42dbeff9a9721f8f545f7017151bbe5cfd1ef66",
+      "bytes": 3486,
+      "role": "reference"
+    },
+    {
+      "path": "api/directory.ts",
+      "sha256": "cebee4ac6e44773c20ab377b5a540cbc1844b1abbd96e922fedc98741d205de3",
+      "bytes": 1523,
+      "role": "reference"
+    },
+    {
+      "path": "api/home.ts",
+      "sha256": "c9135fe9b6fbc9562d74db67d63697a87024bc74ea1810bb93d8a8573ccd2c6e",
+      "bytes": 3129,
+      "role": "reference"
+    },
+    {
+      "path": "api/items.ts",
+      "sha256": "1cd3a2819b01c373955b9aa636b4d97a2d1cc0d8d87d7241fd3ded2d7be224b1",
+      "bytes": 5172,
+      "role": "reference"
+    },
+    {
+      "path": "api/llm.ts",
+      "sha256": "8c838f31bd34a35b7873de00c164381d1161269b7f53dca86aaefc94f9cdca18",
+      "bytes": 3872,
+      "role": "reference"
+    },
+    {
+      "path": "api/members.ts",
+      "sha256": "a2504616358bc49daf7daff78bbc19ec96efb46ee3e4bdb9550e0bb4c028c782",
+      "bytes": 797,
+      "role": "reference"
+    },
+    {
+      "path": "api/mutation.ts",
+      "sha256": "293ac4632ff51ec43e0de99c06fd09afa208ea587acbad2cb62958ca6f450999",
+      "bytes": 843,
+      "role": "reference"
+    },
+    {
+      "path": "api/query.ts",
+      "sha256": "75cd7a5532e420edd6a71f6905a5d8b96e5422f355dc16592b9e776175401339",
+      "bytes": 638,
+      "role": "reference"
+    },
+    {
+      "path": "api/settings.ts",
+      "sha256": "57cb9ac07c143361316dea9b3fe08fbf32a4e2af218b7be2fb2e80501eb2f71e",
+      "bytes": 1428,
+      "role": "reference"
+    },
+    {
+      "path": "api/sources.ts",
+      "sha256": "0ad077350eb7ebad6e5c4774b4275bc4fbc761406aab9218afdf66aa9afc7114",
+      "bytes": 2867,
+      "role": "reference"
+    },
+    {
+      "path": "api/summary.ts",
+      "sha256": "b1336b7bcf3924703540f28ffcd0f765cd59ec010efe5cc3da167795456698ec",
+      "bytes": 1528,
+      "role": "reference"
+    }
+  ],
+  "roots": [
+    "ActivityList",
+    "AnswerRequest",
+    "AnswerResult",
+    "AssumptionList",
+    "Batch",
+    "BatchList",
+    "CategoryDetail",
+    "CategoryTree",
+    "DatasetDetail",
+    "DatasetList",
+    "DialogueList",
+    "DialogueScript",
+    "Directory",
+    "DuplicatesResponse",
+    "HomeOverview",
+    "ItemDetail",
+    "ItemListResponse",
+    "LlmStatus",
+    "MemberList",
+    "Outbox",
+    "QuestionInbox",
+    "ReadinessResponse",
+    "Rulebook",
+    "Settings",
+    "SourceDetail",
+    "SourceList",
+    "SuggestionList",
+    "Summary"
+  ],
+  "missingRoots": [],
+  "renamed": [
+    {
+      "name": "ItemFacets",
+      "file": "api/items.ts",
+      "as": "ItemFacets__api_items",
+      "keptBy": "model/item.ts"
+    }
+  ],
+  "idPatterns": {
+    "ItemId": "^itm_",
+    "PersonId": "^per_",
+    "OrgId": "^org_",
+    "MemberId": "^mem_",
+    "WorkProjectId": "^wp_",
+    "RepoId": "^repo_",
+    "SourceId": "^src_",
+    "BatchId": "^bat_",
+    "CategoryId": "^cat_",
+    "CategoryGroupId": "^grp_",
+    "DatasetId": "^ds_",
+    "BuildId": "^ds_.*@v-?[0-9]+(?:\\.[0-9]+)?$",
+    "RuleId": "^rule_",
+    "AssumptionId": "^asm_",
+    "QuestionId": "^q_",
+    "SuggestionId": "^sug_",
+    "OutboxRequestId": "^out_",
+    "LlmConnectionId": "^llm_",
+    "ActivityId": "^act_",
+    "DuplicateGroupId": "^dup_",
+    "VersionChainId": "^vc_",
+    "DialogueId": "^dlg_"
+  },
+  "definitionCount": 224,
+  "schemaSha256": "5e888a65021532e589da9dd218076628a5cda369625b5057187404e4233c8260"
+}

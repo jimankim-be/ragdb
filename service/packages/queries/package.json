@@ -1,0 +1,19 @@
+{
+  "name": "@ragdb/queries",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "요약, 홈, 목록, 상세 등 조회 계산",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ragdb/contract": "*",
+    "@ragdb/core": "*",
+    "@ragdb/store": "*",
+    "kysely": "0.29.10"
+  },
+  "devDependencies": {
+    "@ragdb/testkit": "*"
+  }
+}

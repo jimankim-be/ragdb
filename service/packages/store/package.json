@@ -1,0 +1,10 @@
+{
+  "name": "@ragdb/store",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "장부(workspace.db) 열기, 표 형식, 이주, 첫 실행 씨앗, 쓰기 트랜잭션 도우미, 시험 도우미",
+  "exports": { ".": "./src/index.ts", "./testing": "./src/testing.ts" },
+  "dependencies": { "@ragdb/contract": "*", "@ragdb/core": "*", "better-sqlite3": "13.2.0", "kysely": "0.29.10" },
+  "devDependencies": {}
+}

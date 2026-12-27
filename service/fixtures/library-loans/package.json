@@ -1,0 +1,7 @@
+{
+  "name": "library-loans",
+  "private": true,
+  "version": "0.1.0",
+  "description": "도서관 대출 관리 시스템(시험 자료)",
+  "type": "module"
+}

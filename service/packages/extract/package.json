@@ -1,0 +1,25 @@
+{
+  "name": "@ragdb/extract",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "형식별 읽기, 글자 집합, 실패 이유, 품질",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ragdb/contract": "*",
+    "@ragdb/core": "*",
+    "@ragdb/store": "*",
+    "fast-xml-parser": "5.12.1",
+    "fflate": "0.8.4",
+    "file-type": "22.4.0",
+    "kysely": "0.29.10",
+    "mammoth": "1.13.1",
+    "pdfjs-dist": "6.5.438",
+    "unpdf": "3.1.0"
+  },
+  "devDependencies": {
+    "@ragdb/testkit": "*"
+  }
+}

@@ -1,0 +1,8510 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "Activity": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "$ref": "#/definitions/ActivityActor"
+        },
+        "at": {
+          "$ref": "#/definitions/IsoDateTime"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "after": {
+                  "type": "string"
+                },
+                "before": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "before",
+                "after"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "$ref": "#/definitions/ActivityId"
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "kind": {
+          "$ref": "#/definitions/ActivityKind"
+        },
+        "outbound": {
+          "type": "boolean"
+        },
+        "refs": {
+          "additionalProperties": false,
+          "properties": {
+            "batchId": {
+              "$ref": "#/definitions/BatchId"
+            },
+            "categoryId": {
+              "$ref": "#/definitions/CategoryId"
+            },
+            "datasetId": {
+              "$ref": "#/definitions/DatasetId"
+            },
+            "itemId": {
+              "$ref": "#/definitions/ItemId"
+            },
+            "requestId": {
+              "$ref": "#/definitions/OutboxRequestId"
+            },
+            "ruleId": {
+              "$ref": "#/definitions/RuleId"
+            }
+          },
+          "type": "object"
+        },
+        "text": {
+          "type": "string"
+        },
+        "undoable": {
+          "type": "boolean"
+        },
+        "undone": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "at",
+        "actor",
+        "kind",
+        "text",
+        "itemCount",
+        "undoable",
+        "undone",
+        "detail",
+        "refs",
+        "outbound"
+      ],
+      "type": "object"
+    },
+    "ActivityActor": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "memberId": {
+              "$ref": "#/definitions/MemberId"
+            },
+            "type": {
+              "const": "member",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "memberId"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "coordinator",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "madeBy": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/MemberId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "ruleId": {
+              "$ref": "#/definitions/RuleId"
+            },
+            "type": {
+              "const": "rule",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "ruleId",
+            "madeBy"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "auto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "memberId": {
+              "$ref": "#/definitions/MemberId"
+            },
+            "type": {
+              "const": "my-llm",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "memberId"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ActivityId": {
+      "type": "string",
+      "pattern": "^act_"
+    },
+    "ActivityKind": {
+      "enum": [
+        "ingest",
+        "classify",
+        "rule-apply",
+        "category",
+        "answer",
+        "edit",
+        "dataset-build",
+        "export",
+        "llm-send",
+        "connect",
+        "view",
+        "share",
+        "settings",
+        "revert"
+      ],
+      "type": "string"
+    },
+    "ActivityList": {
+      "additionalProperties": false,
+      "properties": {
+        "counts": {
+          "additionalProperties": false,
+          "properties": {
+            "all": {
+              "type": "number"
+            },
+            "ingest": {
+              "type": "number"
+            },
+            "llm": {
+              "type": "number"
+            },
+            "outbound": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "all",
+            "ingest",
+            "llm",
+            "outbound"
+          ],
+          "type": "object"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/Activity"
+          },
+          "type": "array"
+        },
+        "tab": {
+          "$ref": "#/definitions/ActivityTab"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "tab",
+        "rows",
+        "total",
+        "counts"
+      ],
+      "type": "object"
+    },
+    "ActivityTab": {
+      "enum": [
+        "all",
+        "ingest",
+        "llm",
+        "outbound"
+      ],
+      "type": "string"
+    },
+    "AnswerRequest": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "optionId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "optionId"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "delegate": {
+              "const": true,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "delegate"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "AnswerResult": {
+      "additionalProperties": false,
+      "properties": {
+        "afterText": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "applied": {
+          "items": {
+            "$ref": "#/definitions/StateEffect"
+          },
+          "type": "array"
+        },
+        "logged": {
+          "items": {
+            "$ref": "#/definitions/Activity"
+          },
+          "type": "array"
+        },
+        "openQuestions": {
+          "type": "number"
+        },
+        "optionId": {
+          "type": "string"
+        },
+        "question": {
+          "$ref": "#/definitions/QuestionCard"
+        }
+      },
+      "required": [
+        "question",
+        "optionId",
+        "afterText",
+        "applied",
+        "logged",
+        "openQuestions"
+      ],
+      "type": "object"
+    },
+    "Assumption": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "type": "string"
+        },
+        "categoryId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CategoryId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decidedBy": {
+          "$ref": "#/definitions/DecidedBy"
+        },
+        "highImpact": {
+          "type": "boolean"
+        },
+        "id": {
+          "$ref": "#/definitions/AssumptionId"
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "madeAt": {
+          "$ref": "#/definitions/IsoDate"
+        },
+        "sampleItemIds": {
+          "items": {
+            "$ref": "#/definitions/ItemId"
+          },
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "accepted",
+            "rejected"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "basis",
+        "decidedBy",
+        "itemCount",
+        "sampleItemIds",
+        "categoryId",
+        "highImpact",
+        "status",
+        "madeAt"
+      ],
+      "type": "object"
+    },
+    "AssumptionId": {
+      "type": "string",
+      "pattern": "^asm_"
+    },
+    "AssumptionList": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "items": {
+            "$ref": "#/definitions/Assumption"
+          },
+          "type": "array"
+        },
+        "totals": {
+          "additionalProperties": false,
+          "properties": {
+            "highImpact": {
+              "type": "number"
+            },
+            "lines": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "lines",
+            "highImpact"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "assumptions",
+        "totals"
+      ],
+      "type": "object"
+    },
+    "AttentionLine": {
+      "additionalProperties": false,
+      "properties": {
+        "goto": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "onlyWhenLlmOn": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "text",
+        "goto",
+        "onlyWhenLlmOn"
+      ],
+      "type": "object"
+    },
+    "Batch": {
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "$ref": "#/definitions/BatchActor"
+        },
+        "finishedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IsoDateTime"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "$ref": "#/definitions/BatchId"
+        },
+        "label": {
+          "type": "string"
+        },
+        "method": {
+          "$ref": "#/definitions/SourceMethod"
+        },
+        "no": {
+          "type": "number"
+        },
+        "receipt": {
+          "$ref": "#/definitions/BatchReceipt"
+        },
+        "sourceId": {
+          "$ref": "#/definitions/SourceId"
+        },
+        "startedAt": {
+          "$ref": "#/definitions/IsoDateTime"
+        },
+        "status": {
+          "$ref": "#/definitions/BatchStatus"
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/BatchVerdict"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "no",
+        "sourceId",
+        "method",
+        "label",
+        "startedAt",
+        "finishedAt",
+        "by",
+        "status",
+        "receipt",
+        "verdict"
+      ],
+      "type": "object"
+    },
+    "BatchActor": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "memberId": {
+              "$ref": "#/definitions/MemberId"
+            },
+            "type": {
+              "const": "member",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "memberId"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "auto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "my-claude",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "BatchId": {
+      "type": "string",
+      "pattern": "^bat_"
+    },
+    "BatchList": {
+      "additionalProperties": false,
+      "properties": {
+        "batches": {
+          "items": {
+            "$ref": "#/definitions/Batch"
+          },
+          "type": "array"
+        },
+        "latestBatchId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/BatchId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "batches",
+        "latestBatchId"
+      ],
+      "type": "object"
+    },
+    "BatchReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "alreadyHad": {
+          "type": "number"
+        },
+        "excluded": {
+          "type": "number"
+        },
+        "excludedLines": {
+          "items": {
+            "$ref": "#/definitions/CountLine"
+          },
+          "type": "array"
+        },
+        "notReceived": {
+          "type": "number"
+        },
+        "notReceivedLines": {
+          "items": {
+            "$ref": "#/definitions/CountLine"
+          },
+          "type": "array"
+        },
+        "readFailed": {
+          "type": "number"
+        },
+        "readFailedLines": {
+          "items": {
+            "$ref": "#/definitions/CountLine%3CReadFailureReason%3E"
+          },
+          "type": "array"
+        },
+        "received": {
+          "type": "number"
+        },
+        "scanned": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "scanned",
+        "notReceived",
+        "notReceivedLines",
+        "received",
+        "alreadyHad",
+        "excluded",
+        "excludedLines",
+        "readFailed",
+        "readFailedLines"
+      ],
+      "type": "object"
+    },
+    "BatchStatus": {
+      "enum": [
+        "receiving",
+        "reading",
+        "classifying",
+        "done",
+        "reverted"
+      ],
+      "type": "string"
+    },
+    "BatchVerdict": {
+      "additionalProperties": false,
+      "properties": {
+        "askedItems": {
+          "type": "number"
+        },
+        "byNeighbors": {
+          "type": "number"
+        },
+        "capability": {
+          "$ref": "#/definitions/Capability"
+        },
+        "classified": {
+          "type": "number"
+        },
+        "classifiedInto": {
+          "type": "number"
+        },
+        "duplicates": {
+          "type": "number"
+        },
+        "excluded": {
+          "type": "number"
+        },
+        "neededLlm": {
+          "type": "number"
+        },
+        "newCandidateItems": {
+          "type": "number"
+        },
+        "newCandidates": {
+          "type": "number"
+        },
+        "questions": {
+          "type": "number"
+        },
+        "readFailed": {
+          "type": "number"
+        },
+        "text": {
+          "$ref": "#/definitions/LlmText"
+        }
+      },
+      "required": [
+        "classified",
+        "classifiedInto",
+        "newCandidateItems",
+        "newCandidates",
+        "duplicates",
+        "askedItems",
+        "questions",
+        "excluded",
+        "readFailed",
+        "byNeighbors",
+        "neededLlm",
+        "text",
+        "capability"
+      ],
+      "type": "object"
+    },
+    "Build": {
+      "additionalProperties": false,
+      "properties": {
+        "builtAt": {
+          "$ref": "#/definitions/IsoDate"
+        },
+        "diff": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "added": {
+                  "type": "number"
+                },
+                "changed": {
+                  "type": "number"
+                },
+                "removed": {
+                  "type": "number"
+                },
+                "removedReason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "added",
+                "removed",
+                "changed",
+                "removedReason"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exportCount": {
+          "type": "number"
+        },
+        "id": {
+          "$ref": "#/definitions/BuildId"
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "readinessPassed": {
+          "type": "number"
+        },
+        "version": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "builtAt",
+        "itemCount",
+        "readinessPassed",
+        "exportCount",
+        "diff"
+      ],
+      "type": "object"
+    },
+    "BuildId": {
+      "type": "string",
+      "pattern": "^ds_.*@v-?[0-9]+(?:\\.[0-9]+)?$"
+    },
+    "ByEmbedding<string>": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "type": "string"
+        },
+        "on": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "on"
+      ],
+      "type": "object"
+    },
+    "ByLlm<string>": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "type": "string"
+        },
+        "on": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "off"
+      ],
+      "type": "object"
+    },
+    "CandidateInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "embedding",
+            "structure"
+          ],
+          "type": "string"
+        },
+        "capability": {
+          "$ref": "#/definitions/Capability"
+        },
+        "clusterNo": {
+          "type": "number"
+        },
+        "frequentWords": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "movesFrom": {
+          "items": {
+            "$ref": "#/definitions/CandidateMove"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "clusterNo",
+        "basis",
+        "capability",
+        "frequentWords",
+        "movesFrom"
+      ],
+      "type": "object"
+    },
+    "CandidateMove": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "number"
+        },
+        "from": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CategoryId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "from",
+        "count"
+      ],
+      "type": "object"
+    },
+    "Capability": {
+      "enum": [
+        "none",
+        "local",
+        "llm"
+      ],
+      "type": "string"
+    },
+    "CardField<(\"ko\"|\"en\"|\"mixed\")>": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "type": "number"
+        },
+        "llmDate": {
+          "$ref": "#/definitions/IsoDate"
+        },
+        "note": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/definitions/FieldOrigin"
+        },
+        "original": {
+          "additionalProperties": false,
+          "properties": {
+            "changedAt": {
+              "$ref": "#/definitions/IsoDate"
+            },
+            "value": {
+              "enum": [
+                "ko",
+                "en",
+                "mixed"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "value",
+            "changedAt"
+          ],
+          "type": "object"
+        },
+        "value": {
+          "enum": [
+            "ko",
+            "en",
+            "mixed"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "origin"
+      ],
+      "type": "object"
+    },
+    "CardField<(CategoryId|null)>": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "type": "number"
+        },
+        "llmDate": {
+          "$ref": "#/definitions/IsoDate"
+        },
+        "note": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/definitions/FieldOrigin"
+        },
+        "original": {
+          "additionalProperties": false,
+          "properties": {
+            "changedAt": {
+              "$ref": "#/definitions/IsoDate"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/CategoryId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "changedAt"
+          ],
+          "type": "object"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CategoryId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "origin"
+      ],
+      "type": "object"
+    },
+    "CardField<(IsoDate|null)>": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "type": "number"
+        },
+        "llmDate": {
+          "$ref": "#/definitions/IsoDate"
+        },
+        "note": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/definitions/FieldOrigin"
+        },
+        "original": {
+          "additionalProperties": false,
+          "properties": {
+            "changedAt": {
+              "$ref": "#/definitions/IsoDate"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/IsoDate"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "changedAt"
+          ],
+          "type": "object"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IsoDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "origin"
+      ],
+      "type": "object"
+    },
+    "CardField<ItemKind>": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "type": "number"
+        },
+        "llmDate": {
+          "$ref": "#/definitions/IsoDate"
+        },
+        "note": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/definitions/FieldOrigin"
+        },
+        "original": {
+          "additionalProperties": false,
+          "properties": {
+            "changedAt": {
+              "$ref": "#/definitions/IsoDate"
+            },
+            "value": {
+              "$ref": "#/definitions/ItemKind"
+            }
+          },
+          "required": [
+            "value",
+            "changedAt"
+          ],
+          "type": "object"
+        },
+        "value": {
+          "$ref": "#/definitions/ItemKind"
+        }
+      },
+      "required": [
+        "value",
+        "origin"
+      ],
+      "type": "object"
+    },
+    "CardField<alias_e20959ad[]>": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "type": "number"
+        },
+        "llmDate": {
+          "$ref": "#/definitions/IsoDate"
+        },
+        "note": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/definitions/FieldOrigin"
+        },
+        "original": {
+          "additionalProperties": false,
+          "properties": {
+            "changedAt": {
+              "$ref": "#/definitions/IsoDate"
+            },
+            "value": {
+              "items": {
+                "$ref": "#/definitions/PartyId"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "value",
+            "changedAt"
+          ],
+          "type": "object"
+        },
+        "value": {
+          "items": {
+            "$ref": "#/definitions/PartyId"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "value",
+        "origin"
+      ],
+      "type": "object"
+    },
+    "CardField<string>": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "type": "number"
+        },
+        "llmDate": {
+          "$ref": "#/definitions/IsoDate"
+        },
+        "note": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/definitions/FieldOrigin"
+        },
+        "original": {
+          "additionalProperties": false,
+          "properties": {
+            "changedAt": {
+              "$ref": "#/definitions/IsoDate"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "value",
+            "changedAt"
+          ],
+          "type": "object"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "origin"
+      ],
+      "type": "object"
+    },
+    "CardField<string[]>": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "type": "number"
+        },
+        "llmDate": {
+          "$ref": "#/definitions/IsoDate"
+        },
+        "note": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/definitions/FieldOrigin"
+        },
+        "original": {
+          "additionalProperties": false,
+          "properties": {
+            "changedAt": {
+              "$ref": "#/definitions/IsoDate"
+            },
+            "value": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "value",
+            "changedAt"
+          ],
+          "type": "object"
+        },
+        "value": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "value",
+        "origin"
+      ],
+      "type": "object"
+    },
+    "CategoryDescription": {
+      "additionalProperties": false,
+      "properties": {
+        "excludes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "includes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "oneLine": {
+          "$ref": "#/definitions/LlmText"
+        },
+        "representativeItemIds": {
+          "items": {
+            "$ref": "#/definitions/ItemId"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "oneLine",
+        "includes",
+        "excludes",
+        "representativeItemIds"
+      ],
+      "type": "object"
+    },
+    "CategoryDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "$ref": "#/definitions/CategoryView"
+        },
+        "sampleRows": {
+          "items": {
+            "$ref": "#/definitions/ItemListRow"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "category",
+        "sampleRows"
+      ],
+      "type": "object"
+    },
+    "CategoryDiagnostics": {
+      "additionalProperties": false,
+      "properties": {
+        "cohesion": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "type": "string"
+        },
+        "outliers": {
+          "type": "number"
+        },
+        "overlaps": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "categoryId": {
+                "$ref": "#/definitions/CategoryId"
+              },
+              "percent": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "categoryId",
+              "percent"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "cohesion",
+        "overlaps",
+        "outliers"
+      ],
+      "type": "object"
+    },
+    "CategoryGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/CategoryGroupId"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "type": "object"
+    },
+    "CategoryGroupId": {
+      "type": "string",
+      "pattern": "^grp_"
+    },
+    "CategoryId": {
+      "type": "string",
+      "pattern": "^cat_"
+    },
+    "CategoryKind": {
+      "enum": [
+        "topic",
+        "repo"
+      ],
+      "type": "string"
+    },
+    "CategoryStage": {
+      "enum": [
+        "candidate",
+        "confirmed"
+      ],
+      "type": "string"
+    },
+    "CategoryTree": {
+      "additionalProperties": false,
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/CategoryView"
+          },
+          "type": "array"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/CategoryGroup"
+          },
+          "type": "array"
+        },
+        "hiddenCandidates": {
+          "type": "number"
+        },
+        "totals": {
+          "additionalProperties": false,
+          "properties": {
+            "candidates": {
+              "type": "number"
+            },
+            "classified": {
+              "type": "number"
+            },
+            "confirmed": {
+              "type": "number"
+            },
+            "repos": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "confirmed",
+            "candidates",
+            "repos",
+            "classified"
+          ],
+          "type": "object"
+        },
+        "unclassified": {
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "type": "number"
+            },
+            "lines": {
+              "items": {
+                "$ref": "#/definitions/CountLine%3CUnclassifiedReason%3E"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "count",
+            "lines"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "groups",
+        "categories",
+        "totals",
+        "unclassified",
+        "hiddenCandidates"
+      ],
+      "type": "object"
+    },
+    "CategoryView": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CandidateInfo"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confirmChecklist": {
+          "$ref": "#/definitions/ConfirmChecklist"
+        },
+        "count": {
+          "type": "number"
+        },
+        "datasetIds": {
+          "items": {
+            "$ref": "#/definitions/DatasetId"
+          },
+          "type": "array"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CategoryDescription"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "diagnostics": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CategoryDiagnostics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "displayPath": {
+          "type": "string"
+        },
+        "groupId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CategoryGroupId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "$ref": "#/definitions/CategoryId"
+        },
+        "kind": {
+          "$ref": "#/definitions/CategoryKind"
+        },
+        "listRows": {
+          "type": "number"
+        },
+        "mockCount": {
+          "type": "number"
+        },
+        "name": {
+          "$ref": "#/definitions/ByLlm%3Cstring%3E"
+        },
+        "neverSend": {
+          "type": "boolean"
+        },
+        "openQuestionIds": {
+          "items": {
+            "$ref": "#/definitions/QuestionId"
+          },
+          "type": "array"
+        },
+        "period": {
+          "$ref": "#/definitions/Period"
+        },
+        "recent7d": {
+          "type": "number"
+        },
+        "repoId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RepoId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "slug": {
+          "type": "string"
+        },
+        "stage": {
+          "$ref": "#/definitions/CategoryStage"
+        },
+        "unverifiedAssumptions": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "candidate",
+        "confirmChecklist",
+        "count",
+        "datasetIds",
+        "description",
+        "diagnostics",
+        "displayName",
+        "displayPath",
+        "groupId",
+        "id",
+        "kind",
+        "listRows",
+        "mockCount",
+        "name",
+        "neverSend",
+        "openQuestionIds",
+        "period",
+        "recent7d",
+        "repoId",
+        "slug",
+        "stage",
+        "unverifiedAssumptions"
+      ],
+      "type": "object"
+    },
+    "ClassificationBasis": {
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "$ref": "#/definitions/DecidedBy"
+        },
+        "llm": {
+          "additionalProperties": false,
+          "properties": {
+            "date": {
+              "$ref": "#/definitions/IsoDate"
+            },
+            "scope": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "date",
+            "scope"
+          ],
+          "type": "object"
+        },
+        "neighbors": {
+          "additionalProperties": false,
+          "properties": {
+            "agree": {
+              "type": "number"
+            },
+            "total": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "total",
+            "agree"
+          ],
+          "type": "object"
+        },
+        "ruleId": {
+          "$ref": "#/definitions/RuleId"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "by",
+        "text"
+      ],
+      "type": "object"
+    },
+    "ClassificationState": {
+      "enum": [
+        "confirmed",
+        "assumed",
+        "asked",
+        "unclassified"
+      ],
+      "type": "string"
+    },
+    "CodeRole": {
+      "enum": [
+        "code",
+        "doc",
+        "config",
+        "test",
+        "asset"
+      ],
+      "type": "string"
+    },
+    "CodeSymbol": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "class",
+            "function",
+            "method",
+            "const"
+          ],
+          "type": "string"
+        },
+        "line": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "line"
+      ],
+      "type": "object"
+    },
+    "Composition": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "documents": {
+          "type": "number"
+        },
+        "tables": {
+          "type": "number"
+        },
+        "threads": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "threads",
+        "documents",
+        "tables",
+        "code"
+      ],
+      "type": "object"
+    },
+    "ConfirmChecklist": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptionsWithinLimit": {
+          "type": "boolean"
+        },
+        "hasDescription": {
+          "type": "boolean"
+        },
+        "noOpenQuestions": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "hasDescription",
+        "assumptionsWithinLimit",
+        "noOpenQuestions"
+      ],
+      "type": "object"
+    },
+    "Correction": {
+      "additionalProperties": false,
+      "properties": {
+        "corrected": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "correctedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IsoDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "original",
+        "corrected",
+        "correctedAt"
+      ],
+      "type": "object"
+    },
+    "CountLine": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "number"
+        },
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "count"
+      ],
+      "type": "object"
+    },
+    "CountLine<ClassificationState>": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "number"
+        },
+        "key": {
+          "$ref": "#/definitions/ClassificationState"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "count"
+      ],
+      "type": "object"
+    },
+    "CountLine<ItemStateFilter>": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "number"
+        },
+        "key": {
+          "$ref": "#/definitions/ItemStateFilter"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "count"
+      ],
+      "type": "object"
+    },
+    "CountLine<RawKind>": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "number"
+        },
+        "key": {
+          "$ref": "#/definitions/RawKind"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "count"
+      ],
+      "type": "object"
+    },
+    "CountLine<ReadFailureReason>": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "number"
+        },
+        "key": {
+          "$ref": "#/definitions/ReadFailureReason"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "count"
+      ],
+      "type": "object"
+    },
+    "CountLine<UnclassifiedReason>": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "number"
+        },
+        "key": {
+          "$ref": "#/definitions/UnclassifiedReason"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "count"
+      ],
+      "type": "object"
+    },
+    "CuratedDoc": {
+      "additionalProperties": false,
+      "properties": {
+        "builtAt": {
+          "$ref": "#/definitions/IsoDate"
+        },
+        "corrections": {
+          "items": {
+            "$ref": "#/definitions/Correction"
+          },
+          "type": "array"
+        },
+        "itemId": {
+          "$ref": "#/definitions/ItemId"
+        },
+        "markdown": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "tokenEstimate": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "itemId",
+        "path",
+        "markdown",
+        "corrections",
+        "builtAt",
+        "tokenEstimate"
+      ],
+      "type": "object"
+    },
+    "DatasetConnection": {
+      "additionalProperties": false,
+      "properties": {
+        "connectedMemberIds": {
+          "items": {
+            "$ref": "#/definitions/MemberId"
+          },
+          "type": "array"
+        },
+        "scopeText": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "tools": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "usageText": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "connectedMemberIds",
+        "text",
+        "tools",
+        "scopeText",
+        "usageText"
+      ],
+      "type": "object"
+    },
+    "DatasetDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset": {
+          "$ref": "#/definitions/DatasetView"
+        },
+        "readiness": {
+          "$ref": "#/definitions/ReadinessReport"
+        }
+      },
+      "required": [
+        "dataset",
+        "readiness"
+      ],
+      "type": "object"
+    },
+    "DatasetId": {
+      "type": "string",
+      "pattern": "^ds_"
+    },
+    "DatasetList": {
+      "additionalProperties": false,
+      "properties": {
+        "datasets": {
+          "items": {
+            "$ref": "#/definitions/DatasetView"
+          },
+          "type": "array"
+        },
+        "inDatasets": {
+          "type": "number"
+        },
+        "ripeCategoryIds": {
+          "items": {
+            "$ref": "#/definitions/CategoryId"
+          },
+          "type": "array"
+        },
+        "suggested": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DatasetSuggestionCard"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "datasets",
+        "suggested",
+        "ripeCategoryIds",
+        "inDatasets"
+      ],
+      "type": "object"
+    },
+    "DatasetStatus": {
+      "enum": [
+        "draft",
+        "built"
+      ],
+      "type": "string"
+    },
+    "DatasetSuggestionCard": {
+      "additionalProperties": false,
+      "properties": {
+        "answersText": {
+          "type": "string"
+        },
+        "categoryIds": {
+          "items": {
+            "$ref": "#/definitions/CategoryId"
+          },
+          "type": "array"
+        },
+        "datasetId": {
+          "$ref": "#/definitions/DatasetId"
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "name": {
+          "$ref": "#/definitions/LlmText"
+        },
+        "suggestionId": {
+          "$ref": "#/definitions/SuggestionId"
+        }
+      },
+      "required": [
+        "suggestionId",
+        "datasetId",
+        "name",
+        "categoryIds",
+        "itemCount",
+        "answersText"
+      ],
+      "type": "object"
+    },
+    "DatasetView": {
+      "additionalProperties": false,
+      "properties": {
+        "asOf": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IsoDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "builds": {
+          "items": {
+            "$ref": "#/definitions/Build"
+          },
+          "type": "array"
+        },
+        "byCategory": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "categoryId": {
+                "$ref": "#/definitions/CategoryId"
+              },
+              "count": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "categoryId",
+              "count"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "bySource": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "count": {
+                "type": "number"
+              },
+              "sourceId": {
+                "$ref": "#/definitions/SourceId"
+              }
+            },
+            "required": [
+              "sourceId",
+              "count"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "chars": {
+          "type": "number"
+        },
+        "chunkCount": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "composition": {
+          "$ref": "#/definitions/Composition"
+        },
+        "connection": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DatasetConnection"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currentBuildId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/BuildId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exportable": {
+          "type": "boolean"
+        },
+        "id": {
+          "$ref": "#/definitions/DatasetId"
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "listRows": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "oneLine": {
+          "type": "string"
+        },
+        "overlaps": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "datasetId": {
+                "$ref": "#/definitions/DatasetId"
+              },
+              "rawCount": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "datasetId",
+              "rawCount"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/MemberId"
+        },
+        "period": {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "$ref": "#/definitions/YearMonth"
+            },
+            "to": {
+              "$ref": "#/definitions/YearMonth"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        "rawCount": {
+          "type": "number"
+        },
+        "rawCounted": {
+          "type": "number"
+        },
+        "readiness": {
+          "additionalProperties": false,
+          "properties": {
+            "passed": {
+              "type": "number"
+            },
+            "requiredPassed": {
+              "type": "number"
+            },
+            "requiredTotal": {
+              "type": "number"
+            },
+            "total": {
+              "type": "number"
+            },
+            "verdict": {
+              "$ref": "#/definitions/ReadinessVerdict"
+            },
+            "verdictText": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "passed",
+            "requiredPassed",
+            "requiredTotal",
+            "total",
+            "verdict",
+            "verdictText"
+          ],
+          "type": "object"
+        },
+        "recipe": {
+          "$ref": "#/definitions/Recipe"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/definitions/DatasetStatus"
+        },
+        "updateAvailable": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "changedItems": {
+                  "type": "number"
+                },
+                "newItems": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "newItems",
+                "changedItems"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uses": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "verifiedPercent": {
+          "type": "number"
+        },
+        "version": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "asOf",
+        "builds",
+        "byCategory",
+        "bySource",
+        "chars",
+        "chunkCount",
+        "composition",
+        "connection",
+        "currentBuildId",
+        "exportable",
+        "id",
+        "itemCount",
+        "listRows",
+        "name",
+        "oneLine",
+        "overlaps",
+        "ownerId",
+        "period",
+        "rawCount",
+        "rawCounted",
+        "readiness",
+        "recipe",
+        "slug",
+        "status",
+        "updateAvailable",
+        "uses",
+        "verifiedPercent",
+        "version"
+      ],
+      "type": "object"
+    },
+    "DecidedBy": {
+      "enum": [
+        "rule",
+        "structure",
+        "neighbors",
+        "llm",
+        "user"
+      ],
+      "type": "string"
+    },
+    "DialogueChoice": {
+      "additionalProperties": false,
+      "properties": {
+        "effects": {
+          "items": {
+            "$ref": "#/definitions/StateEffect"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "next": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "style": {
+          "enum": [
+            "primary",
+            "secondary",
+            "quiet"
+          ],
+          "type": "string"
+        },
+        "when": {
+          "$ref": "#/definitions/ShowWhen"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "style",
+        "effects",
+        "next"
+      ],
+      "type": "object"
+    },
+    "DialogueId": {
+      "type": "string",
+      "pattern": "^dlg_"
+    },
+    "DialogueList": {
+      "additionalProperties": false,
+      "properties": {
+        "dialogues": {
+          "items": {
+            "$ref": "#/definitions/DialogueSummary"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "dialogues"
+      ],
+      "type": "object"
+    },
+    "DialogueMessage": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/TextMessage"
+        },
+        {
+          "$ref": "#/definitions/NoticeMessage"
+        },
+        {
+          "$ref": "#/definitions/VerdictReportMessage"
+        },
+        {
+          "$ref": "#/definitions/QuestionMessage"
+        },
+        {
+          "$ref": "#/definitions/SuggestionMessage"
+        },
+        {
+          "$ref": "#/definitions/PlanMessage"
+        },
+        {
+          "$ref": "#/definitions/FilterBuilderMessage"
+        },
+        {
+          "$ref": "#/definitions/OutboxMessage"
+        },
+        {
+          "$ref": "#/definitions/ProgressMessage"
+        },
+        {
+          "$ref": "#/definitions/RuleCreatedMessage"
+        },
+        {
+          "$ref": "#/definitions/ResultMessage"
+        }
+      ]
+    },
+    "DialogueScript": {
+      "additionalProperties": false,
+      "properties": {
+        "endState": {
+          "type": "string"
+        },
+        "flow": {
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            null
+          ],
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "id": {
+          "$ref": "#/definitions/DialogueId"
+        },
+        "ideas": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "needsLlm": {
+          "type": "boolean"
+        },
+        "no": {
+          "type": "number"
+        },
+        "scenes": {
+          "items": {
+            "$ref": "#/definitions/SceneId"
+          },
+          "type": "array"
+        },
+        "startStepId": {
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/definitions/DialogueStep"
+          },
+          "type": "array"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "no",
+        "title",
+        "summary",
+        "flow",
+        "ideas",
+        "scenes",
+        "needsLlm",
+        "startStepId",
+        "steps",
+        "endState"
+      ],
+      "type": "object"
+    },
+    "DialogueStep": {
+      "additionalProperties": false,
+      "properties": {
+        "choices": {
+          "items": {
+            "$ref": "#/definitions/DialogueChoice"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "messages": {
+          "items": {
+            "$ref": "#/definitions/DialogueMessage"
+          },
+          "type": "array"
+        },
+        "next": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "userInput": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "messages",
+        "choices",
+        "next"
+      ],
+      "type": "object"
+    },
+    "DialogueSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "flow": {
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            null
+          ],
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "id": {
+          "$ref": "#/definitions/DialogueId"
+        },
+        "needsLlm": {
+          "type": "boolean"
+        },
+        "no": {
+          "type": "number"
+        },
+        "scenes": {
+          "items": {
+            "$ref": "#/definitions/SceneId"
+          },
+          "type": "array"
+        },
+        "stepCount": {
+          "type": "number"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "unavailableReason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "no",
+        "title",
+        "summary",
+        "flow",
+        "scenes",
+        "needsLlm",
+        "stepCount",
+        "available",
+        "unavailableReason"
+      ],
+      "type": "object"
+    },
+    "Directory": {
+      "additionalProperties": false,
+      "properties": {
+        "orgs": {
+          "items": {
+            "$ref": "#/definitions/Org"
+          },
+          "type": "array"
+        },
+        "people": {
+          "items": {
+            "$ref": "#/definitions/Person"
+          },
+          "type": "array"
+        },
+        "repos": {
+          "items": {
+            "$ref": "#/definitions/Repo"
+          },
+          "type": "array"
+        },
+        "workProjects": {
+          "items": {
+            "$ref": "#/definitions/WorkProject"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "people",
+        "orgs",
+        "workProjects",
+        "repos"
+      ],
+      "type": "object"
+    },
+    "DocumentFormat": {
+      "enum": [
+        "pdf",
+        "pdf-scan",
+        "hwp",
+        "docx",
+        "xlsx",
+        "pptx",
+        "image",
+        "text",
+        "markdown",
+        "zip",
+        "design",
+        "dwg",
+        "shortcut",
+        "other"
+      ],
+      "type": "string"
+    },
+    "DuplicateGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "$ref": "#/definitions/Capability"
+        },
+        "decision": {
+          "enum": [
+            "undecided",
+            "same",
+            "version",
+            "related",
+            "separate"
+          ],
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/definitions/DuplicateGroupId"
+        },
+        "itemIds": {
+          "items": {
+            "$ref": "#/definitions/ItemId"
+          },
+          "type": "array"
+        },
+        "representativeId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ItemId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "similarity": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "tier": {
+          "$ref": "#/definitions/DuplicateTier"
+        }
+      },
+      "required": [
+        "id",
+        "tier",
+        "capability",
+        "itemIds",
+        "representativeId",
+        "similarity",
+        "decision",
+        "text"
+      ],
+      "type": "object"
+    },
+    "DuplicateGroupId": {
+      "type": "string",
+      "pattern": "^dup_"
+    },
+    "DuplicateTier": {
+      "enum": [
+        "identical",
+        "near",
+        "semantic"
+      ],
+      "type": "string"
+    },
+    "DuplicatesResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "chains": {
+          "items": {
+            "$ref": "#/definitions/VersionChain"
+          },
+          "type": "array"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/DuplicateGroup"
+          },
+          "type": "array"
+        },
+        "totals": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "chainsWithoutCanonical": {
+                  "type": "number"
+                },
+                "identicalGroups": {
+                  "type": "number"
+                },
+                "identicalItems": {
+                  "type": "number"
+                },
+                "nearGroups": {
+                  "type": "number"
+                },
+                "semanticGroups": {
+                  "type": "number"
+                },
+                "versionChains": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "identicalGroups",
+                "identicalItems",
+                "nearGroups",
+                "semanticGroups",
+                "versionChains",
+                "chainsWithoutCanonical"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "groups",
+        "chains",
+        "totals"
+      ],
+      "type": "object"
+    },
+    "ExtractInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "chars": {
+          "type": "number"
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "method": {
+          "$ref": "#/definitions/ExtractMethod"
+        },
+        "pages": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "processor": {
+          "type": "string"
+        },
+        "quality": {
+          "$ref": "#/definitions/ReadQuality"
+        }
+      },
+      "required": [
+        "method",
+        "quality",
+        "confidence",
+        "pages",
+        "chars",
+        "processor"
+      ],
+      "type": "object"
+    },
+    "ExtractMethod": {
+      "enum": [
+        "text",
+        "ocr",
+        "hwp",
+        "mail",
+        "table",
+        "slides",
+        "code",
+        "archive",
+        "metadata-only"
+      ],
+      "type": "string"
+    },
+    "FieldOrigin": {
+      "enum": [
+        "extracted",
+        "inferred",
+        "manual",
+        "assumed",
+        "llm",
+        "rule"
+      ],
+      "type": "string"
+    },
+    "FilterBuilderMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "conditions": {
+          "items": {
+            "$ref": "#/definitions/RuleCondition"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "filter-builder",
+          "type": "string"
+        },
+        "resultCount": {
+          "type": "number"
+        },
+        "when": {
+          "$ref": "#/definitions/ShowWhen"
+        }
+      },
+      "required": [
+        "conditions",
+        "id",
+        "kind",
+        "resultCount"
+      ],
+      "type": "object"
+    },
+    "Funnel": {
+      "additionalProperties": false,
+      "properties": {
+        "cardDone": {
+          "type": "number"
+        },
+        "classified": {
+          "type": "number"
+        },
+        "excluded": {
+          "type": "number"
+        },
+        "inDatasets": {
+          "type": "number"
+        },
+        "pendingClassify": {
+          "type": "number"
+        },
+        "pendingRead": {
+          "type": "number"
+        },
+        "raw": {
+          "type": "number"
+        },
+        "read": {
+          "type": "number"
+        },
+        "readFailed": {
+          "type": "number"
+        },
+        "unclassified": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "raw",
+        "read",
+        "readFailed",
+        "excluded",
+        "pendingRead",
+        "cardDone",
+        "classified",
+        "unclassified",
+        "pendingClassify",
+        "inDatasets"
+      ],
+      "type": "object"
+    },
+    "HomeDataset": {
+      "additionalProperties": false,
+      "properties": {
+        "connected": {
+          "type": "boolean"
+        },
+        "datasetId": {
+          "$ref": "#/definitions/DatasetId"
+        },
+        "exportable": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "rawCount": {
+          "type": "number"
+        },
+        "readinessPassed": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "readinessTotal": {
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "built"
+          ],
+          "type": "string"
+        },
+        "updateAvailable": {
+          "type": "boolean"
+        },
+        "verdict": {
+          "$ref": "#/definitions/ReadinessVerdict"
+        },
+        "verdictText": {
+          "type": "string"
+        },
+        "version": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "datasetId",
+        "name",
+        "status",
+        "version",
+        "readinessPassed",
+        "readinessTotal",
+        "verdict",
+        "verdictText",
+        "exportable",
+        "rawCount",
+        "updateAvailable",
+        "connected"
+      ],
+      "type": "object"
+    },
+    "HomeOverview": {
+      "additionalProperties": false,
+      "properties": {
+        "activity": {
+          "items": {
+            "$ref": "#/definitions/Activity"
+          },
+          "type": "array"
+        },
+        "activityTotal": {
+          "type": "number"
+        },
+        "attention": {
+          "items": {
+            "$ref": "#/definitions/AttentionLine"
+          },
+          "type": "array"
+        },
+        "datasets": {
+          "items": {
+            "$ref": "#/definitions/HomeDataset"
+          },
+          "type": "array"
+        },
+        "funnel": {
+          "$ref": "#/definitions/Funnel"
+        },
+        "inDatasets": {
+          "type": "number"
+        },
+        "job": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "done": {
+                  "type": "number"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "percent": {
+                  "type": "number"
+                },
+                "total": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "label",
+                "done",
+                "total",
+                "percent"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "moment": {
+          "type": "string"
+        },
+        "nextAction": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/NextAction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "now": {
+          "$ref": "#/definitions/IsoDateTime"
+        },
+        "questions": {
+          "$ref": "#/definitions/HomeQuestions"
+        },
+        "raw": {
+          "$ref": "#/definitions/HomeRaw"
+        },
+        "scene": {
+          "$ref": "#/definitions/SceneId"
+        },
+        "thenAction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "waiting": {
+          "$ref": "#/definitions/HomeWaiting"
+        }
+      },
+      "required": [
+        "scene",
+        "moment",
+        "now",
+        "funnel",
+        "raw",
+        "waiting",
+        "questions",
+        "datasets",
+        "inDatasets",
+        "job",
+        "activity",
+        "activityTotal",
+        "attention",
+        "nextAction",
+        "thenAction"
+      ],
+      "type": "object"
+    },
+    "HomeQuestions": {
+      "additionalProperties": false,
+      "properties": {
+        "itemCount": {
+          "type": "number"
+        },
+        "items": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/definitions/QuestionId"
+              },
+              "itemCount": {
+                "type": "number"
+              },
+              "mandatory": {
+                "type": "boolean"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "itemCount",
+              "mandatory"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "mandatory": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "total",
+        "mandatory",
+        "itemCount",
+        "items"
+      ],
+      "type": "object"
+    },
+    "HomeRaw": {
+      "additionalProperties": false,
+      "properties": {
+        "sourceCount": {
+          "type": "number"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "raw": {
+                "type": "number"
+              },
+              "sourceId": {
+                "$ref": "#/definitions/SourceId"
+              },
+              "status": {
+                "$ref": "#/definitions/SourceStatus"
+              }
+            },
+            "required": [
+              "sourceId",
+              "name",
+              "status",
+              "raw"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "total",
+        "sourceCount",
+        "sources"
+      ],
+      "type": "object"
+    },
+    "HomeWaiting": {
+      "additionalProperties": false,
+      "properties": {
+        "pendingClassify": {
+          "type": "number"
+        },
+        "pendingRead": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "unclassified": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "total",
+        "pendingRead",
+        "pendingClassify",
+        "unclassified"
+      ],
+      "type": "object"
+    },
+    "IsoDate": {
+      "type": "string"
+    },
+    "IsoDateTime": {
+      "type": "string"
+    },
+    "ItemCard": {
+      "additionalProperties": false,
+      "properties": {
+        "attachments": {
+          "items": {
+            "$ref": "#/definitions/ItemId"
+          },
+          "type": "array"
+        },
+        "authors": {
+          "$ref": "#/definitions/CardField%3Calias_e20959ad%5B%5D%3E"
+        },
+        "cardSentence": {
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/definitions/CardField%3C(CategoryId%7Cnull)%3E"
+        },
+        "classification": {
+          "additionalProperties": false,
+          "properties": {
+            "basis": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/ClassificationBasis"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state": {
+              "$ref": "#/definitions/ClassificationState"
+            }
+          },
+          "required": [
+            "state",
+            "basis"
+          ],
+          "type": "object"
+        },
+        "created": {
+          "$ref": "#/definitions/CardField%3C(IsoDate%7Cnull)%3E"
+        },
+        "duplicateGroup": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DuplicateGroupId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extracted": {
+          "$ref": "#/definitions/ExtractInfo"
+        },
+        "facets": {
+          "$ref": "#/definitions/ItemFacets"
+        },
+        "hash": {
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/definitions/ItemId"
+        },
+        "keywords": {
+          "$ref": "#/definitions/CardField%3Cstring%5B%5D%3E"
+        },
+        "kind": {
+          "$ref": "#/definitions/CardField%3CItemKind%3E"
+        },
+        "language": {
+          "$ref": "#/definitions/CardField%3C(%22ko%22%7C%22en%22%7C%22mixed%22)%3E"
+        },
+        "llmSentCount": {
+          "type": "number"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ItemId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "people": {
+          "$ref": "#/definitions/CardField%3Calias_e20959ad%5B%5D%3E"
+        },
+        "rawIds": {
+          "items": {
+            "$ref": "#/definitions/ItemId"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "sensitivity": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Sensitivity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/definitions/CardField%3Cstring%3E"
+        },
+        "summary": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "type": "number"
+            },
+            "kind": {
+              "$ref": "#/definitions/SummaryKind"
+            },
+            "llmDate": {
+              "$ref": "#/definitions/IsoDate"
+            },
+            "note": {
+              "type": "string"
+            },
+            "origin": {
+              "$ref": "#/definitions/FieldOrigin"
+            },
+            "original": {
+              "additionalProperties": false,
+              "properties": {
+                "changedAt": {
+                  "$ref": "#/definitions/IsoDate"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "changedAt"
+              ],
+              "type": "object"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "origin",
+            "value"
+          ],
+          "type": "object"
+        },
+        "thread": {
+          "additionalProperties": false,
+          "properties": {
+            "attachmentCount": {
+              "type": "number"
+            },
+            "mailCount": {
+              "type": "number"
+            },
+            "participantIds": {
+              "items": {
+                "$ref": "#/definitions/PartyId"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "mailCount",
+            "participantIds",
+            "attachmentCount"
+          ],
+          "type": "object"
+        },
+        "title": {
+          "$ref": "#/definitions/CardField%3Cstring%3E"
+        },
+        "validity": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Validity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "vector": {
+          "$ref": "#/definitions/VectorState"
+        },
+        "versions": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "canonical": {
+                  "type": "boolean"
+                },
+                "chain": {
+                  "$ref": "#/definitions/VersionChainId"
+                }
+              },
+              "required": [
+                "chain",
+                "canonical"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "withoutLlm": {
+          "additionalProperties": false,
+          "properties": {
+            "authors": {
+              "$ref": "#/definitions/CardField%3Calias_e20959ad%5B%5D%3E"
+            },
+            "classificationBasis": {
+              "$ref": "#/definitions/ClassificationBasis"
+            },
+            "people": {
+              "$ref": "#/definitions/CardField%3Calias_e20959ad%5B%5D%3E"
+            },
+            "summary": {
+              "additionalProperties": false,
+              "properties": {
+                "confidence": {
+                  "type": "number"
+                },
+                "kind": {
+                  "$ref": "#/definitions/SummaryKind"
+                },
+                "llmDate": {
+                  "$ref": "#/definitions/IsoDate"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "origin": {
+                  "$ref": "#/definitions/FieldOrigin"
+                },
+                "original": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "changedAt": {
+                      "$ref": "#/definitions/IsoDate"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "changedAt"
+                  ],
+                  "type": "object"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "origin",
+                "value"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "$ref": "#/definitions/CardField%3Cstring%3E"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "rawIds",
+        "title",
+        "kind",
+        "source",
+        "created",
+        "authors",
+        "people",
+        "category",
+        "classification",
+        "facets",
+        "language",
+        "summary",
+        "keywords",
+        "sensitivity",
+        "parent",
+        "attachments",
+        "versions",
+        "duplicateGroup",
+        "hash",
+        "extracted",
+        "cardSentence",
+        "vector",
+        "validity",
+        "llmSentCount"
+      ],
+      "type": "object"
+    },
+    "ItemDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "card": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ItemCard"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "children": {
+          "items": {
+            "$ref": "#/definitions/ItemListRow"
+          },
+          "type": "array"
+        },
+        "curated": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CuratedDoc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "duplicateGroup": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DuplicateGroup"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hasBody": {
+          "type": "boolean"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ItemListRow"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raws": {
+          "items": {
+            "$ref": "#/definitions/RawItem"
+          },
+          "type": "array"
+        },
+        "row": {
+          "$ref": "#/definitions/ItemListRow"
+        },
+        "similar": {
+          "items": {
+            "$ref": "#/definitions/ItemListRow"
+          },
+          "type": "array"
+        },
+        "versionChain": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/VersionChain"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "versions": {
+          "items": {
+            "$ref": "#/definitions/ItemListRow"
+          },
+          "type": "array"
+        },
+        "why": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "row",
+        "hasBody",
+        "raws",
+        "card",
+        "curated",
+        "why",
+        "similar",
+        "parent",
+        "children",
+        "duplicateGroup",
+        "versionChain",
+        "versions"
+      ],
+      "type": "object"
+    },
+    "ItemFacets": {
+      "additionalProperties": false,
+      "properties": {
+        "project": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/WorkProjectId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "repo": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RepoId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "year": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "project",
+        "year",
+        "repo"
+      ],
+      "type": "object"
+    },
+    "ItemFacets__api_items": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "items": {
+            "$ref": "#/definitions/CountLine%3CClassificationState%3E"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "items": {
+            "$ref": "#/definitions/CountLine%3CRawKind%3E"
+          },
+          "type": "array"
+        },
+        "source": {
+          "items": {
+            "$ref": "#/definitions/CountLine"
+          },
+          "type": "array"
+        },
+        "state": {
+          "items": {
+            "$ref": "#/definitions/CountLine%3CItemStateFilter%3E"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "state",
+        "classification",
+        "source"
+      ],
+      "type": "object"
+    },
+    "ItemId": {
+      "type": "string",
+      "pattern": "^itm_"
+    },
+    "ItemKind": {
+      "enum": [
+        "mail/thread",
+        "mail/message",
+        "document/pdf",
+        "document/pdf-scan",
+        "document/hwp",
+        "document/docx",
+        "document/xlsx",
+        "document/pptx",
+        "document/image",
+        "document/text",
+        "document/markdown",
+        "document/zip",
+        "document/design",
+        "document/dwg",
+        "document/shortcut",
+        "document/other",
+        "code/code",
+        "code/doc",
+        "code/config",
+        "code/test",
+        "code/asset"
+      ],
+      "type": "string"
+    },
+    "ItemListResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "available": {
+          "type": "number"
+        },
+        "facets": {
+          "$ref": "#/definitions/ItemFacets__api_items"
+        },
+        "page": {
+          "type": "number"
+        },
+        "pageSize": {
+          "type": "number"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/ItemListRow"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "available",
+        "facets",
+        "page",
+        "pageSize",
+        "rows",
+        "total"
+      ],
+      "type": "object"
+    },
+    "ItemListRow": {
+      "additionalProperties": false,
+      "properties": {
+        "attachmentCount": {
+          "type": "number"
+        },
+        "batchId": {
+          "$ref": "#/definitions/BatchId"
+        },
+        "candidateId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CategoryId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canonical": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "categoryId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CategoryId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IsoDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "classification": {
+          "$ref": "#/definitions/ClassificationState"
+        },
+        "datasetIds": {
+          "items": {
+            "$ref": "#/definitions/DatasetId"
+          },
+          "type": "array"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IsoDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decidedBy": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DecidedBy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "duplicateGroup": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DuplicateGroupId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "fileName": {
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/definitions/ItemId"
+        },
+        "kind": {
+          "$ref": "#/definitions/ItemKind"
+        },
+        "mailCount": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mainPartyId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PersonId"
+            },
+            {
+              "$ref": "#/definitions/OrgId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ownerId": {
+          "$ref": "#/definitions/MemberId"
+        },
+        "parentId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ItemId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "progress": {
+          "$ref": "#/definitions/ItemProgress"
+        },
+        "projectId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/WorkProjectId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quarantine": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/QuarantineReason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "readFailure": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ReadFailureReason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "readQuality": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ReadQuality"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "readStatus": {
+          "$ref": "#/definitions/ReadStatus"
+        },
+        "receivedAt": {
+          "$ref": "#/definitions/IsoDateTime"
+        },
+        "repoId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RepoId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "represents": {
+          "type": "number"
+        },
+        "sensitive": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SensitivityDecision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "sourceId": {
+          "$ref": "#/definitions/SourceId"
+        },
+        "storage": {
+          "$ref": "#/definitions/StorageMode"
+        },
+        "summaryKind": {
+          "$ref": "#/definitions/SummaryKind"
+        },
+        "title": {
+          "type": "string"
+        },
+        "titleFrom": {
+          "enum": [
+            "filename",
+            "content",
+            "subject",
+            "manual",
+            "llm"
+          ],
+          "type": "string"
+        },
+        "unclassifiedReason": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/UnclassifiedReason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "versionChain": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/VersionChainId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "visibility": {
+          "$ref": "#/definitions/Visibility"
+        }
+      },
+      "required": [
+        "attachmentCount",
+        "batchId",
+        "candidateId",
+        "canonical",
+        "categoryId",
+        "changedAt",
+        "classification",
+        "datasetIds",
+        "date",
+        "decidedBy",
+        "duplicateGroup",
+        "featured",
+        "fileName",
+        "id",
+        "kind",
+        "mailCount",
+        "mainPartyId",
+        "ownerId",
+        "parentId",
+        "path",
+        "progress",
+        "projectId",
+        "quarantine",
+        "readFailure",
+        "readQuality",
+        "readStatus",
+        "receivedAt",
+        "repoId",
+        "represents",
+        "sensitive",
+        "sizeBytes",
+        "sourceId",
+        "storage",
+        "summaryKind",
+        "title",
+        "titleFrom",
+        "unclassifiedReason",
+        "versionChain",
+        "visibility"
+      ],
+      "type": "object"
+    },
+    "ItemLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "batchId": {
+          "$ref": "#/definitions/BatchId"
+        },
+        "path": {
+          "type": "string"
+        },
+        "receivedAt": {
+          "$ref": "#/definitions/IsoDateTime"
+        },
+        "sourceId": {
+          "$ref": "#/definitions/SourceId"
+        }
+      },
+      "required": [
+        "sourceId",
+        "path",
+        "batchId",
+        "receivedAt"
+      ],
+      "type": "object"
+    },
+    "ItemProgress": {
+      "enum": [
+        "waiting-read",
+        "waiting-classify",
+        "done"
+      ],
+      "type": "string"
+    },
+    "ItemStateFilter": {
+      "enum": [
+        "classified",
+        "unclassified",
+        "failed",
+        "excluded",
+        "waiting"
+      ],
+      "type": "string"
+    },
+    "LlmConnection": {
+      "additionalProperties": false,
+      "properties": {
+        "dataHandling": {
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "push",
+            "pull"
+          ],
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/definitions/LlmConnectionId"
+        },
+        "kind": {
+          "$ref": "#/definitions/LlmConnectionKind"
+        },
+        "label": {
+          "type": "string"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/MemberId"
+        },
+        "paidBy": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "direction",
+        "label",
+        "paidBy",
+        "dataHandling",
+        "ownerId"
+      ],
+      "type": "object"
+    },
+    "LlmConnectionId": {
+      "type": "string",
+      "pattern": "^llm_"
+    },
+    "LlmConnectionKind": {
+      "enum": [
+        "claude-pull",
+        "chatgpt-signin",
+        "chatgpt-pull",
+        "api-key",
+        "local-model"
+      ],
+      "type": "string"
+    },
+    "LlmPurpose": {
+      "enum": [
+        "classify",
+        "summarize",
+        "name-category",
+        "describe",
+        "report",
+        "answer-to-rule",
+        "instruction",
+        "test-questions",
+        "read-image"
+      ],
+      "type": "string"
+    },
+    "LlmStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "connections": {
+          "items": {
+            "$ref": "#/definitions/LlmConnection"
+          },
+          "type": "array"
+        },
+        "defaultConnectionId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/LlmConnectionId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "llm": {
+          "enum": [
+            "off",
+            "on"
+          ],
+          "type": "string"
+        },
+        "neverSend": {
+          "items": {
+            "$ref": "#/definitions/NeverSendEntry"
+          },
+          "type": "array"
+        },
+        "policyLabels": {
+          "additionalProperties": false,
+          "properties": {
+            "always": {
+              "additionalProperties": false,
+              "properties": {
+                "help": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "help"
+              ],
+              "type": "object"
+            },
+            "ask": {
+              "additionalProperties": false,
+              "properties": {
+                "help": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "help"
+              ],
+              "type": "object"
+            },
+            "ask-every": {
+              "additionalProperties": false,
+              "properties": {
+                "help": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "help"
+              ],
+              "type": "object"
+            },
+            "never": {
+              "additionalProperties": false,
+              "properties": {
+                "help": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "help"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "always",
+            "ask",
+            "ask-every",
+            "never"
+          ],
+          "type": "object"
+        },
+        "scopeGrades": {
+          "items": {
+            "$ref": "#/definitions/ScopeGradeDef"
+          },
+          "type": "array"
+        },
+        "sendRules": {
+          "items": {
+            "$ref": "#/definitions/SendRuleCell"
+          },
+          "type": "array"
+        },
+        "usage": {
+          "$ref": "#/definitions/LlmUsage"
+        }
+      },
+      "required": [
+        "llm",
+        "connections",
+        "defaultConnectionId",
+        "usage",
+        "scopeGrades",
+        "policyLabels",
+        "sendRules",
+        "neverSend"
+      ],
+      "type": "object"
+    },
+    "LlmText": {
+      "$ref": "#/definitions/ByLlm%3Cstring%3E"
+    },
+    "LlmUsage": {
+      "additionalProperties": false,
+      "properties": {
+        "budgetWon": {
+          "type": "number"
+        },
+        "costWon": {
+          "type": "number"
+        },
+        "itemsEverSent": {
+          "type": "number"
+        },
+        "itemsNeverSent": {
+          "type": "number"
+        },
+        "sends": {
+          "type": "number"
+        },
+        "tokens": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "sends",
+        "tokens",
+        "costWon",
+        "budgetWon",
+        "itemsEverSent",
+        "itemsNeverSent"
+      ],
+      "type": "object"
+    },
+    "Member": {
+      "additionalProperties": false,
+      "properties": {
+        "datasetIds": {
+          "items": {
+            "$ref": "#/definitions/DatasetId"
+          },
+          "type": "array"
+        },
+        "email": {
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/definitions/MemberId"
+        },
+        "joinedAt": {
+          "$ref": "#/definitions/IsoDate"
+        },
+        "llmConnected": {
+          "type": "boolean"
+        },
+        "llmText": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "ownItems": {
+          "type": "number"
+        },
+        "role": {
+          "$ref": "#/definitions/MemberRole"
+        },
+        "solo": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "role",
+        "solo",
+        "llmText",
+        "llmConnected",
+        "ownItems",
+        "datasetIds",
+        "joinedAt",
+        "note"
+      ],
+      "type": "object"
+    },
+    "MemberId": {
+      "type": "string",
+      "pattern": "^mem_"
+    },
+    "MemberList": {
+      "additionalProperties": false,
+      "properties": {
+        "currentMemberId": {
+          "$ref": "#/definitions/MemberId"
+        },
+        "members": {
+          "items": {
+            "$ref": "#/definitions/Member"
+          },
+          "type": "array"
+        },
+        "roles": {
+          "items": {
+            "$ref": "#/definitions/RolePermission"
+          },
+          "type": "array"
+        },
+        "team": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "members",
+        "currentMemberId",
+        "team",
+        "roles"
+      ],
+      "type": "object"
+    },
+    "MemberRole": {
+      "enum": [
+        "owner",
+        "admin",
+        "uploader",
+        "viewer"
+      ],
+      "type": "string"
+    },
+    "NeverSendEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "categoryId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CategoryId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "enum": [
+            "category",
+            "folder",
+            "sensitive",
+            "quarantine"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "text",
+        "categoryId"
+      ],
+      "type": "object"
+    },
+    "NextAction": {
+      "additionalProperties": false,
+      "properties": {
+        "effectText": {
+          "type": "string"
+        },
+        "effortText": {
+          "type": "string"
+        },
+        "goto": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "effectText",
+        "effortText",
+        "goto"
+      ],
+      "type": "object"
+    },
+    "NoticeMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "additionalProperties": false,
+          "properties": {
+            "goto": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "goto"
+          ],
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "notice",
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "tone": {
+          "enum": [
+            "info",
+            "warn"
+          ],
+          "type": "string"
+        },
+        "when": {
+          "$ref": "#/definitions/ShowWhen"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "text",
+        "tone"
+      ],
+      "type": "object"
+    },
+    "Org": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/definitions/OrgId"
+        },
+        "kind": {
+          "$ref": "#/definitions/OrgKind"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Period"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "domain",
+        "period",
+        "note"
+      ],
+      "type": "object"
+    },
+    "OrgId": {
+      "type": "string",
+      "pattern": "^org_"
+    },
+    "OrgKind": {
+      "enum": [
+        "self",
+        "client",
+        "landlord",
+        "accounting",
+        "vendor",
+        "bank",
+        "newsletter"
+      ],
+      "type": "string"
+    },
+    "Outbox": {
+      "additionalProperties": false,
+      "properties": {
+        "llm": {
+          "enum": [
+            "off",
+            "on"
+          ],
+          "type": "string"
+        },
+        "pendingCostWon": {
+          "type": "number"
+        },
+        "pendingTokens": {
+          "type": "number"
+        },
+        "requests": {
+          "items": {
+            "$ref": "#/definitions/OutboxRequestView"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "llm",
+        "requests",
+        "total",
+        "pendingTokens",
+        "pendingCostWon"
+      ],
+      "type": "object"
+    },
+    "OutboxApprovalChoice": {
+      "enum": [
+        "approve-always",
+        "approve-once",
+        "reject",
+        "later"
+      ],
+      "type": "string"
+    },
+    "OutboxApprovalOption": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "$ref": "#/definitions/OutboxApprovalChoice"
+        },
+        "label": {
+          "type": "string"
+        },
+        "recommended": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "choice",
+        "label",
+        "recommended"
+      ],
+      "type": "object"
+    },
+    "OutboxMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "outbox-request",
+          "type": "string"
+        },
+        "requestId": {
+          "$ref": "#/definitions/OutboxRequestId"
+        },
+        "when": {
+          "$ref": "#/definitions/ShowWhen"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "requestId"
+      ],
+      "type": "object"
+    },
+    "OutboxRequestId": {
+      "type": "string",
+      "pattern": "^out_"
+    },
+    "OutboxRequestView": {
+      "additionalProperties": false,
+      "properties": {
+        "approval": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "how": {
+                  "enum": [
+                    "direct",
+                    "once",
+                    "rule"
+                  ],
+                  "type": "string"
+                },
+                "ruleId": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/definitions/RuleId"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "how",
+                "ruleId"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approvalOptions": {
+          "items": {
+            "$ref": "#/definitions/OutboxApprovalOption"
+          },
+          "type": "array"
+        },
+        "connectionId": {
+          "$ref": "#/definitions/LlmConnectionId"
+        },
+        "costWon": {
+          "type": "number"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/IsoDateTime"
+        },
+        "grade": {
+          "$ref": "#/definitions/ScopeGrade"
+        },
+        "id": {
+          "$ref": "#/definitions/OutboxRequestId"
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "maskedCount": {
+          "type": "number"
+        },
+        "payload": {
+          "type": "string"
+        },
+        "policy": {
+          "$ref": "#/definitions/SendPolicy"
+        },
+        "purpose": {
+          "$ref": "#/definitions/LlmPurpose"
+        },
+        "removedCount": {
+          "type": "number"
+        },
+        "requestedBy": {
+          "$ref": "#/definitions/MemberId"
+        },
+        "returnsText": {
+          "type": "string"
+        },
+        "stages": {
+          "items": {
+            "$ref": "#/definitions/OutboxStage"
+          },
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/OutboxStatus"
+        },
+        "title": {
+          "type": "string"
+        },
+        "tokensIn": {
+          "type": "number"
+        },
+        "tokensOut": {
+          "type": "number"
+        },
+        "whatText": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "approval",
+        "approvalOptions",
+        "connectionId",
+        "costWon",
+        "createdAt",
+        "grade",
+        "id",
+        "itemCount",
+        "maskedCount",
+        "payload",
+        "policy",
+        "purpose",
+        "removedCount",
+        "requestedBy",
+        "returnsText",
+        "stages",
+        "status",
+        "title",
+        "tokensIn",
+        "tokensOut",
+        "whatText"
+      ],
+      "type": "object"
+    },
+    "OutboxStage": {
+      "additionalProperties": false,
+      "properties": {
+        "grade": {
+          "$ref": "#/definitions/ScopeGrade"
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "no": {
+          "type": "number"
+        },
+        "resultText": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "state": {
+          "enum": [
+            "waiting",
+            "current",
+            "done"
+          ],
+          "type": "string"
+        },
+        "tokens": {
+          "type": "number"
+        },
+        "what": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "no",
+        "grade",
+        "what",
+        "itemCount",
+        "tokens",
+        "state",
+        "resultText"
+      ],
+      "type": "object"
+    },
+    "OutboxStatus": {
+      "enum": [
+        "pending",
+        "held-budget",
+        "approved",
+        "on-bench",
+        "sent",
+        "done",
+        "rejected"
+      ],
+      "type": "string"
+    },
+    "PartyId": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/PersonId"
+        },
+        {
+          "$ref": "#/definitions/OrgId"
+        }
+      ]
+    },
+    "PerItemQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "type": "string"
+        },
+        "itemId": {
+          "$ref": "#/definitions/ItemId"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/definitions/QuestionOption"
+          },
+          "type": "array"
+        },
+        "prompt": {
+          "$ref": "#/definitions/LlmText"
+        }
+      },
+      "required": [
+        "itemId",
+        "prompt",
+        "basis",
+        "options"
+      ],
+      "type": "object"
+    },
+    "Period": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "$ref": "#/definitions/YearMonth"
+        },
+        "to": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/YearMonth"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "type": "object"
+    },
+    "Person": {
+      "additionalProperties": false,
+      "properties": {
+        "emails": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/definitions/PersonId"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "orgId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/OrgId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "orgId",
+        "role",
+        "emails",
+        "note"
+      ],
+      "type": "object"
+    },
+    "PersonId": {
+      "type": "string",
+      "pattern": "^per_"
+    },
+    "PlanMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "$ref": "#/definitions/Capability"
+        },
+        "conditions": {
+          "items": {
+            "$ref": "#/definitions/RuleCondition"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "impactText": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "plan",
+          "type": "string"
+        },
+        "resultCount": {
+          "type": "number"
+        },
+        "resultText": {
+          "type": "string"
+        },
+        "when": {
+          "$ref": "#/definitions/ShowWhen"
+        }
+      },
+      "required": [
+        "capability",
+        "conditions",
+        "id",
+        "impactText",
+        "kind",
+        "resultCount",
+        "resultText"
+      ],
+      "type": "object"
+    },
+    "ProgressMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "done": {
+          "type": "number"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "progress",
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "total": {
+          "type": "number"
+        },
+        "when": {
+          "$ref": "#/definitions/ShowWhen"
+        }
+      },
+      "required": [
+        "done",
+        "id",
+        "kind",
+        "label",
+        "total"
+      ],
+      "type": "object"
+    },
+    "QuarantineReason": {
+      "enum": [
+        "sensitive",
+        "secret",
+        "read-failed",
+        "scan-no-text",
+        "macro",
+        "too-large",
+        "instruction-like"
+      ],
+      "type": "string"
+    },
+    "QuestionCard": {
+      "additionalProperties": false,
+      "properties": {
+        "allowDelegate": {
+          "type": "boolean"
+        },
+        "allowLater": {
+          "type": "boolean"
+        },
+        "answeredOptionId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assigneeId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/MemberId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "batchId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/BatchId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "capability": {
+          "$ref": "#/definitions/Capability"
+        },
+        "closeEffects": {
+          "items": {
+            "$ref": "#/definitions/StateEffect"
+          },
+          "type": "array"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/IsoDateTime"
+        },
+        "id": {
+          "$ref": "#/definitions/QuestionId"
+        },
+        "impact": {
+          "$ref": "#/definitions/QuestionImpact"
+        },
+        "kind": {
+          "$ref": "#/definitions/QuestionKind"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/definitions/QuestionOption"
+          },
+          "type": "array"
+        },
+        "perItem": {
+          "items": {
+            "$ref": "#/definitions/PerItemQuestion"
+          },
+          "type": "array"
+        },
+        "previewItemIds": {
+          "items": {
+            "$ref": "#/definitions/ItemId"
+          },
+          "type": "array"
+        },
+        "priority": {
+          "type": "number"
+        },
+        "propagateCount": {
+          "type": "number"
+        },
+        "status": {
+          "$ref": "#/definitions/QuestionStatus"
+        },
+        "targetCount": {
+          "type": "number"
+        },
+        "text": {
+          "$ref": "#/definitions/LlmText"
+        },
+        "why": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "text",
+        "why",
+        "targetCount",
+        "previewItemIds",
+        "options",
+        "impact",
+        "allowLater",
+        "allowDelegate",
+        "status",
+        "answeredOptionId",
+        "batchId",
+        "createdAt",
+        "priority",
+        "assigneeId",
+        "capability"
+      ],
+      "type": "object"
+    },
+    "QuestionId": {
+      "type": "string",
+      "pattern": "^q_"
+    },
+    "QuestionImpact": {
+      "additionalProperties": false,
+      "properties": {
+        "categoryIds": {
+          "items": {
+            "$ref": "#/definitions/CategoryId"
+          },
+          "type": "array"
+        },
+        "datasetIds": {
+          "items": {
+            "$ref": "#/definitions/DatasetId"
+          },
+          "type": "array"
+        },
+        "items": {
+          "type": "number"
+        },
+        "text": {
+          "$ref": "#/definitions/LlmText"
+        }
+      },
+      "required": [
+        "items",
+        "categoryIds",
+        "datasetIds",
+        "text"
+      ],
+      "type": "object"
+    },
+    "QuestionInbox": {
+      "additionalProperties": false,
+      "properties": {
+        "answered": {
+          "type": "number"
+        },
+        "mandatory": {
+          "type": "number"
+        },
+        "questions": {
+          "items": {
+            "$ref": "#/definitions/QuestionCard"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "questions",
+        "total",
+        "mandatory",
+        "answered"
+      ],
+      "type": "object"
+    },
+    "QuestionIntensity": {
+      "enum": [
+        "quiet",
+        "normal",
+        "thorough"
+      ],
+      "type": "string"
+    },
+    "QuestionIntensityLevel": {
+      "additionalProperties": false,
+      "properties": {
+        "dailyLimit": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "id": {
+          "$ref": "#/definitions/QuestionIntensity"
+        },
+        "label": {
+          "type": "string"
+        },
+        "limitText": {
+          "type": "string"
+        },
+        "overflowText": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "dailyLimit",
+        "limitText",
+        "overflowText"
+      ],
+      "type": "object"
+    },
+    "QuestionIntensitySetting": {
+      "additionalProperties": false,
+      "properties": {
+        "alwaysAsked": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "kinds": {
+                "items": {
+                  "$ref": "#/definitions/QuestionKind"
+                },
+                "type": "array"
+              },
+              "label": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "label",
+              "kinds",
+              "why"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "current": {
+          "$ref": "#/definitions/QuestionIntensity"
+        },
+        "dailyLimit": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "defaultLevel": {
+          "$ref": "#/definitions/QuestionIntensity"
+        },
+        "levels": {
+          "items": {
+            "$ref": "#/definitions/QuestionIntensityLevel"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "current",
+        "defaultLevel",
+        "dailyLimit",
+        "levels",
+        "alwaysAsked"
+      ],
+      "type": "object"
+    },
+    "QuestionKind": {
+      "enum": [
+        "group-choice",
+        "sample-confirm",
+        "which-project",
+        "glossary",
+        "version-canonical",
+        "rule-conflict",
+        "share-review",
+        "mandatory-sensitive",
+        "mandatory-exclude",
+        "mandatory-llm-scope",
+        "mandatory-collect-scope"
+      ],
+      "type": "string"
+    },
+    "QuestionMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "question",
+          "type": "string"
+        },
+        "questionId": {
+          "$ref": "#/definitions/QuestionId"
+        },
+        "when": {
+          "$ref": "#/definitions/ShowWhen"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "questionId"
+      ],
+      "type": "object"
+    },
+    "QuestionOption": {
+      "additionalProperties": false,
+      "properties": {
+        "afterText": {
+          "type": "string"
+        },
+        "effects": {
+          "items": {
+            "$ref": "#/definitions/StateEffect"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "recommended": {
+          "type": "boolean"
+        },
+        "sampleMarks": {
+          "items": {
+            "$ref": "#/definitions/SampleMark"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "recommended",
+        "effects"
+      ],
+      "type": "object"
+    },
+    "QuestionStatus": {
+      "enum": [
+        "open",
+        "answered",
+        "deferred",
+        "delegated",
+        "assumed"
+      ],
+      "type": "string"
+    },
+    "RawCode": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "changedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IsoDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "excludedBy": {
+          "$ref": "#/definitions/RuleId"
+        },
+        "fileName": {
+          "type": "string"
+        },
+        "hash": {
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/definitions/ItemId"
+        },
+        "kind": {
+          "const": "code",
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "lastCommit": {
+          "additionalProperties": false,
+          "properties": {
+            "authorId": {
+              "$ref": "#/definitions/PersonId"
+            },
+            "date": {
+              "$ref": "#/definitions/IsoDate"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "date",
+            "message",
+            "authorId"
+          ],
+          "type": "object"
+        },
+        "lines": {
+          "type": "number"
+        },
+        "locations": {
+          "items": {
+            "$ref": "#/definitions/ItemLocation"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/MemberId"
+        },
+        "parentId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ItemId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "readFailure": {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "type": "string"
+            },
+            "reason": {
+              "$ref": "#/definitions/ReadFailureReason"
+            }
+          },
+          "required": [
+            "reason",
+            "detail"
+          ],
+          "type": "object"
+        },
+        "readStatus": {
+          "$ref": "#/definitions/ReadStatus"
+        },
+        "repoId": {
+          "$ref": "#/definitions/RepoId"
+        },
+        "repoPath": {
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/definitions/CodeRole"
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "storage": {
+          "$ref": "#/definitions/StorageMode"
+        },
+        "symbols": {
+          "items": {
+            "$ref": "#/definitions/CodeSymbol"
+          },
+          "type": "array"
+        },
+        "visibility": {
+          "$ref": "#/definitions/Visibility"
+        }
+      },
+      "required": [
+        "changedAt",
+        "fileName",
+        "hash",
+        "id",
+        "kind",
+        "language",
+        "lastCommit",
+        "lines",
+        "locations",
+        "ownerId",
+        "parentId",
+        "readStatus",
+        "repoId",
+        "repoPath",
+        "role",
+        "sizeBytes",
+        "storage",
+        "symbols",
+        "visibility"
+      ],
+      "type": "object"
+    },
+    "RawDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "changedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IsoDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "childIds": {
+          "items": {
+            "$ref": "#/definitions/ItemId"
+          },
+          "type": "array"
+        },
+        "excludedBy": {
+          "$ref": "#/definitions/RuleId"
+        },
+        "extension": {
+          "type": "string"
+        },
+        "fileAuthor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fileCreatedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IsoDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fileModifiedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IsoDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fileName": {
+          "type": "string"
+        },
+        "format": {
+          "$ref": "#/definitions/DocumentFormat"
+        },
+        "hash": {
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/definitions/ItemId"
+        },
+        "kind": {
+          "const": "document",
+          "type": "string"
+        },
+        "locations": {
+          "items": {
+            "$ref": "#/definitions/ItemLocation"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/MemberId"
+        },
+        "pages": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "parentId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ItemId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "readFailure": {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "type": "string"
+            },
+            "reason": {
+              "$ref": "#/definitions/ReadFailureReason"
+            }
+          },
+          "required": [
+            "reason",
+            "detail"
+          ],
+          "type": "object"
+        },
+        "readStatus": {
+          "$ref": "#/definitions/ReadStatus"
+        },
+        "sheets": {
+          "items": {
+            "$ref": "#/definitions/SheetInfo"
+          },
+          "type": "array"
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "storage": {
+          "$ref": "#/definitions/StorageMode"
+        },
+        "visibility": {
+          "$ref": "#/definitions/Visibility"
+        }
+      },
+      "required": [
+        "changedAt",
+        "extension",
+        "fileAuthor",
+        "fileCreatedAt",
+        "fileModifiedAt",
+        "fileName",
+        "format",
+        "hash",
+        "id",
+        "kind",
+        "locations",
+        "ownerId",
+        "pages",
+        "parentId",
+        "readStatus",
+        "sizeBytes",
+        "storage",
+        "visibility"
+      ],
+      "type": "object"
+    },
+    "RawItem": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/RawMail"
+        },
+        {
+          "$ref": "#/definitions/RawDocument"
+        },
+        {
+          "$ref": "#/definitions/RawCode"
+        }
+      ]
+    },
+    "RawKind": {
+      "enum": [
+        "mail",
+        "document",
+        "code"
+      ],
+      "type": "string"
+    },
+    "RawMail": {
+      "additionalProperties": false,
+      "properties": {
+        "attachmentIds": {
+          "items": {
+            "$ref": "#/definitions/ItemId"
+          },
+          "type": "array"
+        },
+        "body": {
+          "type": "string"
+        },
+        "cc": {
+          "items": {
+            "$ref": "#/definitions/PartyId"
+          },
+          "type": "array"
+        },
+        "changedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IsoDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "excludedBy": {
+          "$ref": "#/definitions/RuleId"
+        },
+        "fileName": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/definitions/PartyId"
+        },
+        "hash": {
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/definitions/ItemId"
+        },
+        "kind": {
+          "const": "mail",
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "locations": {
+          "items": {
+            "$ref": "#/definitions/ItemLocation"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/MemberId"
+        },
+        "parentId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ItemId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "readFailure": {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "type": "string"
+            },
+            "reason": {
+              "$ref": "#/definitions/ReadFailureReason"
+            }
+          },
+          "required": [
+            "reason",
+            "detail"
+          ],
+          "type": "object"
+        },
+        "readStatus": {
+          "$ref": "#/definitions/ReadStatus"
+        },
+        "sentAt": {
+          "$ref": "#/definitions/IsoDateTime"
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "storage": {
+          "$ref": "#/definitions/StorageMode"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "threadId": {
+          "$ref": "#/definitions/ItemId"
+        },
+        "to": {
+          "items": {
+            "$ref": "#/definitions/PartyId"
+          },
+          "type": "array"
+        },
+        "visibility": {
+          "$ref": "#/definitions/Visibility"
+        }
+      },
+      "required": [
+        "attachmentIds",
+        "cc",
+        "changedAt",
+        "fileName",
+        "from",
+        "hash",
+        "id",
+        "kind",
+        "labels",
+        "locations",
+        "ownerId",
+        "parentId",
+        "readStatus",
+        "sentAt",
+        "sizeBytes",
+        "storage",
+        "subject",
+        "threadId",
+        "to",
+        "visibility"
+      ],
+      "type": "object"
+    },
+    "ReadFailureReason": {
+      "enum": [
+        "password",
+        "corrupt",
+        "unsupported",
+        "too-large"
+      ],
+      "type": "string"
+    },
+    "ReadQuality": {
+      "enum": [
+        "good",
+        "fair",
+        "poor"
+      ],
+      "type": "string"
+    },
+    "ReadStatus": {
+      "enum": [
+        "pending",
+        "read",
+        "failed",
+        "excluded"
+      ],
+      "type": "string"
+    },
+    "ReadinessCheckDef": {
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "$ref": "#/definitions/Capability"
+        },
+        "methodText": {
+          "type": "string"
+        },
+        "no": {
+          "type": "number"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "shortTitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "no",
+        "title",
+        "shortTitle",
+        "required",
+        "capability",
+        "methodText"
+      ],
+      "type": "object"
+    },
+    "ReadinessFix": {
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "$ref": "#/definitions/Capability"
+        },
+        "effortText": {
+          "type": "string"
+        },
+        "goto": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "llmAlternative": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "label",
+        "effortText",
+        "capability",
+        "llmAlternative",
+        "goto"
+      ],
+      "type": "object"
+    },
+    "ReadinessReport": {
+      "additionalProperties": false,
+      "properties": {
+        "buildId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/BuildId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "checkedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IsoDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "datasetId": {
+          "$ref": "#/definitions/DatasetId"
+        },
+        "passed": {
+          "type": "number"
+        },
+        "requiredPassed": {
+          "type": "number"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/ReadinessResult"
+          },
+          "type": "array"
+        },
+        "verdict": {
+          "$ref": "#/definitions/ReadinessVerdict"
+        },
+        "verdictText": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "datasetId",
+        "buildId",
+        "checkedAt",
+        "results",
+        "passed",
+        "requiredPassed",
+        "verdict",
+        "verdictText"
+      ],
+      "type": "object"
+    },
+    "ReadinessResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "items": {
+            "$ref": "#/definitions/ReadinessCheckDef"
+          },
+          "type": "array"
+        },
+        "datasetId": {
+          "$ref": "#/definitions/DatasetId"
+        },
+        "datasetName": {
+          "type": "string"
+        },
+        "report": {
+          "$ref": "#/definitions/ReadinessReport"
+        }
+      },
+      "required": [
+        "datasetId",
+        "datasetName",
+        "report",
+        "checks"
+      ],
+      "type": "object"
+    },
+    "ReadinessResult": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "$ref": "#/definitions/ByEmbedding%3Cstring%3E"
+        },
+        "fix": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ReadinessFix"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "no": {
+          "type": "number"
+        },
+        "status": {
+          "$ref": "#/definitions/ReadinessStatus"
+        }
+      },
+      "required": [
+        "no",
+        "status",
+        "detail",
+        "fix"
+      ],
+      "type": "object"
+    },
+    "ReadinessStatus": {
+      "enum": [
+        "pass",
+        "warn",
+        "fail",
+        "not-run"
+      ],
+      "type": "string"
+    },
+    "ReadinessVerdict": {
+      "enum": [
+        "exportable",
+        "not-exportable",
+        "not-run"
+      ],
+      "type": "string"
+    },
+    "Recipe": {
+      "additionalProperties": false,
+      "properties": {
+        "exclude": {
+          "items": {
+            "$ref": "#/definitions/RecipeCondition"
+          },
+          "type": "array"
+        },
+        "forceExclude": {
+          "items": {
+            "$ref": "#/definitions/ItemId"
+          },
+          "type": "array"
+        },
+        "forceInclude": {
+          "items": {
+            "$ref": "#/definitions/ItemId"
+          },
+          "type": "array"
+        },
+        "include": {
+          "items": {
+            "$ref": "#/definitions/RecipeCondition"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "include",
+        "exclude",
+        "forceInclude",
+        "forceExclude"
+      ],
+      "type": "object"
+    },
+    "RecipeCondition": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "categoryIds": {
+              "items": {
+                "$ref": "#/definitions/CategoryId"
+              },
+              "type": "array"
+            },
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "const": "category",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "categoryIds",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/YearMonth"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "text": {
+              "type": "string"
+            },
+            "to": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/YearMonth"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": {
+              "const": "period",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "from",
+            "to",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kinds": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "const": "kind",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "kinds",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "const": "sensitive",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "const": "non-canonical",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "const": "unverified-assumption",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "const": "expired",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "text"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Repo": {
+      "additionalProperties": false,
+      "properties": {
+        "breakdown": {
+          "additionalProperties": false,
+          "properties": {
+            "asset": {
+              "type": "number"
+            },
+            "code": {
+              "type": "number"
+            },
+            "config": {
+              "type": "number"
+            },
+            "doc": {
+              "type": "number"
+            },
+            "test": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "code",
+            "doc",
+            "config",
+            "test",
+            "asset"
+          ],
+          "type": "object"
+        },
+        "categoryId": {
+          "$ref": "#/definitions/CategoryId"
+        },
+        "entryPoint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "excluded": {
+          "type": "number"
+        },
+        "fileCount": {
+          "type": "number"
+        },
+        "framework": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "$ref": "#/definitions/RepoId"
+        },
+        "language": {
+          "type": "string"
+        },
+        "lastCommitDate": {
+          "$ref": "#/definitions/IsoDate"
+        },
+        "lastCommitText": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "readFailed": {
+          "type": "number"
+        },
+        "stale": {
+          "type": "boolean"
+        },
+        "startedAt": {
+          "$ref": "#/definitions/YearMonth"
+        },
+        "workProjectId": {
+          "$ref": "#/definitions/WorkProjectId"
+        },
+        "worthReading": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "workProjectId",
+        "categoryId",
+        "language",
+        "framework",
+        "fileCount",
+        "breakdown",
+        "excluded",
+        "readFailed",
+        "lastCommitDate",
+        "lastCommitText",
+        "stale",
+        "entryPoint",
+        "worthReading",
+        "startedAt"
+      ],
+      "type": "object"
+    },
+    "RepoId": {
+      "type": "string",
+      "pattern": "^repo_"
+    },
+    "ResultMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "result",
+          "type": "string"
+        },
+        "links": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "goto": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "goto"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "text": {
+          "$ref": "#/definitions/LlmText"
+        },
+        "when": {
+          "$ref": "#/definitions/ShowWhen"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "links",
+        "text"
+      ],
+      "type": "object"
+    },
+    "RolePermission": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed": {
+          "additionalProperties": false,
+          "properties": {
+            "admin": {
+              "type": "boolean"
+            },
+            "owner": {
+              "type": "boolean"
+            },
+            "uploader": {
+              "type": "boolean"
+            },
+            "viewer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "owner",
+            "admin",
+            "uploader",
+            "viewer"
+          ],
+          "type": "object"
+        },
+        "key": {
+          "enum": [
+            "upload",
+            "manage-own",
+            "reclassify-shared",
+            "answer-questions",
+            "datasets",
+            "members"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "allowed"
+      ],
+      "type": "object"
+    },
+    "Rule": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "$ref": "#/definitions/RuleAction"
+        },
+        "actionText": {
+          "$ref": "#/definitions/LlmText"
+        },
+        "appliedCount": {
+          "type": "number"
+        },
+        "branches": {
+          "items": {
+            "$ref": "#/definitions/RuleBranch"
+          },
+          "type": "array"
+        },
+        "conditions": {
+          "items": {
+            "$ref": "#/definitions/RuleCondition"
+          },
+          "type": "array"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/IsoDate"
+        },
+        "createdBy": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/MemberId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "createdByEffect": {
+          "type": "boolean"
+        },
+        "defaultExclusion": {
+          "type": "boolean"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "id": {
+          "$ref": "#/definitions/RuleId"
+        },
+        "name": {
+          "$ref": "#/definitions/LlmText"
+        },
+        "origin": {
+          "$ref": "#/definitions/RuleOrigin"
+        },
+        "originQuestionId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/QuestionId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "conditions",
+        "action",
+        "actionText",
+        "appliedCount",
+        "origin",
+        "originQuestionId",
+        "createdAt",
+        "createdBy",
+        "enabled",
+        "defaultExclusion",
+        "createdByEffect"
+      ],
+      "type": "object"
+    },
+    "RuleAction": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "categoryId": {
+              "$ref": "#/definitions/CategoryId"
+            },
+            "type": {
+              "const": "set-category",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "categoryId"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "projectId": {
+              "$ref": "#/definitions/WorkProjectId"
+            },
+            "type": {
+              "const": "set-project",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "projectId"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "exclude",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "decision": {
+              "$ref": "#/definitions/SensitivityDecision"
+            },
+            "type": {
+              "const": "mark-sensitive",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "decision"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "quarantine",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "type": {
+              "const": "add-label",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "label"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "never-send",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "RuleBranch": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "$ref": "#/definitions/RuleAction"
+        },
+        "actionText": {
+          "$ref": "#/definitions/LlmText"
+        },
+        "condition": {
+          "$ref": "#/definitions/RuleCondition"
+        }
+      },
+      "required": [
+        "condition",
+        "action",
+        "actionText"
+      ],
+      "type": "object"
+    },
+    "RuleCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "$ref": "#/definitions/RuleField"
+        },
+        "op": {
+          "$ref": "#/definitions/RuleOp"
+        },
+        "text": {
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ]
+        }
+      },
+      "required": [
+        "field",
+        "op",
+        "value",
+        "text"
+      ],
+      "type": "object"
+    },
+    "RuleCreatedMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "rule-created",
+          "type": "string"
+        },
+        "ruleId": {
+          "$ref": "#/definitions/RuleId"
+        },
+        "text": {
+          "type": "string"
+        },
+        "when": {
+          "$ref": "#/definitions/ShowWhen"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "ruleId",
+        "text"
+      ],
+      "type": "object"
+    },
+    "RuleField": {
+      "enum": [
+        "sender",
+        "sender-domain",
+        "path",
+        "file-name",
+        "extension",
+        "keyword",
+        "period",
+        "kind",
+        "source",
+        "category",
+        "project",
+        "sensitive-type",
+        "size"
+      ],
+      "type": "string"
+    },
+    "RuleId": {
+      "type": "string",
+      "pattern": "^rule_"
+    },
+    "RuleOp": {
+      "enum": [
+        "is",
+        "is-not",
+        "contains",
+        "matches",
+        "before",
+        "after",
+        "in"
+      ],
+      "type": "string"
+    },
+    "RuleOrigin": {
+      "enum": [
+        "default",
+        "answer",
+        "user",
+        "llm"
+      ],
+      "type": "string"
+    },
+    "Rulebook": {
+      "additionalProperties": false,
+      "properties": {
+        "rules": {
+          "items": {
+            "$ref": "#/definitions/Rule"
+          },
+          "type": "array"
+        },
+        "totals": {
+          "additionalProperties": false,
+          "properties": {
+            "byUser": {
+              "type": "number"
+            },
+            "defaults": {
+              "type": "number"
+            },
+            "fromAnswers": {
+              "type": "number"
+            },
+            "rules": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "rules",
+            "defaults",
+            "fromAnswers",
+            "byUser"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "rules",
+        "totals"
+      ],
+      "type": "object"
+    },
+    "SampleMark": {
+      "additionalProperties": false,
+      "properties": {
+        "itemId": {
+          "$ref": "#/definitions/ItemId"
+        },
+        "ok": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "itemId",
+        "ok"
+      ],
+      "type": "object"
+    },
+    "SceneCountKey": {
+      "enum": [
+        "sources",
+        "rawItems",
+        "curatedItems",
+        "questions",
+        "outbox",
+        "categoriesConfirmed",
+        "categoryCandidates",
+        "datasets",
+        "portalConnected",
+        "members"
+      ],
+      "type": "string"
+    },
+    "SceneId": {
+      "enum": [
+        "empty",
+        "first-ingest",
+        "classifying",
+        "dataset-ready",
+        "multi-user"
+      ],
+      "type": "string"
+    },
+    "ScopeGrade": {
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "type": "number"
+    },
+    "ScopeGradeDef": {
+      "additionalProperties": false,
+      "properties": {
+        "defaultPolicy": {
+          "$ref": "#/definitions/SendPolicy"
+        },
+        "grade": {
+          "$ref": "#/definitions/ScopeGrade"
+        },
+        "name": {
+          "type": "string"
+        },
+        "suggestAlways": {
+          "type": "boolean"
+        },
+        "what": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "grade",
+        "name",
+        "what",
+        "defaultPolicy",
+        "suggestAlways"
+      ],
+      "type": "object"
+    },
+    "SendPolicy": {
+      "enum": [
+        "always",
+        "ask",
+        "ask-every",
+        "never"
+      ],
+      "type": "string"
+    },
+    "SendRuleCell": {
+      "additionalProperties": false,
+      "properties": {
+        "categoryId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CategoryId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "grade": {
+          "$ref": "#/definitions/ScopeGrade"
+        },
+        "policy": {
+          "$ref": "#/definitions/SendPolicy"
+        }
+      },
+      "required": [
+        "categoryId",
+        "grade",
+        "policy"
+      ],
+      "type": "object"
+    },
+    "SensitiveType": {
+      "enum": [
+        "rrn",
+        "account",
+        "card",
+        "phone",
+        "email",
+        "business-no",
+        "person-name",
+        "address",
+        "password",
+        "api-key",
+        "token"
+      ],
+      "type": "string"
+    },
+    "Sensitivity": {
+      "additionalProperties": false,
+      "properties": {
+        "decidedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IsoDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decision": {
+          "$ref": "#/definitions/SensitivityDecision"
+        },
+        "findings": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "count": {
+                "type": "number"
+              },
+              "type": {
+                "$ref": "#/definitions/SensitiveType"
+              }
+            },
+            "required": [
+              "type",
+              "count"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "findings",
+        "decision",
+        "decidedAt"
+      ],
+      "type": "object"
+    },
+    "SensitivityDecision": {
+      "enum": [
+        "pending",
+        "mask",
+        "keep",
+        "exclude"
+      ],
+      "type": "string"
+    },
+    "Settings": {
+      "additionalProperties": false,
+      "properties": {
+        "questions": {
+          "$ref": "#/definitions/QuestionIntensitySetting"
+        }
+      },
+      "required": [
+        "questions"
+      ],
+      "type": "object"
+    },
+    "SheetInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "rowCount": {
+          "type": "number"
+        },
+        "sampleRows": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "columns",
+        "rowCount"
+      ],
+      "type": "object"
+    },
+    "ShowWhen": {
+      "additionalProperties": false,
+      "properties": {
+        "embedding": {
+          "enum": [
+            "off",
+            "on"
+          ],
+          "type": "string"
+        },
+        "llm": {
+          "enum": [
+            "off",
+            "on"
+          ],
+          "type": "string"
+        },
+        "users": {
+          "enum": [
+            "solo",
+            "team"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "SourceDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "batches": {
+          "items": {
+            "$ref": "#/definitions/Batch"
+          },
+          "type": "array"
+        },
+        "source": {
+          "$ref": "#/definitions/SourceView"
+        }
+      },
+      "required": [
+        "source",
+        "batches"
+      ],
+      "type": "object"
+    },
+    "SourceFunnel": {
+      "additionalProperties": false,
+      "properties": {
+        "classified": {
+          "type": "number"
+        },
+        "excluded": {
+          "type": "number"
+        },
+        "raw": {
+          "type": "number"
+        },
+        "read": {
+          "type": "number"
+        },
+        "readFailed": {
+          "type": "number"
+        },
+        "unclassified": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "raw",
+        "readFailed",
+        "excluded",
+        "read",
+        "unclassified",
+        "classified"
+      ],
+      "type": "object"
+    },
+    "SourceId": {
+      "type": "string",
+      "pattern": "^src_"
+    },
+    "SourceKind": {
+      "enum": [
+        "mail",
+        "drive",
+        "code",
+        "folder",
+        "mcp"
+      ],
+      "type": "string"
+    },
+    "SourceLayer": {
+      "enum": [
+        "manual",
+        "auto",
+        "mcp"
+      ],
+      "type": "string"
+    },
+    "SourceList": {
+      "additionalProperties": false,
+      "properties": {
+        "sources": {
+          "items": {
+            "$ref": "#/definitions/SourceView"
+          },
+          "type": "array"
+        },
+        "total": {
+          "additionalProperties": false,
+          "properties": {
+            "raw": {
+              "type": "number"
+            },
+            "sources": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "sources",
+            "raw"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "sources",
+        "total"
+      ],
+      "type": "object"
+    },
+    "SourceMethod": {
+      "enum": [
+        "drop",
+        "export-file",
+        "sync-folder",
+        "watch-folder",
+        "account",
+        "git-url",
+        "mcp-server"
+      ],
+      "type": "string"
+    },
+    "SourcePermission": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed": {
+          "type": "boolean"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "allowed"
+      ],
+      "type": "object"
+    },
+    "SourcePreview": {
+      "additionalProperties": false,
+      "properties": {
+        "estimatedMinutes": {
+          "type": "number"
+        },
+        "extraBytes": {
+          "type": "number"
+        },
+        "folders": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "count": {
+                "type": "number"
+              },
+              "included": {
+                "type": "boolean"
+              },
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "count",
+              "included"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "receiveCount": {
+          "type": "number"
+        },
+        "receiveText": {
+          "type": "string"
+        },
+        "skipped": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "bytes": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "count": {
+                "type": "number"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "count",
+              "bytes"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "totalBytes": {
+          "type": "number"
+        },
+        "totalCount": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "totalCount",
+        "totalBytes",
+        "receiveCount",
+        "receiveText",
+        "skipped",
+        "estimatedMinutes",
+        "extraBytes",
+        "folders"
+      ],
+      "type": "object"
+    },
+    "SourceStatus": {
+      "enum": [
+        "ok",
+        "watching",
+        "receiving",
+        "paused",
+        "reauth-needed",
+        "error"
+      ],
+      "type": "string"
+    },
+    "SourceView": {
+      "additionalProperties": false,
+      "properties": {
+        "addedAt": {
+          "$ref": "#/definitions/IsoDateTime"
+        },
+        "autoSync": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "intervalText": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "enabled",
+                "intervalText"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "batchCount": {
+          "type": "number"
+        },
+        "facts": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "funnel": {
+          "$ref": "#/definitions/SourceFunnel"
+        },
+        "id": {
+          "$ref": "#/definitions/SourceId"
+        },
+        "kind": {
+          "$ref": "#/definitions/SourceKind"
+        },
+        "lastReceivedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IsoDateTime"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "layer": {
+          "$ref": "#/definitions/SourceLayer"
+        },
+        "listRows": {
+          "type": "number"
+        },
+        "location": {
+          "type": "string"
+        },
+        "mcp": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "limitsText": {
+                  "type": "string"
+                },
+                "mapping": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "role": {
+                        "type": "string"
+                      },
+                      "tool": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "role",
+                      "tool"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "operator": {
+                  "type": "string"
+                },
+                "serverName": {
+                  "type": "string"
+                },
+                "toolsRead": {
+                  "type": "number"
+                },
+                "toolsTotal": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "serverName",
+                "operator",
+                "toolsTotal",
+                "toolsRead",
+                "mapping",
+                "limitsText"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "method": {
+          "$ref": "#/definitions/SourceMethod"
+        },
+        "name": {
+          "type": "string"
+        },
+        "ownerId": {
+          "$ref": "#/definitions/MemberId"
+        },
+        "pending": {
+          "additionalProperties": false,
+          "properties": {
+            "classify": {
+              "type": "number"
+            },
+            "read": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "read",
+            "classify"
+          ],
+          "type": "object"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Period"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "permissions": {
+          "items": {
+            "$ref": "#/definitions/SourcePermission"
+          },
+          "type": "array"
+        },
+        "preview": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SourcePreview"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "progress": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "done": {
+                  "type": "number"
+                },
+                "etaMinutes": {
+                  "type": "number"
+                },
+                "total": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "done",
+                "total",
+                "etaMinutes"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "repoIds": {
+          "items": {
+            "$ref": "#/definitions/RepoId"
+          },
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/SourceStatus"
+        },
+        "statusText": {
+          "type": "string"
+        },
+        "storage": {
+          "$ref": "#/definitions/StorageMode"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "addedAt",
+        "autoSync",
+        "batchCount",
+        "facts",
+        "funnel",
+        "id",
+        "kind",
+        "lastReceivedAt",
+        "layer",
+        "listRows",
+        "location",
+        "mcp",
+        "method",
+        "name",
+        "ownerId",
+        "pending",
+        "period",
+        "permissions",
+        "preview",
+        "progress",
+        "provider",
+        "repoIds",
+        "status",
+        "statusText",
+        "storage",
+        "warnings"
+      ],
+      "type": "object"
+    },
+    "StateEffect": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "type": "number"
+            },
+            "from": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/CategoryId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "to": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/CategoryId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": {
+              "const": "move-items",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "count",
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "categoryId": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/CategoryId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "count": {
+              "type": "number"
+            },
+            "type": {
+              "const": "confirm-assumed",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "count",
+            "categoryId"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ruleId": {
+              "$ref": "#/definitions/RuleId"
+            },
+            "type": {
+              "const": "enable-rule",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "ruleId"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "categoryId": {
+              "$ref": "#/definitions/CategoryId"
+            },
+            "type": {
+              "const": "accept-candidate",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "categoryId"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "categoryId": {
+              "$ref": "#/definitions/CategoryId"
+            },
+            "type": {
+              "const": "dismiss-candidate",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "categoryId"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "type": "number"
+            },
+            "decision": {
+              "$ref": "#/definitions/SensitivityDecision"
+            },
+            "type": {
+              "const": "set-sensitivity",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "count",
+            "decision"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "type": "number"
+            },
+            "type": {
+              "const": "quarantine-items",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "count"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "as": {
+              "$ref": "#/definitions/QuestionStatus"
+            },
+            "questionId": {
+              "$ref": "#/definitions/QuestionId"
+            },
+            "type": {
+              "const": "close-question",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "questionId",
+            "as"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "as": {
+              "enum": [
+                "accepted",
+                "dismissed"
+              ],
+              "type": "string"
+            },
+            "suggestionId": {
+              "$ref": "#/definitions/SuggestionId"
+            },
+            "type": {
+              "const": "close-suggestion",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "suggestionId",
+            "as"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "datasetId": {
+              "$ref": "#/definitions/DatasetId"
+            },
+            "type": {
+              "const": "create-dataset",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "datasetId"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "checkNo": {
+              "type": "number"
+            },
+            "datasetId": {
+              "$ref": "#/definitions/DatasetId"
+            },
+            "status": {
+              "enum": [
+                "pass",
+                "warn",
+                "fail"
+              ],
+              "type": "string"
+            },
+            "type": {
+              "const": "set-readiness",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "datasetId",
+            "checkNo",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "requestId": {
+              "$ref": "#/definitions/OutboxRequestId"
+            },
+            "status": {
+              "$ref": "#/definitions/OutboxStatus"
+            },
+            "type": {
+              "const": "set-outbox",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "requestId",
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "categoryId": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/CategoryId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "grade": {
+              "$ref": "#/definitions/ScopeGrade"
+            },
+            "policy": {
+              "$ref": "#/definitions/SendPolicy"
+            },
+            "type": {
+              "const": "set-send-rule",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "categoryId",
+            "grade",
+            "policy"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "const": "log",
+              "type": "string"
+            },
+            "undoable": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "text",
+            "undoable"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "delta": {
+              "type": "number"
+            },
+            "key": {
+              "$ref": "#/definitions/SceneCountKey"
+            },
+            "type": {
+              "const": "adjust-count",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "delta"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "StorageMode": {
+      "enum": [
+        "copied",
+        "referenced"
+      ],
+      "type": "string"
+    },
+    "Suggestion": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/definitions/SuggestionAction"
+          },
+          "type": "array"
+        },
+        "body": {
+          "$ref": "#/definitions/LlmText"
+        },
+        "capability": {
+          "$ref": "#/definitions/Capability"
+        },
+        "categoryIds": {
+          "items": {
+            "$ref": "#/definitions/CategoryId"
+          },
+          "type": "array"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/IsoDateTime"
+        },
+        "datasetId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DatasetId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "$ref": "#/definitions/SuggestionId"
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "kind": {
+          "$ref": "#/definitions/SuggestionKind"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "accepted",
+            "dismissed"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/definitions/LlmText"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "body",
+        "categoryIds",
+        "datasetId",
+        "itemCount",
+        "actions",
+        "capability",
+        "status",
+        "createdAt"
+      ],
+      "type": "object"
+    },
+    "SuggestionAction": {
+      "additionalProperties": false,
+      "properties": {
+        "effects": {
+          "items": {
+            "$ref": "#/definitions/StateEffect"
+          },
+          "type": "array"
+        },
+        "goto": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "primary": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "primary",
+        "effects"
+      ],
+      "type": "object"
+    },
+    "SuggestionId": {
+      "type": "string",
+      "pattern": "^sug_"
+    },
+    "SuggestionKind": {
+      "enum": [
+        "category-candidate",
+        "category-split",
+        "category-confirm",
+        "dataset",
+        "dataset-update",
+        "description-update",
+        "llm-result"
+      ],
+      "type": "string"
+    },
+    "SuggestionList": {
+      "additionalProperties": false,
+      "properties": {
+        "hiddenWithoutEmbedding": {
+          "type": "number"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/definitions/Suggestion"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "suggestions",
+        "total",
+        "hiddenWithoutEmbedding"
+      ],
+      "type": "object"
+    },
+    "SuggestionMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "suggestion",
+          "type": "string"
+        },
+        "suggestionId": {
+          "$ref": "#/definitions/SuggestionId"
+        },
+        "when": {
+          "$ref": "#/definitions/ShowWhen"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "suggestionId"
+      ],
+      "type": "object"
+    },
+    "Summary": {
+      "additionalProperties": false,
+      "properties": {
+        "counts": {
+          "$ref": "#/definitions/SummaryCounts"
+        },
+        "job": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SummaryJob"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "projects": {
+          "items": {
+            "$ref": "#/definitions/SummaryProject"
+          },
+          "type": "array"
+        },
+        "scene": {
+          "$ref": "#/definitions/SceneId"
+        }
+      },
+      "required": [
+        "scene",
+        "projects",
+        "counts",
+        "job"
+      ],
+      "type": "object"
+    },
+    "SummaryCounts": {
+      "additionalProperties": false,
+      "properties": {
+        "categoriesConfirmed": {
+          "type": "number"
+        },
+        "categoryCandidates": {
+          "type": "number"
+        },
+        "curatedItems": {
+          "type": "number"
+        },
+        "datasets": {
+          "type": "number"
+        },
+        "members": {
+          "type": "number"
+        },
+        "outbox": {
+          "type": "number"
+        },
+        "portalConnected": {
+          "type": "number"
+        },
+        "questions": {
+          "type": "number"
+        },
+        "rawItems": {
+          "type": "number"
+        },
+        "sources": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "sources",
+        "rawItems",
+        "curatedItems",
+        "questions",
+        "outbox",
+        "categoriesConfirmed",
+        "categoryCandidates",
+        "datasets",
+        "portalConnected",
+        "members"
+      ],
+      "type": "object"
+    },
+    "SummaryJob": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "percent": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "percent"
+      ],
+      "type": "object"
+    },
+    "SummaryKind": {
+      "enum": [
+        "extracted",
+        "llm",
+        "none"
+      ],
+      "type": "string"
+    },
+    "SummaryProject": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "itemCount"
+      ],
+      "type": "object"
+    },
+    "TextMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "$ref": "#/definitions/Capability"
+        },
+        "from": {
+          "enum": [
+            "coordinator",
+            "user"
+          ],
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "text",
+          "type": "string"
+        },
+        "text": {
+          "$ref": "#/definitions/LlmText"
+        },
+        "when": {
+          "$ref": "#/definitions/ShowWhen"
+        }
+      },
+      "required": [
+        "from",
+        "id",
+        "kind",
+        "text"
+      ],
+      "type": "object"
+    },
+    "UnclassifiedReason": {
+      "enum": [
+        "no-text",
+        "no-neighbors",
+        "between-two",
+        "in-candidate"
+      ],
+      "type": "string"
+    },
+    "Validity": {
+      "additionalProperties": false,
+      "properties": {
+        "expired": {
+          "type": "boolean"
+        },
+        "from": {
+          "$ref": "#/definitions/IsoDate"
+        },
+        "to": {
+          "$ref": "#/definitions/IsoDate"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "expired"
+      ],
+      "type": "object"
+    },
+    "VectorState": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "ready-text-only",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "dimensions": {
+              "type": "number"
+            },
+            "madeAt": {
+              "$ref": "#/definitions/IsoDate"
+            },
+            "model": {
+              "type": "string"
+            },
+            "status": {
+              "const": "made",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "model",
+            "dimensions",
+            "madeAt"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "VerdictReportMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "batchId": {
+          "$ref": "#/definitions/BatchId"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "verdict-report",
+          "type": "string"
+        },
+        "when": {
+          "$ref": "#/definitions/ShowWhen"
+        }
+      },
+      "required": [
+        "batchId",
+        "id",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "VersionChain": {
+      "additionalProperties": false,
+      "properties": {
+        "canonicalId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ItemId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changes": {
+          "items": {
+            "$ref": "#/definitions/LlmText"
+          },
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/definitions/VersionChainId"
+        },
+        "itemIds": {
+          "items": {
+            "$ref": "#/definitions/ItemId"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "itemIds",
+        "canonicalId",
+        "changes"
+      ],
+      "type": "object"
+    },
+    "VersionChainId": {
+      "type": "string",
+      "pattern": "^vc_"
+    },
+    "Visibility": {
+      "enum": [
+        "private",
+        "shared"
+      ],
+      "type": "string"
+    },
+    "WorkProject": {
+      "additionalProperties": false,
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "clientOrgId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/OrgId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "$ref": "#/definitions/WorkProjectId"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "period": {
+          "$ref": "#/definitions/Period"
+        },
+        "repoIds": {
+          "items": {
+            "$ref": "#/definitions/RepoId"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "aliases",
+        "clientOrgId",
+        "period",
+        "repoIds",
+        "note"
+      ],
+      "type": "object"
+    },
+    "WorkProjectId": {
+      "type": "string",
+      "pattern": "^wp_"
+    },
+    "YearMonth": {
+      "type": "string"
+    }
+  }
+}

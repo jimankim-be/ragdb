@@ -1,0 +1,176 @@
+{
+  "note": "제품 정의 값을 뜬 기록입니다. packages/contract/scripts/snapshot-definitions.ts 가 씁니다. 손으로 고치지 않습니다.",
+  "takenAt": "2026-12-27T17:14:43.640Z",
+  "model": {
+    "source": "packages/contract/web-snapshot",
+    "snapshotTakenAt": "2026-12-27T17:14:37.645Z",
+    "files": [
+      {
+        "path": "demo/state.ts",
+        "sha256": "29cb7fd5085e33afd50121cab3c04819e9d341527589e90085ca6e46c551f717",
+        "values": [
+          "DEFAULT_DEMO_STATE",
+          "EMBEDDING_LABEL",
+          "LLM_LABEL",
+          "SCENES",
+          "USERS_LABEL"
+        ],
+        "functions": [
+          "applyScene",
+          "applyUsers",
+          "isSceneId",
+          "sceneLabel"
+        ]
+      },
+      {
+        "path": "model/activity.ts",
+        "sha256": "853ee7594ae857117e8fc76e721be0a6c11769dd14b1ad12b65fde8fb7328f7d",
+        "values": [
+          "MEMBER_ROLE_LABEL"
+        ],
+        "functions": []
+      },
+      {
+        "path": "model/category.ts",
+        "sha256": "475a177f611af4b1b1bc3c6b0cad865bd2a02298adaf25671bd1bf45f556c8bb",
+        "values": [
+          "CATEGORY_STAGE_LABEL",
+          "DUPLICATE_TIER_LABEL"
+        ],
+        "functions": []
+      },
+      {
+        "path": "model/common.ts",
+        "sha256": "2881bf0517e9276771a3d202a2ca99cfa05531aed724ad35d70d09ce8462aa71",
+        "values": [],
+        "functions": [
+          "pickByEmbedding",
+          "pickByLlm"
+        ]
+      },
+      {
+        "path": "model/coordinator.ts",
+        "sha256": "4943e576f905150f1087461ef6b1d262483e052b2b474cd23ab84110d2353b4b",
+        "values": [
+          "ALWAYS_ASKED_QUESTIONS",
+          "DEFAULT_QUESTION_INTENSITY",
+          "QUESTION_INTENSITY_LEVELS",
+          "RULE_ORIGIN_LABEL"
+        ],
+        "functions": [
+          "isMandatoryQuestion",
+          "questionIntensityLevel"
+        ]
+      },
+      {
+        "path": "model/dataset.ts",
+        "sha256": "e9450fd6657ba3dd307522bf963dc67f3085d06c2af3103af3b22292cd13fd0b",
+        "values": [
+          "USAGE_FIT_LABEL"
+        ],
+        "functions": []
+      },
+      {
+        "path": "model/dialogue.ts",
+        "sha256": "6dbed11d8bf7360daa1c6b1f372bf1038769837a72ed2ecba9838071b1f48f44",
+        "values": [],
+        "functions": []
+      },
+      {
+        "path": "model/ids.ts",
+        "sha256": "ea7dd2d5e267c87389f759cf73887a987a1acca37cfefbba5dd8483adc89d0a9",
+        "values": [
+          "ID_PREFIX",
+          "ITEM_ID_RULE"
+        ],
+        "functions": [
+          "batchId",
+          "buildId",
+          "bulkItemId",
+          "isBulkItemId",
+          "isFeaturedItemId"
+        ]
+      },
+      {
+        "path": "model/item.ts",
+        "sha256": "b64c55313f5666a9ff58fc36c3a8e20d1715e5a6fa1f03e07156a4d6d30819a9",
+        "values": [
+          "CLASSIFICATION_LABEL",
+          "CODE_ROLE_LABEL",
+          "DOCUMENT_FORMAT_LABEL",
+          "FIELD_ORIGIN_LABEL",
+          "ITEM_PROGRESS_LABEL",
+          "QUARANTINE_REASON_LABEL",
+          "READ_FAILURE_LABEL",
+          "READ_QUALITY_LABEL",
+          "SENSITIVE_TYPE_LABEL",
+          "SENSITIVITY_DECISION_LABEL",
+          "STORAGE_MODE_LABEL",
+          "SUMMARY_KIND_LABEL",
+          "UNCLASSIFIED_REASON_LABEL"
+        ],
+        "functions": []
+      },
+      {
+        "path": "model/llm.ts",
+        "sha256": "ca4d165aa3df2e07a41632a81f55aae5289f8f11e11314dde6bb3d59b8cc8a0f",
+        "values": [
+          "LLM_PURPOSE_LABEL",
+          "OUTBOX_APPROVAL_LABEL",
+          "SCOPE_GRADES",
+          "SEND_POLICY_HELP",
+          "SEND_POLICY_LABEL"
+        ],
+        "functions": [
+          "approvalOptionsFor"
+        ]
+      },
+      {
+        "path": "model/scene.ts",
+        "sha256": "5712ffc9d12a789913fbdd81c0544b669f7e14ffdf67d7fb01d0338770a6cc4d",
+        "values": [],
+        "functions": []
+      },
+      {
+        "path": "model/source.ts",
+        "sha256": "7d40178fb53cf5357ae420381153767506148e09a0c01311fd821f11f92b6332",
+        "values": [
+          "BATCH_STATUS_LABEL",
+          "SOURCE_LAYER_LABEL",
+          "SOURCE_METHOD_LABEL",
+          "SOURCE_STATUS_LABEL"
+        ],
+        "functions": []
+      },
+      {
+        "path": "model/world.ts",
+        "sha256": "20c916077f2d202c6d05ca692e2637a1c988f1f84ab6067a5d3f842c73c0d85c",
+        "values": [],
+        "functions": []
+      }
+    ]
+  },
+  "world": {
+    "source": "web/src",
+    "takenAt": "2026-12-24T08:43:29.153Z",
+    "files": [
+      {
+        "path": "mocks/data/world/datasets.ts",
+        "sha256": "cf73c67a8622869d6ae833c78f6f7bd0a08b1a0b1d6d961572bf3f72e4878d0c",
+        "values": [
+          "READINESS_CHECKS",
+          "PORTAL_QUESTIONS"
+        ],
+        "functions": []
+      },
+      {
+        "path": "mocks/data/world/members.ts",
+        "sha256": "456eae88f2bc973b81da0b06f82767ed48f597ff89def05afb72eb176b638537",
+        "values": [
+          "ROLE_PERMISSIONS"
+        ],
+        "functions": []
+      }
+    ]
+  }
+}

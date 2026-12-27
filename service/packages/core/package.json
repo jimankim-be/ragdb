@@ -1,0 +1,10 @@
+{
+  "name": "@ragdb/core",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Scope, 포트 인터페이스, 흐름의 걸음, 일꾼 조립 규약, 오류 갈래",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@ragdb/contract": "*" },
+  "devDependencies": {}
+}

@@ -1,0 +1,33 @@
+{
+  "name": "@ragdb/contract",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "화면 계약: web 형식의 사본, ID 규칙, v1 요청 스키마, 응답 겉모양",
+  "scripts": {
+    "contract:gen": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/gen-schema.ts",
+    "contract:gen:check": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/gen-schema.ts --check",
+    "contract:defs": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/snapshot-definitions.ts --write",
+    "contract:defs:check": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/snapshot-definitions.ts --check",
+    "contract:check": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/contract-check.ts",
+    "contract:test": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/contract-test.ts",
+    "contract:types": "node ../../node_modules/typescript/bin/tsc -p check/tsconfig.json"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./web-model": "./src/web-model.ts",
+    "./ids": "./src/ids.ts",
+    "./views": "./src/views/index.ts",
+    "./v1": "./src/v1/index.ts",
+    "./mock-fields": "./src/mock-fields.ts",
+    "./definitions": "./src/product-definitions.ts"
+  },
+  "dependencies": {
+    "ulid": "3.0.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ts-json-schema-generator": "3.0.0"
+  }
+}

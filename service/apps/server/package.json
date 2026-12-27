@@ -1,0 +1,27 @@
+{
+  "name": "@ragdb/server",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "HTTP 서버(127.0.0.1)와 조립 지점",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ragdb/blobstore": "*",
+    "@ragdb/contract": "*",
+    "@ragdb/core": "*",
+    "@ragdb/extract": "*",
+    "@ragdb/ingest": "*",
+    "@ragdb/jobs": "*",
+    "@ragdb/queries": "*",
+    "@ragdb/search": "*",
+    "@ragdb/store": "*",
+    "fastify": "5.12.10",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@ragdb/testkit": "*",
+    "ajv": "8.20.0"
+  }
+}

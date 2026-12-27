@@ -1,0 +1,256 @@
+{
+  "seed": 20260105,
+  "digest": "4dd2ee9e75246b96d81877e83ac6ea8c992879396e160e8493868c612fed6bb2",
+  "files": [
+    {
+      "path": "library-loans/.env",
+      "sizeBytes": 72,
+      "sha256": "f82d2ea0ff051e7aaf58283a12f63358d47271218fa3bf9011deeb4e535ac777"
+    },
+    {
+      "path": "library-loans/.env.example",
+      "sizeBytes": 120,
+      "sha256": "ff8bf2d6a53a6877874b6933c86bf3edabd6eea034caf5f5ca2e2e2ee176e050"
+    },
+    {
+      "path": "library-loans/.gitignore",
+      "sizeBytes": 41,
+      "sha256": "41513ac46c9d979b405ca4e8b895493542912a224c83c3c6133b3cac10792031"
+    },
+    {
+      "path": "library-loans/README.md",
+      "sizeBytes": 266,
+      "sha256": "bef2ffce89a67f13c9fc0cecb9d0c9e3a1064194566c3bf3bb80b0958879ed42"
+    },
+    {
+      "path": "library-loans/Thumbs.db",
+      "sizeBytes": 27,
+      "sha256": "b3f4d7b2e9d4c5d82b21b5e69b6d0d7118e59881e255e5a872a144bde7a87bc5"
+    },
+    {
+      "path": "library-loans/build/release-notes.md",
+      "sizeBytes": 80,
+      "sha256": "d52e7e382da3b8b0d0bae5e51a59da3c8d2a524a38a13629eeef78b83fef8363"
+    },
+    {
+      "path": "library-loans/config/app.yaml",
+      "sizeBytes": 116,
+      "sha256": "23ec5d31deb403301e36b202357d6119675e780dca1a46d1b71a7ea0af65b96f"
+    },
+    {
+      "path": "library-loans/config/local.key",
+      "sizeBytes": 36,
+      "sha256": "b56b622f1b79a8fca8c3cd55b5cfcaef9de85007b3cabad7a2b46ad0bf36517a"
+    },
+    {
+      "path": "library-loans/config/signing.conf",
+      "sizeBytes": 269,
+      "sha256": "22e145b93a57e674a2780012e06fa2a15cd04ca88156f05e2f9c656d87050f0f"
+    },
+    {
+      "path": "library-loans/coverage/lcov.info",
+      "sizeBytes": 47,
+      "sha256": "2f3c9695fc8aacc25b5dcfce42b17b98f7562a57c5461af0cef9e3503409e03e"
+    },
+    {
+      "path": "library-loans/db/schema.sql",
+      "sizeBytes": 345,
+      "sha256": "a36e37d20c1e4054ad205c57fa3e9d1842a47f6e3d3779389d8c9e03bfbb9213"
+    },
+    {
+      "path": "library-loans/debug.log",
+      "sizeBytes": 41,
+      "sha256": "4f46f895795612e752e14bdb4fd1cb2f6df4c53e326fc4d5aec525c9a3792995"
+    },
+    {
+      "path": "library-loans/dist/bundle.js",
+      "sizeBytes": 49,
+      "sha256": "1c3eadf99920d290f9f85a5f7e0ff084547e3ff8c962a89b034b3cfccfcb9bab"
+    },
+    {
+      "path": "library-loans/docs/연체료 정책.md",
+      "sizeBytes": 171,
+      "sha256": "2b48680d3d5928f0e5b4434eed9d0e02181166541bfe740316e4fe25d49c66a5"
+    },
+    {
+      "path": "library-loans/docs/옛 대출 규정.md",
+      "sizeBytes": 98,
+      "sha256": "4584b3e35986eba78986553ea3a7b312d93092a1ce4234e4b7ac74d554a1f02c"
+    },
+    {
+      "path": "library-loans/docs/회원 등급 안내.md",
+      "sizeBytes": 147,
+      "sha256": "dd6ad4e29d4fc63586b213b8d77fb56708d247795e91612405e85404c192c367"
+    },
+    {
+      "path": "library-loans/legacy/공지 cp949.txt",
+      "sizeBytes": 89,
+      "sha256": "ff4860809951a3b8ce65aa82a907fc0245a138117d12a3f0f11324ead79caecc"
+    },
+    {
+      "path": "library-loans/node_modules/left-pad/index.js",
+      "sizeBytes": 68,
+      "sha256": "25c2a28be8633e50f4b75d79a558f86ccca105b5e9d629ce12881b24e860553e"
+    },
+    {
+      "path": "library-loans/node_modules/left-pad/package.json",
+      "sizeBytes": 51,
+      "sha256": "375ed2b7314c9ded5112e00190944925c6f8c7cb21fb450569a6cb6562207816"
+    },
+    {
+      "path": "library-loans/notes/할 일.txt",
+      "sizeBytes": 67,
+      "sha256": "c52e9cc36a2a28dd71059c804e65dffc908fd3c33549fd7597707ac0af023872"
+    },
+    {
+      "path": "library-loans/out/report-draft.txt",
+      "sizeBytes": 31,
+      "sha256": "763f4af80daafa3fa8ac40599a93fd113b5bf601162d374a62c352573f168b07"
+    },
+    {
+      "path": "library-loans/package-lock.json",
+      "sizeBytes": 94,
+      "sha256": "204373e26a0211aaeb27a71ebb8f332805cd70636d41bc3b0f6bc623600bbe46"
+    },
+    {
+      "path": "library-loans/package.json",
+      "sizeBytes": 160,
+      "sha256": "95069af2970bf0bc06916635a0c67edbac5ac0557f78866d0d7c3089c7a71635"
+    },
+    {
+      "path": "library-loans/src/loan/LoanCancelService.copy.ts",
+      "sizeBytes": 606,
+      "sha256": "5a32b1d7e4e7dde9724d758dc98b44b63467c17fa6712586fac0e0cdc6fe3b4a"
+    },
+    {
+      "path": "library-loans/src/loan/LoanCancelService.ts",
+      "sizeBytes": 606,
+      "sha256": "5a32b1d7e4e7dde9724d758dc98b44b63467c17fa6712586fac0e0cdc6fe3b4a"
+    },
+    {
+      "path": "library-loans/src/loan/late_fee_rule.ts",
+      "sizeBytes": 414,
+      "sha256": "e713e50a10f54b7a4372d89a1fd101b6b03ad6967d464d6d090a410cae918285"
+    },
+    {
+      "path": "library-loans/src/member/__init__.py",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "library-loans/src/member/member_grade.py",
+      "sizeBytes": 294,
+      "sha256": "bbdde4c8afb2111d014ad32eda4bc8bb3bb7d710008c3ee6a99c19f3edaaf8bc"
+    },
+    {
+      "path": "library-loans/src/reservation/ReservationQueue.java",
+      "sizeBytes": 409,
+      "sha256": "74cfc40029832f4d4f3e75a15c63da44499d0f8a40d3de9664a0475bde19b368"
+    },
+    {
+      "path": "library-docs/.DS_Store",
+      "sizeBytes": 21,
+      "sha256": "92104fab63f107cdc6cf1ef7989e20a1774fb2c4391d6eb19e25ae8adab1790a"
+    },
+    {
+      "path": "library-docs/규정/~$연체료 규정.docx",
+      "sizeBytes": 29,
+      "sha256": "5d1802e3d62cb380f380326f68e82cf6eff667321409427c45ee99bf48ee3a3b"
+    },
+    {
+      "path": "library-docs/규정/대출 규정.pdf",
+      "sizeBytes": 3039,
+      "sha256": "b93dd20eb45a3cc71dfa309ce6decb9c0ca7ff7cb3c00eaa0cad056f1603c737"
+    },
+    {
+      "path": "library-docs/규정/대출 내역 (암호).pdf",
+      "sizeBytes": 2146,
+      "sha256": "be1dc2ad4f0a9d31a3d7dc0cb405f2ba245de9bd7750418e101106712e586549"
+    },
+    {
+      "path": "library-docs/규정/연체료 규정 (손상).docx",
+      "sizeBytes": 1445,
+      "sha256": "d5e5d5e3cb0744b5d0803a39503ecd1830b0da2759452681caac796d99743b94"
+    },
+    {
+      "path": "library-docs/규정/연체료 규정.docx",
+      "sizeBytes": 2409,
+      "sha256": "b4959dcb7d437b741fb12888a5f6f2d8d944201dcbae487b0a07c64214809b7f"
+    },
+    {
+      "path": "library-docs/규정/예약 안내.hwpx",
+      "sizeBytes": 3332,
+      "sha256": "024e146d2a3516af6399dd74108a294df4ae0bf1393126f2690d99aa8760ad9b"
+    },
+    {
+      "path": "library-docs/규정/옛 대출 규정.hwp",
+      "sizeBytes": 2048,
+      "sha256": "3ea69a8680c2d90ed4f9d4953b665276ae97342b5d31f163177705066df9fd1f"
+    },
+    {
+      "path": "library-docs/그림/열람실 안내.png",
+      "sizeBytes": 79,
+      "sha256": "f3916ecb8f079ed727e94011564003da0544643163d441ad42bf70f4a2cae963"
+    },
+    {
+      "path": "library-docs/긴 경로/01-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-1/02-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-2/03-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-3/04-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-4/05-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-5/06-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-6/07-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-7/08-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-8/09-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-9/연체료 계산 예시.txt",
+      "sizeBytes": 56,
+      "sha256": "4e7d644ab96fca5e9990b61d79f85d0a6a90640fb76bbdc7615c493901729b52"
+    },
+    {
+      "path": "library-docs/메모/공지 cp949.txt",
+      "sizeBytes": 68,
+      "sha256": "5aa43e87414f853299e55ba4a0d2892cdd365e35997a07cb058b0240fc5fb8b2"
+    },
+    {
+      "path": "library-docs/메모/반납 안내.md",
+      "sizeBytes": 105,
+      "sha256": "c16f3347ce283da957f61bbecb7588aeb2ad1b8c57e4abfa045efcaa4369ad58"
+    },
+    {
+      "path": "library-docs/메모/회원 안내 사본.txt",
+      "sizeBytes": 119,
+      "sha256": "f976b311728e82077ed0744ab46d71243bd8d04164e3aa40e083f88c2de02122"
+    },
+    {
+      "path": "library-docs/메모/회원 안내.txt",
+      "sizeBytes": 119,
+      "sha256": "f976b311728e82077ed0744ab46d71243bd8d04164e3aa40e083f88c2de02122"
+    },
+    {
+      "path": "library-docs/메모/회의 메모 utf16.txt",
+      "sizeBytes": 60,
+      "sha256": "e15126d560293a3f889be11f5e3d843a3b7a84ea0e515c01d76f1a2173cd5f0e"
+    },
+    {
+      "path": "library-docs/발표/도서관 이용 안내.pptx",
+      "sizeBytes": 6601,
+      "sha256": "8dee95efbf280b5251a6dd844f72f4c7d02f0fa9a50dc751f5fc5f0d7194189f"
+    },
+    {
+      "path": "library-docs/보관/2025 자료.zip",
+      "sizeBytes": 311,
+      "sha256": "1707cc6d192f13c452980b3efdaae6f1178bc88dae0ed52cb341279a9d16931b"
+    },
+    {
+      "path": "library-docs/빈 파일.txt",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "library-docs/설정/backup.conf",
+      "sizeBytes": 285,
+      "sha256": "b50161aa2e0e583a90a876c1b9de0c28a049b6cdccff7252ed6648e296492f52"
+    },
+    {
+      "path": "library-docs/통계/2026 대출 통계.xlsx",
+      "sizeBytes": 2412,
+      "sha256": "0c1f89575d1ae8dda8884cdfe46b9aeabeac4b8400c4b97ff57f54e2f0691bf1"
+    },
+    {
+      "path": "library-docs/회의록/예약 정책 회의록.md",
+      "sizeBytes": 76,
+      "sha256": "001864717241d90689a1a6bf4a7b9a820b177996af6a66f850d853ea1f025578"
+    }
+  ]
+}

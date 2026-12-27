@@ -1,0 +1,380 @@
+{
+  "note": "형식 파일(model/*.ts, demo/state.ts)의 실행 값입니다. packages/contract/scripts/snapshot-definitions.ts 가 사본(web-snapshot)에서 뜹니다. 손으로 고치지 않습니다.",
+  "files": {
+    "demo/state.ts": {
+      "DEFAULT_DEMO_STATE": {
+        "scene": "dataset-ready",
+        "llm": "off",
+        "embedding": "on",
+        "users": "solo"
+      },
+      "EMBEDDING_LABEL": {
+        "off": "임베딩 꺼짐",
+        "on": "임베딩 켜짐"
+      },
+      "LLM_LABEL": {
+        "off": "LLM 없음",
+        "on": "LLM 연결됨"
+      },
+      "SCENES": [
+        {
+          "id": "empty",
+          "label": "빈 상태",
+          "hint": "자료가 하나도 없는 처음 상태입니다."
+        },
+        {
+          "id": "first-ingest",
+          "label": "첫 투입 직후",
+          "hint": "폴더 하나를 막 던져 넣어 받는 중인 상태입니다."
+        },
+        {
+          "id": "classifying",
+          "label": "분류 중",
+          "hint": "자료를 다 받았고 코디네이터가 분류하고 있는 상태입니다."
+        },
+        {
+          "id": "dataset-ready",
+          "label": "데이터세트 완성",
+          "hint": "정리와 카테고리 확정이 끝나, 데이터세트 3개 가운데 하나가 내보낼 수 있는 상태입니다."
+        },
+        {
+          "id": "multi-user",
+          "label": "다중 사용자",
+          "hint": "여러 사람이 로그인해 함께 쓰는 포털 상태입니다."
+        }
+      ],
+      "USERS_LABEL": {
+        "solo": "혼자",
+        "team": "팀"
+      }
+    },
+    "model/activity.ts": {
+      "MEMBER_ROLE_LABEL": {
+        "owner": "소유자",
+        "admin": "관리자",
+        "uploader": "올리는 사람",
+        "viewer": "조회하는 사람"
+      }
+    },
+    "model/category.ts": {
+      "CATEGORY_STAGE_LABEL": {
+        "candidate": "후보",
+        "confirmed": "확정"
+      },
+      "DUPLICATE_TIER_LABEL": {
+        "identical": "완전 동일",
+        "near": "거의 동일",
+        "semantic": "내용이 같음"
+      }
+    },
+    "model/coordinator.ts": {
+      "ALWAYS_ASKED_QUESTIONS": [
+        {
+          "key": "sensitive",
+          "label": "민감정보",
+          "kinds": [
+            "mandatory-sensitive"
+          ],
+          "why": "민감정보로 보이는 자료를 어떻게 다룰지는 추천안으로 넘기지 않습니다."
+        },
+        {
+          "key": "delete",
+          "label": "삭제",
+          "kinds": [
+            "mandatory-exclude"
+          ],
+          "why": "자료를 정리에서 빼거나 지우는 일은 묻고 나서 합니다."
+        },
+        {
+          "key": "send",
+          "label": "전송",
+          "kinds": [
+            "mandatory-llm-scope"
+          ],
+          "why": "LLM 으로 나가는 범위를 넓히는 일은 묻고 나서 합니다."
+        },
+        {
+          "key": "collect",
+          "label": "수집 범위",
+          "kinds": [
+            "mandatory-collect-scope"
+          ],
+          "why": "수집 범위를 넓히는 일은 묻고 나서 합니다."
+        }
+      ],
+      "DEFAULT_QUESTION_INTENSITY": "quiet",
+      "QUESTION_INTENSITY_LEVELS": [
+        {
+          "id": "quiet",
+          "label": "조용히",
+          "dailyLimit": 3,
+          "limitText": "하루 3개",
+          "overflowText": "나머지는 추천안으로 가정하고 가정 목록에 적어 둡니다. 원하실 때 몰아서 살필 수 있습니다."
+        },
+        {
+          "id": "normal",
+          "label": "보통",
+          "dailyLimit": 10,
+          "limitText": "하루 10개",
+          "overflowText": "나머지는 추천안으로 가정하고 가정 목록에 적어 둡니다."
+        },
+        {
+          "id": "thorough",
+          "label": "꼼꼼히",
+          "dailyLimit": null,
+          "limitText": "제한 없음",
+          "overflowText": "가정으로 넘기지 않고 모두 묻습니다."
+        }
+      ],
+      "RULE_ORIGIN_LABEL": {
+        "default": "기본 규칙",
+        "answer": "질문의 답에서",
+        "user": "직접 만듦",
+        "llm": "LLM 이 답을 규칙으로 바꿈"
+      }
+    },
+    "model/dataset.ts": {
+      "USAGE_FIT_LABEL": {
+        "good": "잘 맞음",
+        "fair": "보통",
+        "poor": "맞지 않음"
+      }
+    },
+    "model/ids.ts": {
+      "ID_PREFIX": {
+        "item": "itm_",
+        "person": "per_",
+        "org": "org_",
+        "member": "mem_",
+        "workProject": "wp_",
+        "productProject": "prj_",
+        "repo": "repo_",
+        "source": "src_",
+        "batch": "bat_",
+        "category": "cat_",
+        "categoryGroup": "grp_",
+        "dataset": "ds_",
+        "chunk": "chk_",
+        "rule": "rule_",
+        "assumption": "asm_",
+        "question": "q_",
+        "suggestion": "sug_",
+        "outboxRequest": "out_",
+        "transmission": "tx_",
+        "llmConnection": "llm_",
+        "activity": "act_",
+        "duplicateGroup": "dup_",
+        "versionChain": "vc_",
+        "dialogue": "dlg_",
+        "testQuestion": "tq_"
+      },
+      "ITEM_ID_RULE": {
+        "featured": {
+          "$regexp": "^itm_[0-9ac-f][0-9a-f]{5}$",
+          "flags": ""
+        },
+        "bulk": {
+          "$regexp": "^itm_b\\d{5}$",
+          "flags": ""
+        }
+      }
+    },
+    "model/item.ts": {
+      "CLASSIFICATION_LABEL": {
+        "confirmed": "확정",
+        "assumed": "가정",
+        "asked": "질문함에 올라감",
+        "unclassified": "미분류"
+      },
+      "CODE_ROLE_LABEL": {
+        "code": "코드",
+        "doc": "문서",
+        "config": "설정",
+        "test": "시험",
+        "asset": "그 밖(그림·글꼴 등)"
+      },
+      "DOCUMENT_FORMAT_LABEL": {
+        "pdf": "PDF",
+        "pdf-scan": "스캔 PDF",
+        "hwp": "한글 문서",
+        "docx": "워드 문서",
+        "xlsx": "표(엑셀)",
+        "pptx": "발표 자료",
+        "image": "그림",
+        "text": "텍스트",
+        "markdown": "마크다운",
+        "zip": "압축 파일",
+        "design": "디자인 원본",
+        "dwg": "도면",
+        "shortcut": "Google 문서 바로가기",
+        "other": "그 밖"
+      },
+      "FIELD_ORIGIN_LABEL": {
+        "extracted": "추출",
+        "inferred": "추정",
+        "manual": "직접 고침",
+        "assumed": "가정",
+        "llm": "LLM",
+        "rule": "규칙 검사"
+      },
+      "ITEM_PROGRESS_LABEL": {
+        "waiting-read": "아직 읽지 않음",
+        "waiting-classify": "아직 분류 전",
+        "done": "처리 끝남"
+      },
+      "QUARANTINE_REASON_LABEL": {
+        "sensitive": "민감정보 의심",
+        "secret": "비밀 값",
+        "read-failed": "읽기 실패·형식",
+        "scan-no-text": "글자가 없는 스캔",
+        "macro": "실행 파일·매크로 포함",
+        "too-large": "상한 초과",
+        "instruction-like": "지시문으로 보이는 문장"
+      },
+      "READ_FAILURE_LABEL": {
+        "password": "암호 걸림",
+        "corrupt": "손상",
+        "unsupported": "지원하지 않는 형식",
+        "too-large": "상한 초과"
+      },
+      "READ_QUALITY_LABEL": {
+        "good": "좋음",
+        "fair": "보통",
+        "poor": "나쁨"
+      },
+      "SENSITIVE_TYPE_LABEL": {
+        "rrn": "주민등록번호",
+        "account": "계좌번호",
+        "card": "카드번호",
+        "phone": "전화번호",
+        "email": "메일 주소",
+        "business-no": "사업자등록번호",
+        "person-name": "사람 이름",
+        "address": "주소",
+        "password": "비밀번호",
+        "api-key": "API 키",
+        "token": "접속 토큰"
+      },
+      "SENSITIVITY_DECISION_LABEL": {
+        "pending": "결정 전",
+        "mask": "가리고 사용",
+        "keep": "그대로 사용",
+        "exclude": "정리 공간에서 뺌"
+      },
+      "STORAGE_MODE_LABEL": {
+        "copied": "보관소로 복사",
+        "referenced": "위치만 기억"
+      },
+      "SUMMARY_KIND_LABEL": {
+        "extracted": "뽑아낸 요약",
+        "llm": "LLM 요약",
+        "none": "요약 없음"
+      },
+      "UNCLASSIFIED_REASON_LABEL": {
+        "no-text": "내용을 읽지 못함",
+        "no-neighbors": "비슷한 자료가 없음",
+        "between-two": "두 곳에 걸침",
+        "in-candidate": "새 카테고리 후보에 묶임"
+      }
+    },
+    "model/llm.ts": {
+      "LLM_PURPOSE_LABEL": {
+        "classify": "분류",
+        "summarize": "요약",
+        "name-category": "카테고리 이름 짓기",
+        "describe": "설명서 문장",
+        "report": "보고 문장",
+        "answer-to-rule": "답을 규칙으로",
+        "instruction": "말로 시키는 정리",
+        "test-questions": "시험 질문 만들기",
+        "read-image": "그림·스캔 읽기"
+      },
+      "OUTBOX_APPROVAL_LABEL": {
+        "approve-always": "승인하고 앞으로 허용",
+        "approve-once": "이번만 승인",
+        "reject": "거절",
+        "later": "나중에"
+      },
+      "SCOPE_GRADES": [
+        {
+          "grade": 0,
+          "name": "통계",
+          "what": "건수·분포·카테고리 이름만",
+          "defaultPolicy": "always",
+          "suggestAlways": false
+        },
+        {
+          "grade": 1,
+          "name": "메타데이터",
+          "what": "파일명, 경로, 날짜, 보낸 사람 등 카드 내용",
+          "defaultPolicy": "ask",
+          "suggestAlways": true
+        },
+        {
+          "grade": 2,
+          "name": "앞부분",
+          "what": "제목과 본문 첫 500자",
+          "defaultPolicy": "ask",
+          "suggestAlways": true
+        },
+        {
+          "grade": 3,
+          "name": "전문",
+          "what": "정리본 본문 전체",
+          "defaultPolicy": "ask",
+          "suggestAlways": true
+        },
+        {
+          "grade": 4,
+          "name": "원본·그림",
+          "what": "원본 파일, 그림, 스캔 이미지",
+          "defaultPolicy": "ask-every",
+          "suggestAlways": false
+        }
+      ],
+      "SEND_POLICY_HELP": {
+        "always": "묻지 않고 보냅니다. 보낸 것은 활동 기록에 남습니다.",
+        "ask": "처음 나갈 때 한 번 묻습니다. 승인하면서 '앞으로 허용'을 고르면 다시 묻지 않습니다.",
+        "ask-every": "나갈 때마다 전송함에서 승인을 받습니다.",
+        "never": "어떤 요청에도 넣지 않습니다."
+      },
+      "SEND_POLICY_LABEL": {
+        "always": "항상 허용",
+        "ask": "처음 한 번 묻기",
+        "ask-every": "매번 묻기",
+        "never": "절대 불가"
+      }
+    },
+    "model/source.ts": {
+      "BATCH_STATUS_LABEL": {
+        "receiving": "받는 중",
+        "reading": "읽어 내는 중",
+        "classifying": "분류 중",
+        "done": "끝남",
+        "reverted": "되돌림"
+      },
+      "SOURCE_LAYER_LABEL": {
+        "manual": "수동",
+        "auto": "자동",
+        "mcp": "MCP"
+      },
+      "SOURCE_METHOD_LABEL": {
+        "drop": "던져 넣기",
+        "export-file": "내보내기 파일",
+        "sync-folder": "동기화 폴더",
+        "watch-folder": "폴더 감시",
+        "account": "계정 연결",
+        "git-url": "git 주소",
+        "mcp-server": "MCP"
+      },
+      "SOURCE_STATUS_LABEL": {
+        "ok": "받음",
+        "watching": "감시 중",
+        "receiving": "받는 중",
+        "paused": "잠시 멈춤",
+        "reauth-needed": "재인증 필요",
+        "error": "오류"
+      }
+    }
+  }
+}

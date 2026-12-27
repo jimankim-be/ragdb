@@ -1,0 +1,2208 @@
+{
+  "version": 1,
+  "seed": 20260105,
+  "mtimeMs": 1767571200000,
+  "note": "빈 작업 공간에 처음 넣었을 때의 기대값입니다. scripts/gen-fixtures.ts 가 만듭니다. 손으로 고치지 않습니다.",
+  "fixtures": {
+    "library-loans": {
+      "name": "library-loans",
+      "root": "library-loans",
+      "description": "소스코드 저장소 모양의 폴더(가상의 도서관 대출 관리 시스템)",
+      "modes": {
+        "walk": {
+          "scanMode": "walk",
+          "sourceKind": "folder",
+          "storage": "copied",
+          "entries": [
+            {
+              "path": ".env",
+              "pathKey": ".env",
+              "isDir": false,
+              "outcome": "excluded",
+              "reason": "secret-file"
+            },
+            {
+              "path": ".env.example",
+              "pathKey": ".env.example",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": ".gitignore",
+              "pathKey": ".gitignore",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "build",
+              "pathKey": "build",
+              "isDir": true,
+              "outcome": "excluded",
+              "reason": "build-dir"
+            },
+            {
+              "path": "config/app.yaml",
+              "pathKey": "config/app.yaml",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "config/local.key",
+              "pathKey": "config/local.key",
+              "isDir": false,
+              "outcome": "excluded",
+              "reason": "secret-file"
+            },
+            {
+              "path": "config/signing.conf",
+              "pathKey": "config/signing.conf",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "coverage",
+              "pathKey": "coverage",
+              "isDir": true,
+              "outcome": "excluded",
+              "reason": "gitignore"
+            },
+            {
+              "path": "db/schema.sql",
+              "pathKey": "db/schema.sql",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "debug.log",
+              "pathKey": "debug.log",
+              "isDir": false,
+              "outcome": "excluded",
+              "reason": "gitignore"
+            },
+            {
+              "path": "dist",
+              "pathKey": "dist",
+              "isDir": true,
+              "outcome": "excluded",
+              "reason": "build-dir"
+            },
+            {
+              "path": "docs/연체료 정책.md",
+              "pathKey": "docs/연체료 정책.md",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "docs/옛 대출 규정.md",
+              "pathKey": "docs/옛 대출 규정.md",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "docs/회원 등급 안내.md",
+              "pathKey": "docs/회원 등급 안내.md",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "legacy/공지 cp949.txt",
+              "pathKey": "legacy/공지 cp949.txt",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "node_modules",
+              "pathKey": "node_modules",
+              "isDir": true,
+              "outcome": "excluded",
+              "reason": "dependency-dir"
+            },
+            {
+              "path": "notes/할 일.txt",
+              "pathKey": "notes/할 일.txt",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "out",
+              "pathKey": "out",
+              "isDir": true,
+              "outcome": "excluded",
+              "reason": "build-dir"
+            },
+            {
+              "path": "package-lock.json",
+              "pathKey": "package-lock.json",
+              "isDir": false,
+              "outcome": "excluded",
+              "reason": "lock-file"
+            },
+            {
+              "path": "package.json",
+              "pathKey": "package.json",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "README.md",
+              "pathKey": "readme.md",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "src/loan/late_fee_rule.ts",
+              "pathKey": "src/loan/late_fee_rule.ts",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "src/loan/LoanCancelService.copy.ts",
+              "pathKey": "src/loan/loancancelservice.copy.ts",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "src/loan/LoanCancelService.ts",
+              "pathKey": "src/loan/loancancelservice.ts",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "src/member/__init__.py",
+              "pathKey": "src/member/__init__.py",
+              "isDir": false,
+              "outcome": "excluded",
+              "reason": "empty-file"
+            },
+            {
+              "path": "src/member/member_grade.py",
+              "pathKey": "src/member/member_grade.py",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "src/reservation/ReservationQueue.java",
+              "pathKey": "src/reservation/reservationqueue.java",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "Thumbs.db",
+              "pathKey": "thumbs.db",
+              "isDir": false,
+              "outcome": "excluded",
+              "reason": "os-temp-file"
+            }
+          ],
+          "counts": {
+            "scanned": 28,
+            "received": 17,
+            "alreadyHad": 0,
+            "excluded": 11,
+            "notReceived": 0
+          },
+          "excludedByReason": {
+            "build-dir": 3,
+            "dependency-dir": 1,
+            "empty-file": 1,
+            "gitignore": 2,
+            "lock-file": 1,
+            "os-temp-file": 1,
+            "secret-file": 2
+          },
+          "notReceivedByReason": {},
+          "items": 17,
+          "blobs": 16,
+          "duplicateGroups": 1,
+          "duplicates": [
+            [
+              "src/loan/LoanCancelService.copy.ts",
+              "src/loan/LoanCancelService.ts"
+            ]
+          ],
+          "secretSuspects": [
+            "config/signing.conf"
+          ],
+          "reingest": {
+            "scanned": 28,
+            "received": 0,
+            "alreadyHad": 17,
+            "excluded": 11,
+            "notReceived": 0
+          },
+          "afterExpand": {
+            "members": [],
+            "counts": {
+              "scanned": 28,
+              "received": 17,
+              "alreadyHad": 0,
+              "excluded": 11,
+              "notReceived": 0
+            },
+            "items": 17,
+            "blobs": 16,
+            "reingest": {
+              "scanned": 28,
+              "received": 0,
+              "alreadyHad": 17,
+              "excluded": 11,
+              "notReceived": 0
+            }
+          }
+        },
+        "git": {
+          "scanMode": "git",
+          "sourceKind": "code",
+          "storage": "referenced",
+          "entries": [
+            {
+              "path": ".env.example",
+              "pathKey": ".env.example",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": ".gitignore",
+              "pathKey": ".gitignore",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "build/release-notes.md",
+              "pathKey": "build/release-notes.md",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "config/app.yaml",
+              "pathKey": "config/app.yaml",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "config/local.key",
+              "pathKey": "config/local.key",
+              "isDir": false,
+              "outcome": "excluded",
+              "reason": "secret-file"
+            },
+            {
+              "path": "config/signing.conf",
+              "pathKey": "config/signing.conf",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "db/schema.sql",
+              "pathKey": "db/schema.sql",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "docs/연체료 정책.md",
+              "pathKey": "docs/연체료 정책.md",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "docs/옛 대출 규정.md",
+              "pathKey": "docs/옛 대출 규정.md",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "docs/회원 등급 안내.md",
+              "pathKey": "docs/회원 등급 안내.md",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "legacy/공지 cp949.txt",
+              "pathKey": "legacy/공지 cp949.txt",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "notes/할 일.txt",
+              "pathKey": "notes/할 일.txt",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "out/report-draft.txt",
+              "pathKey": "out/report-draft.txt",
+              "isDir": false,
+              "outcome": "excluded",
+              "reason": "build-dir"
+            },
+            {
+              "path": "package-lock.json",
+              "pathKey": "package-lock.json",
+              "isDir": false,
+              "outcome": "excluded",
+              "reason": "lock-file"
+            },
+            {
+              "path": "package.json",
+              "pathKey": "package.json",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "README.md",
+              "pathKey": "readme.md",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "src/loan/late_fee_rule.ts",
+              "pathKey": "src/loan/late_fee_rule.ts",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "src/loan/LoanCancelService.copy.ts",
+              "pathKey": "src/loan/loancancelservice.copy.ts",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "src/loan/LoanCancelService.ts",
+              "pathKey": "src/loan/loancancelservice.ts",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "src/member/__init__.py",
+              "pathKey": "src/member/__init__.py",
+              "isDir": false,
+              "outcome": "excluded",
+              "reason": "empty-file"
+            },
+            {
+              "path": "src/member/member_grade.py",
+              "pathKey": "src/member/member_grade.py",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "src/reservation/ReservationQueue.java",
+              "pathKey": "src/reservation/reservationqueue.java",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "Thumbs.db",
+              "pathKey": "thumbs.db",
+              "isDir": false,
+              "outcome": "excluded",
+              "reason": "os-temp-file"
+            }
+          ],
+          "counts": {
+            "scanned": 23,
+            "received": 18,
+            "alreadyHad": 0,
+            "excluded": 5,
+            "notReceived": 0
+          },
+          "excludedByReason": {
+            "build-dir": 1,
+            "empty-file": 1,
+            "lock-file": 1,
+            "os-temp-file": 1,
+            "secret-file": 1
+          },
+          "notReceivedByReason": {},
+          "items": 18,
+          "blobs": 17,
+          "duplicateGroups": 1,
+          "duplicates": [
+            [
+              "src/loan/LoanCancelService.copy.ts",
+              "src/loan/LoanCancelService.ts"
+            ]
+          ],
+          "secretSuspects": [
+            "config/signing.conf"
+          ],
+          "reingest": {
+            "scanned": 23,
+            "received": 0,
+            "alreadyHad": 18,
+            "excluded": 5,
+            "notReceived": 0
+          },
+          "afterExpand": {
+            "members": [],
+            "counts": {
+              "scanned": 23,
+              "received": 18,
+              "alreadyHad": 0,
+              "excluded": 5,
+              "notReceived": 0
+            },
+            "items": 18,
+            "blobs": 17,
+            "reingest": {
+              "scanned": 23,
+              "received": 0,
+              "alreadyHad": 18,
+              "excluded": 5,
+              "notReceived": 0
+            }
+          }
+        }
+      },
+      "files": [
+        {
+          "path": ".env",
+          "pathKey": ".env",
+          "sizeBytes": 72,
+          "sha256": "f82d2ea0ff051e7aaf58283a12f63358d47271218fa3bf9011deeb4e535ac777",
+          "nameForm": "NFC",
+          "pathLength": 4,
+          "git": "ignored",
+          "read": null,
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": ".env: 폴더 걷기에서는 비밀 값 파일로 제외(.gitignore 보다 이름 규칙이 먼저), git 목록에는 나오지 않음"
+        },
+        {
+          "path": ".env.example",
+          "pathKey": ".env.example",
+          "sizeBytes": 120,
+          "sha256": "ff8bf2d6a53a6877874b6933c86bf3edabd6eea034caf5f5ca2e2e2ee176e050",
+          "nameForm": "NFC",
+          "pathLength": 12,
+          "git": "tracked",
+          "read": {
+            "status": "done",
+            "format": "text",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "LIBRARY_API_KEY"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": ".env.example 은 비밀 값 파일 규칙의 예외라서 받습니다"
+        },
+        {
+          "path": ".gitignore",
+          "pathKey": ".gitignore",
+          "sizeBytes": 41,
+          "sha256": "41513ac46c9d979b405ca4e8b895493542912a224c83c3c6133b3cac10792031",
+          "nameForm": "NFC",
+          "pathLength": 10,
+          "git": "tracked",
+          "read": {
+            "status": "done",
+            "format": "text",
+            "encoding": "utf-8"
+          },
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": ".gitignore 자체는 받습니다"
+        },
+        {
+          "path": "build/release-notes.md",
+          "pathKey": "build/release-notes.md",
+          "sizeBytes": 80,
+          "sha256": "d52e7e382da3b8b0d0bae5e51a59da3c8d2a524a38a13629eeef78b83fef8363",
+          "nameForm": "NFC",
+          "pathLength": 22,
+          "git": "tracked",
+          "read": {
+            "status": "done",
+            "format": "markdown",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "배포"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "git 이 추적 중인 build 폴더의 파일: git 목록에서는 받고, 폴더 걷기에서는 build 폴더 줄로 제외"
+        },
+        {
+          "path": "config/app.yaml",
+          "pathKey": "config/app.yaml",
+          "sizeBytes": 116,
+          "sha256": "23ec5d31deb403301e36b202357d6119675e780dca1a46d1b71a7ea0af65b96f",
+          "nameForm": "NFC",
+          "pathLength": 15,
+          "git": "tracked",
+          "read": {
+            "status": "done",
+            "format": "code",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "loan_days"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "설정 파일"
+        },
+        {
+          "path": "config/local.key",
+          "pathKey": "config/local.key",
+          "sizeBytes": 36,
+          "sha256": "b56b622f1b79a8fca8c3cd55b5cfcaef9de85007b3cabad7a2b46ad0bf36517a",
+          "nameForm": "NFC",
+          "pathLength": 16,
+          "git": "untracked",
+          "read": null,
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": "키 파일 이름(*.key): 제외"
+        },
+        {
+          "path": "config/signing.conf",
+          "pathKey": "config/signing.conf",
+          "sizeBytes": 269,
+          "sha256": "22e145b93a57e674a2780012e06fa2a15cd04ca88156f05e2f9c656d87050f0f",
+          "nameForm": "NFC",
+          "pathLength": 19,
+          "git": "tracked",
+          "read": {
+            "status": "done",
+            "format": "text",
+            "encoding": "utf-8"
+          },
+          "contains": [],
+          "secretSuspect": true,
+          "indexed": false,
+          "note": "PEM 개인 키 머리글이 든 설정 파일: 받되 비밀 의심 — 낱말 색인에 넣지 않고 본문 발췌를 내지 않음"
+        },
+        {
+          "path": "coverage/lcov.info",
+          "pathKey": "coverage/lcov.info",
+          "sizeBytes": 47,
+          "sha256": "2f3c9695fc8aacc25b5dcfce42b17b98f7562a57c5461af0cef9e3503409e03e",
+          "nameForm": "NFC",
+          "pathLength": 18,
+          "git": "ignored",
+          "read": null,
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": ".gitignore 의 coverage/ 안"
+        },
+        {
+          "path": "db/schema.sql",
+          "pathKey": "db/schema.sql",
+          "sizeBytes": 345,
+          "sha256": "a36e37d20c1e4054ad205c57fa3e9d1842a47f6e3d3779389d8c9e03bfbb9213",
+          "nameForm": "NFC",
+          "pathLength": 13,
+          "git": "tracked",
+          "read": {
+            "status": "done",
+            "format": "code",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "member_grade",
+            "reservation"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "SQL"
+        },
+        {
+          "path": "debug.log",
+          "pathKey": "debug.log",
+          "sizeBytes": 41,
+          "sha256": "4f46f895795612e752e14bdb4fd1cb2f6df4c53e326fc4d5aec525c9a3792995",
+          "nameForm": "NFC",
+          "pathLength": 9,
+          "git": "ignored",
+          "read": null,
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": ".gitignore 의 *.log: 폴더 걷기에서 제외(gitignore)"
+        },
+        {
+          "path": "dist/bundle.js",
+          "pathKey": "dist/bundle.js",
+          "sizeBytes": 49,
+          "sha256": "1c3eadf99920d290f9f85a5f7e0ff084547e3ff8c962a89b034b3cfccfcb9bab",
+          "nameForm": "NFC",
+          "pathLength": 14,
+          "git": "ignored",
+          "read": null,
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": "빌드 폴더 안"
+        },
+        {
+          "path": "docs/연체료 정책.md",
+          "pathKey": "docs/연체료 정책.md",
+          "sizeBytes": 171,
+          "sha256": "2b48680d3d5928f0e5b4434eed9d0e02181166541bfe740316e4fe25d49c66a5",
+          "nameForm": "NFC",
+          "pathLength": 14,
+          "git": "tracked",
+          "read": {
+            "status": "done",
+            "format": "markdown",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "연체료",
+            "late_fee_rule"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "한글과 공백이 든 파일 이름"
+        },
+        {
+          "path": "docs/옛 대출 규정.md",
+          "pathKey": "docs/옛 대출 규정.md",
+          "sizeBytes": 98,
+          "sha256": "4584b3e35986eba78986553ea3a7b312d93092a1ce4234e4b7ac74d554a1f02c",
+          "nameForm": "NFC",
+          "pathLength": 15,
+          "git": "tracked",
+          "read": {
+            "status": "done",
+            "format": "markdown",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "대출"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "git 변형 'deletedTracked' 에서 커밋 뒤에 디스크에서 지우는 파일(목록에 있지만 디스크에 없음)"
+        },
+        {
+          "path": "docs/회원 등급 안내.md",
+          "pathKey": "docs/회원 등급 안내.md",
+          "sizeBytes": 147,
+          "sha256": "dd6ad4e29d4fc63586b213b8d77fb56708d247795e91612405e85404c192c367",
+          "nameForm": "NFC",
+          "pathLength": 16,
+          "git": "tracked",
+          "read": {
+            "status": "done",
+            "format": "markdown",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "회원",
+            "member_grade"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "한글과 공백이 든 파일 이름, 표"
+        },
+        {
+          "path": "legacy/공지 cp949.txt",
+          "pathKey": "legacy/공지 cp949.txt",
+          "sizeBytes": 89,
+          "sha256": "ff4860809951a3b8ce65aa82a907fc0245a138117d12a3f0f11324ead79caecc",
+          "nameForm": "NFC",
+          "pathLength": 19,
+          "git": "tracked",
+          "read": {
+            "status": "done",
+            "format": "text",
+            "encoding": "euc-kr"
+          },
+          "contains": [
+            "휴관",
+            "연체료"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "CP949(EUC-KR) 글"
+        },
+        {
+          "path": "node_modules/left-pad/index.js",
+          "pathKey": "node_modules/left-pad/index.js",
+          "sizeBytes": 68,
+          "sha256": "25c2a28be8633e50f4b75d79a558f86ccca105b5e9d629ce12881b24e860553e",
+          "nameForm": "NFC",
+          "pathLength": 30,
+          "git": "ignored",
+          "read": null,
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": "node_modules 안"
+        },
+        {
+          "path": "node_modules/left-pad/package.json",
+          "pathKey": "node_modules/left-pad/package.json",
+          "sizeBytes": 51,
+          "sha256": "375ed2b7314c9ded5112e00190944925c6f8c7cb21fb450569a6cb6562207816",
+          "nameForm": "NFC",
+          "pathLength": 34,
+          "git": "ignored",
+          "read": null,
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": "node_modules 안"
+        },
+        {
+          "path": "notes/할 일.txt",
+          "pathKey": "notes/할 일.txt",
+          "sizeBytes": 67,
+          "sha256": "c52e9cc36a2a28dd71059c804e65dffc908fd3c33549fd7597707ac0af023872",
+          "nameForm": "NFC",
+          "pathLength": 13,
+          "git": "untracked",
+          "read": {
+            "status": "done",
+            "format": "text",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "예약"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "추적하지 않지만 무시되지도 않은 파일: 받음(판의 git 추적 여부는 거짓)"
+        },
+        {
+          "path": "out/report-draft.txt",
+          "pathKey": "out/report-draft.txt",
+          "sizeBytes": 31,
+          "sha256": "763f4af80daafa3fa8ac40599a93fd113b5bf601162d374a62c352573f168b07",
+          "nameForm": "NFC",
+          "pathLength": 20,
+          "git": "untracked",
+          "read": null,
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": "추적하지 않는 out 폴더의 파일: git 목록에서는 파일 줄로 제외(build-dir), 폴더 걷기에서는 out 폴더 줄"
+        },
+        {
+          "path": "package-lock.json",
+          "pathKey": "package-lock.json",
+          "sizeBytes": 94,
+          "sha256": "204373e26a0211aaeb27a71ebb8f332805cd70636d41bc3b0f6bc623600bbe46",
+          "nameForm": "NFC",
+          "pathLength": 17,
+          "git": "tracked",
+          "read": null,
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": "잠금 파일은 추적 중이어도 제외"
+        },
+        {
+          "path": "package.json",
+          "pathKey": "package.json",
+          "sizeBytes": 160,
+          "sha256": "95069af2970bf0bc06916635a0c67edbac5ac0557f78866d0d7c3089c7a71635",
+          "nameForm": "NFC",
+          "pathLength": 12,
+          "git": "tracked",
+          "read": {
+            "status": "done",
+            "format": "code",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "library-loans"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "설정 파일"
+        },
+        {
+          "path": "README.md",
+          "pathKey": "readme.md",
+          "sizeBytes": 266,
+          "sha256": "bef2ffce89a67f13c9fc0cecb9d0c9e3a1064194566c3bf3bb80b0958879ed42",
+          "nameForm": "NFC",
+          "pathLength": 9,
+          "git": "tracked",
+          "read": {
+            "status": "done",
+            "format": "markdown",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "대출",
+            "LoanCancelService",
+            "late_fee_rule"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "마크다운"
+        },
+        {
+          "path": "src/loan/late_fee_rule.ts",
+          "pathKey": "src/loan/late_fee_rule.ts",
+          "sizeBytes": 414,
+          "sha256": "e713e50a10f54b7a4372d89a1fd101b6b03ad6967d464d6d090a410cae918285",
+          "nameForm": "NFC",
+          "pathLength": 25,
+          "git": "tracked",
+          "read": {
+            "status": "done",
+            "format": "code",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "late_fee_rule",
+            "연체료"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "소스코드(snake_case 식별자)"
+        },
+        {
+          "path": "src/loan/LoanCancelService.copy.ts",
+          "pathKey": "src/loan/loancancelservice.copy.ts",
+          "sizeBytes": 606,
+          "sha256": "5a32b1d7e4e7dde9724d758dc98b44b63467c17fa6712586fac0e0cdc6fe3b4a",
+          "nameForm": "NFC",
+          "pathLength": 34,
+          "git": "tracked",
+          "read": {
+            "status": "done",
+            "format": "code",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "LoanCancelService"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "위 파일과 내용이 완전히 같은 파일 — 자료 2건, blob 1개, 중복 묶음 1개"
+        },
+        {
+          "path": "src/loan/LoanCancelService.ts",
+          "pathKey": "src/loan/loancancelservice.ts",
+          "sizeBytes": 606,
+          "sha256": "5a32b1d7e4e7dde9724d758dc98b44b63467c17fa6712586fac0e0cdc6fe3b4a",
+          "nameForm": "NFC",
+          "pathLength": 29,
+          "git": "tracked",
+          "read": {
+            "status": "done",
+            "format": "code",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "LoanCancelService",
+            "대출"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "소스코드(식별자 검색)"
+        },
+        {
+          "path": "src/member/__init__.py",
+          "pathKey": "src/member/__init__.py",
+          "sizeBytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "nameForm": "NFC",
+          "pathLength": 22,
+          "git": "tracked",
+          "read": null,
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": "0바이트 파일은 제외"
+        },
+        {
+          "path": "src/member/member_grade.py",
+          "pathKey": "src/member/member_grade.py",
+          "sizeBytes": 294,
+          "sha256": "bbdde4c8afb2111d014ad32eda4bc8bb3bb7d710008c3ee6a99c19f3edaaf8bc",
+          "nameForm": "NFC",
+          "pathLength": 26,
+          "git": "tracked",
+          "read": {
+            "status": "done",
+            "format": "code",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "member_grade",
+            "회원"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "소스코드(파이썬)"
+        },
+        {
+          "path": "src/reservation/ReservationQueue.java",
+          "pathKey": "src/reservation/reservationqueue.java",
+          "sizeBytes": 409,
+          "sha256": "74cfc40029832f4d4f3e75a15c63da44499d0f8a40d3de9664a0475bde19b368",
+          "nameForm": "NFC",
+          "pathLength": 37,
+          "git": "tracked",
+          "read": {
+            "status": "done",
+            "format": "code",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "ReservationQueue",
+            "예약"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "소스코드(camelCase 식별자)"
+        },
+        {
+          "path": "Thumbs.db",
+          "pathKey": "thumbs.db",
+          "sizeBytes": 27,
+          "sha256": "b3f4d7b2e9d4c5d82b21b5e69b6d0d7118e59881e255e5a872a144bde7a87bc5",
+          "nameForm": "NFC",
+          "pathLength": 9,
+          "git": "untracked",
+          "read": null,
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": "운영체제 임시 파일: 제외"
+        }
+      ]
+    },
+    "library-docs": {
+      "name": "library-docs",
+      "root": "library-docs",
+      "description": "문서 폴더(가상의 도서관 문서)",
+      "modes": {
+        "walk": {
+          "scanMode": "walk",
+          "sourceKind": "folder",
+          "storage": "copied",
+          "entries": [
+            {
+              "path": ".DS_Store",
+              "pathKey": ".ds_store",
+              "isDir": false,
+              "outcome": "excluded",
+              "reason": "os-temp-file"
+            },
+            {
+              "path": "규정/~$연체료 규정.docx",
+              "pathKey": "규정/~$연체료 규정.docx",
+              "isDir": false,
+              "outcome": "excluded",
+              "reason": "os-temp-file"
+            },
+            {
+              "path": "규정/대출 규정.pdf",
+              "pathKey": "규정/대출 규정.pdf",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "규정/대출 내역 (암호).pdf",
+              "pathKey": "규정/대출 내역 (암호).pdf",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "규정/연체료 규정 (손상).docx",
+              "pathKey": "규정/연체료 규정 (손상).docx",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "규정/연체료 규정.docx",
+              "pathKey": "규정/연체료 규정.docx",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "규정/예약 안내.hwpx",
+              "pathKey": "규정/예약 안내.hwpx",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "규정/옛 대출 규정.hwp",
+              "pathKey": "규정/옛 대출 규정.hwp",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "그림/열람실 안내.png",
+              "pathKey": "그림/열람실 안내.png",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "긴 경로/01-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-1/02-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-2/03-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-3/04-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-4/05-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-5/06-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-6/07-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-7/08-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-8/09-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-9/연체료 계산 예시.txt",
+              "pathKey": "긴 경로/01-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-1/02-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-2/03-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-3/04-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-4/05-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-5/06-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-6/07-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-7/08-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-8/09-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-9/연체료 계산 예시.txt",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "메모/공지 cp949.txt",
+              "pathKey": "메모/공지 cp949.txt",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "메모/반납 안내.md",
+              "pathKey": "메모/반납 안내.md",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "메모/회원 안내 사본.txt",
+              "pathKey": "메모/회원 안내 사본.txt",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "메모/회원 안내.txt",
+              "pathKey": "메모/회원 안내.txt",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "메모/회의 메모 utf16.txt",
+              "pathKey": "메모/회의 메모 utf16.txt",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "발표/도서관 이용 안내.pptx",
+              "pathKey": "발표/도서관 이용 안내.pptx",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "보관/2025 자료.zip",
+              "pathKey": "보관/2025 자료.zip",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "빈 파일.txt",
+              "pathKey": "빈 파일.txt",
+              "isDir": false,
+              "outcome": "excluded",
+              "reason": "empty-file"
+            },
+            {
+              "path": "설정/backup.conf",
+              "pathKey": "설정/backup.conf",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "통계/2026 대출 통계.xlsx",
+              "pathKey": "통계/2026 대출 통계.xlsx",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            },
+            {
+              "path": "회의록/예약 정책 회의록.md",
+              "pathKey": "회의록/예약 정책 회의록.md",
+              "isDir": false,
+              "outcome": "received",
+              "reason": null
+            }
+          ],
+          "counts": {
+            "scanned": 21,
+            "received": 18,
+            "alreadyHad": 0,
+            "excluded": 3,
+            "notReceived": 0
+          },
+          "excludedByReason": {
+            "empty-file": 1,
+            "os-temp-file": 2
+          },
+          "notReceivedByReason": {},
+          "items": 18,
+          "blobs": 17,
+          "duplicateGroups": 1,
+          "duplicates": [
+            [
+              "메모/회원 안내 사본.txt",
+              "메모/회원 안내.txt"
+            ]
+          ],
+          "secretSuspects": [
+            "설정/backup.conf"
+          ],
+          "reingest": {
+            "scanned": 21,
+            "received": 0,
+            "alreadyHad": 18,
+            "excluded": 3,
+            "notReceived": 0
+          },
+          "afterExpand": {
+            "members": [
+              "보관/2025 자료.zip!/2025/대출 통계.txt",
+              "보관/2025 자료.zip!/2025/회원 수.txt"
+            ],
+            "counts": {
+              "scanned": 23,
+              "received": 20,
+              "alreadyHad": 0,
+              "excluded": 3,
+              "notReceived": 0
+            },
+            "items": 20,
+            "blobs": 19,
+            "reingest": {
+              "scanned": 23,
+              "received": 0,
+              "alreadyHad": 20,
+              "excluded": 3,
+              "notReceived": 0
+            }
+          }
+        }
+      },
+      "files": [
+        {
+          "path": ".DS_Store",
+          "pathKey": ".ds_store",
+          "sizeBytes": 21,
+          "sha256": "92104fab63f107cdc6cf1ef7989e20a1774fb2c4391d6eb19e25ae8adab1790a",
+          "nameForm": "NFC",
+          "pathLength": 9,
+          "git": null,
+          "read": null,
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": "운영체제 임시 파일: 제외"
+        },
+        {
+          "path": "규정/~$연체료 규정.docx",
+          "pathKey": "규정/~$연체료 규정.docx",
+          "sizeBytes": 29,
+          "sha256": "5d1802e3d62cb380f380326f68e82cf6eff667321409427c45ee99bf48ee3a3b",
+          "nameForm": "NFC",
+          "pathLength": 16,
+          "git": null,
+          "read": null,
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": "편집기 임시 파일(~$*): 제외"
+        },
+        {
+          "path": "규정/대출 규정.pdf",
+          "pathKey": "규정/대출 규정.pdf",
+          "sizeBytes": 3039,
+          "sha256": "b93dd20eb45a3cc71dfa309ce6decb9c0ca7ff7cb3c00eaa0cad056f1603c737",
+          "nameForm": "NFC",
+          "pathLength": 12,
+          "git": null,
+          "read": {
+            "status": "done",
+            "format": "pdf",
+            "pages": 2
+          },
+          "contains": [
+            "Library loan rules",
+            "대출 기간은 14일입니다.",
+            "연체료",
+            "<!-- p.2 -->"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "글이 든 PDF(영문 + 한글, 2쪽). 읽어 낸 글에 쪽 표지가 들어갑니다"
+        },
+        {
+          "path": "규정/대출 내역 (암호).pdf",
+          "pathKey": "규정/대출 내역 (암호).pdf",
+          "sizeBytes": 2146,
+          "sha256": "be1dc2ad4f0a9d31a3d7dc0cb405f2ba245de9bd7750418e101106712e586549",
+          "nameForm": "NFC",
+          "pathLength": 17,
+          "git": null,
+          "read": {
+            "status": "failed",
+            "reason": "password"
+          },
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": "암호가 걸린 PDF(RC4 40비트): 받되 읽기 실패(password)"
+        },
+        {
+          "path": "규정/연체료 규정 (손상).docx",
+          "pathKey": "규정/연체료 규정 (손상).docx",
+          "sizeBytes": 1445,
+          "sha256": "d5e5d5e3cb0744b5d0803a39503ecd1830b0da2759452681caac796d99743b94",
+          "nameForm": "NFC",
+          "pathLength": 19,
+          "git": null,
+          "read": {
+            "status": "failed",
+            "reason": "corrupt"
+          },
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": "손상된 DOCX(뒤가 잘림): 받되 읽기 실패(corrupt)"
+        },
+        {
+          "path": "규정/연체료 규정.docx",
+          "pathKey": "규정/연체료 규정.docx",
+          "sizeBytes": 2409,
+          "sha256": "b4959dcb7d437b741fb12888a5f6f2d8d944201dcbae487b0a07c64214809b7f",
+          "nameForm": "NFC",
+          "pathLength": 14,
+          "git": null,
+          "read": {
+            "status": "done",
+            "format": "docx"
+          },
+          "contains": [
+            "연체료 규정",
+            "하루에 100원",
+            "회원 등급",
+            "우수"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "DOCX(제목, 문단, 표)"
+        },
+        {
+          "path": "규정/예약 안내.hwpx",
+          "pathKey": "규정/예약 안내.hwpx",
+          "sizeBytes": 3332,
+          "sha256": "024e146d2a3516af6399dd74108a294df4ae0bf1393126f2690d99aa8760ad9b",
+          "nameForm": "NFC",
+          "pathLength": 13,
+          "git": null,
+          "read": {
+            "status": "done",
+            "format": "hwpx"
+          },
+          "contains": [
+            "도서 예약 안내",
+            "문자로 알립니다",
+            "예약 보관"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "HWPX(zip + XML): 문단과 표"
+        },
+        {
+          "path": "규정/옛 대출 규정.hwp",
+          "pathKey": "규정/옛 대출 규정.hwp",
+          "sizeBytes": 2048,
+          "sha256": "3ea69a8680c2d90ed4f9d4953b665276ae97342b5d31f163177705066df9fd1f",
+          "nameForm": "NFC",
+          "pathLength": 14,
+          "git": null,
+          "read": {
+            "status": "failed",
+            "reason": "corrupt"
+          },
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": "옛 한글(HWP) 모양의 파일(머리글만 있고 내용은 채움 바이트): 받되 읽기 실패(손상). 진짜 HWP 5 문서의 읽기는 extract 의 시험이 buildHwp 로 봅니다"
+        },
+        {
+          "path": "그림/열람실 안내.png",
+          "pathKey": "그림/열람실 안내.png",
+          "sizeBytes": 79,
+          "sha256": "f3916ecb8f079ed727e94011564003da0544643163d441ad42bf70f4a2cae963",
+          "nameForm": "NFC",
+          "pathLength": 13,
+          "git": null,
+          "read": {
+            "status": "done",
+            "format": "metadata-only"
+          },
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": "그림: 읽기 실패가 아니라 파일 정보만"
+        },
+        {
+          "path": "긴 경로/01-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-1/02-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-2/03-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-3/04-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-4/05-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-5/06-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-6/07-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-7/08-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-8/09-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-9/연체료 계산 예시.txt",
+          "pathKey": "긴 경로/01-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-1/02-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-2/03-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-3/04-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-4/05-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-5/06-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-6/07-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-7/08-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-8/09-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-9/연체료 계산 예시.txt",
+          "sizeBytes": 56,
+          "sha256": "4e7d644ab96fca5e9990b61d79f85d0a6a90640fb76bbdc7615c493901729b52",
+          "nameForm": "NFC",
+          "pathLength": 324,
+          "git": null,
+          "read": {
+            "status": "done",
+            "format": "text",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "300원"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "상대 경로가 260자를 넘는 파일"
+        },
+        {
+          "path": "메모/공지 cp949.txt",
+          "pathKey": "메모/공지 cp949.txt",
+          "sizeBytes": 68,
+          "sha256": "5aa43e87414f853299e55ba4a0d2892cdd365e35997a07cb058b0240fc5fb8b2",
+          "nameForm": "NFC",
+          "pathLength": 15,
+          "git": null,
+          "read": {
+            "status": "done",
+            "format": "text",
+            "encoding": "euc-kr"
+          },
+          "contains": [
+            "휴관 공지",
+            "무인 반납함"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "CP949(EUC-KR) 글"
+        },
+        {
+          "path": "메모/반납 안내.md",
+          "pathKey": "메모/반납 안내.md",
+          "sizeBytes": 105,
+          "sha256": "c16f3347ce283da957f61bbecb7588aeb2ad1b8c57e4abfa045efcaa4369ad58",
+          "nameForm": "NFC",
+          "pathLength": 11,
+          "git": null,
+          "read": {
+            "status": "done",
+            "format": "markdown",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "반납 안내",
+            "연체료"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "마크다운(UTF-8)"
+        },
+        {
+          "path": "메모/회원 안내 사본.txt",
+          "pathKey": "메모/회원 안내 사본.txt",
+          "sizeBytes": 119,
+          "sha256": "f976b311728e82077ed0744ab46d71243bd8d04164e3aa40e083f88c2de02122",
+          "nameForm": "NFC",
+          "pathLength": 15,
+          "git": null,
+          "read": {
+            "status": "done",
+            "format": "text",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "회원증"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "위 파일과 내용이 완전히 같은 파일 — 자료 2건, blob 1개, 중복 묶음 1개"
+        },
+        {
+          "path": "메모/회원 안내.txt",
+          "pathKey": "메모/회원 안내.txt",
+          "sizeBytes": 119,
+          "sha256": "f976b311728e82077ed0744ab46d71243bd8d04164e3aa40e083f88c2de02122",
+          "nameForm": "NFC",
+          "pathLength": 12,
+          "git": null,
+          "read": {
+            "status": "done",
+            "format": "text",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "회원증"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "UTF-8 글"
+        },
+        {
+          "path": "메모/회의 메모 utf16.txt",
+          "pathKey": "메모/회의 메모 utf16.txt",
+          "sizeBytes": 60,
+          "sha256": "e15126d560293a3f889be11f5e3d843a3b7a84ea0e515c01d76f1a2173cd5f0e",
+          "nameForm": "NFC",
+          "pathLength": 18,
+          "git": null,
+          "read": {
+            "status": "done",
+            "format": "text",
+            "encoding": "utf-16le"
+          },
+          "contains": [
+            "회의 메모",
+            "예약 알림"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "UTF-16LE(BOM) 글"
+        },
+        {
+          "path": "발표/도서관 이용 안내.pptx",
+          "pathKey": "발표/도서관 이용 안내.pptx",
+          "sizeBytes": 6601,
+          "sha256": "8dee95efbf280b5251a6dd844f72f4c7d02f0fa9a50dc751f5fc5f0d7194189f",
+          "nameForm": "NFC",
+          "pathLength": 17,
+          "git": null,
+          "read": {
+            "status": "done",
+            "format": "pptx",
+            "pages": 2
+          },
+          "contains": [
+            "도서관 이용 안내",
+            "예약은 한 사람에 3권까지입니다.",
+            "발표자 메모",
+            "무인 반납함",
+            "<!-- p.2 -->"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "PPTX(슬라이드 2장, 첫 장에 발표자 메모). 읽어 낸 글에 슬라이드 표지가 들어갑니다"
+        },
+        {
+          "path": "보관/2025 자료.zip",
+          "pathKey": "보관/2025 자료.zip",
+          "sizeBytes": 311,
+          "sha256": "1707cc6d192f13c452980b3efdaae6f1178bc88dae0ed52cb341279a9d16931b",
+          "nameForm": "NFC",
+          "pathLength": 14,
+          "git": null,
+          "read": {
+            "status": "done",
+            "format": "archive"
+          },
+          "contains": [
+            "대출 통계.txt",
+            "회원 수.txt"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "압축 파일(zip): 읽어 낸 글은 안의 목록. 안의 파일 2개는 서버의 풀기 걸음이 자료로 꺼냅니다(수집의 기대값에는 없음)"
+        },
+        {
+          "path": "빈 파일.txt",
+          "pathKey": "빈 파일.txt",
+          "sizeBytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "nameForm": "NFC",
+          "pathLength": 8,
+          "git": null,
+          "read": null,
+          "contains": [],
+          "secretSuspect": false,
+          "indexed": false,
+          "note": "0바이트 파일: 제외"
+        },
+        {
+          "path": "설정/backup.conf",
+          "pathKey": "설정/backup.conf",
+          "sizeBytes": 285,
+          "sha256": "b50161aa2e0e583a90a876c1b9de0c28a049b6cdccff7252ed6648e296492f52",
+          "nameForm": "NFC",
+          "pathLength": 14,
+          "git": null,
+          "read": {
+            "status": "done",
+            "format": "text",
+            "encoding": "utf-8"
+          },
+          "contains": [],
+          "secretSuspect": true,
+          "indexed": false,
+          "note": "PEM 개인 키 머리글이 든 설정 파일: 받되 비밀 의심"
+        },
+        {
+          "path": "통계/2026 대출 통계.xlsx",
+          "pathKey": "통계/2026 대출 통계.xlsx",
+          "sizeBytes": 2412,
+          "sha256": "0c1f89575d1ae8dda8884cdfe46b9aeabeac4b8400c4b97ff57f54e2f0691bf1",
+          "nameForm": "NFC",
+          "pathLength": 18,
+          "git": null,
+          "read": {
+            "status": "done",
+            "format": "xlsx"
+          },
+          "contains": [
+            "대출 현황",
+            "회원 등급",
+            "120",
+            "연체료 합계",
+            "12300"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "XLSX(시트 2장, 글과 숫자)"
+        },
+        {
+          "path": "회의록/예약 정책 회의록.md",
+          "pathKey": "회의록/예약 정책 회의록.md",
+          "sizeBytes": 76,
+          "sha256": "001864717241d90689a1a6bf4a7b9a820b177996af6a66f850d853ea1f025578",
+          "nameForm": "NFD",
+          "pathLength": 27,
+          "git": null,
+          "read": {
+            "status": "done",
+            "format": "markdown",
+            "encoding": "utf-8"
+          },
+          "contains": [
+            "예약 보관 기간"
+          ],
+          "secretSuspect": false,
+          "indexed": true,
+          "note": "파일 이름이 NFD(자모 분리)로 적힌 파일. 경로 열쇠는 NFC 로 접습니다"
+        }
+      ]
+    }
+  },
+  "gitVariants": {
+    "deletedTracked": {
+      "path": "docs/옛 대출 규정.md",
+      "outcome": "not_received",
+      "reason": "vanished",
+      "counts": {
+        "scanned": 23,
+        "received": 17,
+        "alreadyHad": 0,
+        "excluded": 5,
+        "notReceived": 1
+      }
+    }
+  },
+  "search": [
+    {
+      "fixture": "library-loans",
+      "mode": "walk",
+      "q": "연체료",
+      "mustHit": [
+        "README.md",
+        "docs/연체료 정책.md",
+        "legacy/공지 cp949.txt",
+        "src/loan/late_fee_rule.ts"
+      ],
+      "mustNotHit": [
+        ".env.example",
+        ".gitignore",
+        "config/app.yaml",
+        "config/signing.conf",
+        "db/schema.sql",
+        "docs/옛 대출 규정.md",
+        "docs/회원 등급 안내.md",
+        "notes/할 일.txt",
+        "package.json",
+        "src/loan/LoanCancelService.copy.ts",
+        "src/loan/LoanCancelService.ts",
+        "src/member/member_grade.py",
+        "src/reservation/ReservationQueue.java"
+      ]
+    },
+    {
+      "fixture": "library-loans",
+      "mode": "walk",
+      "q": "예약",
+      "mustHit": [
+        "README.md",
+        "notes/할 일.txt",
+        "src/reservation/ReservationQueue.java"
+      ],
+      "mustNotHit": [
+        ".env.example",
+        ".gitignore",
+        "config/app.yaml",
+        "config/signing.conf",
+        "db/schema.sql",
+        "docs/연체료 정책.md",
+        "docs/옛 대출 규정.md",
+        "docs/회원 등급 안내.md",
+        "legacy/공지 cp949.txt",
+        "package.json",
+        "src/loan/LoanCancelService.copy.ts",
+        "src/loan/LoanCancelService.ts",
+        "src/loan/late_fee_rule.ts",
+        "src/member/member_grade.py"
+      ]
+    },
+    {
+      "fixture": "library-loans",
+      "mode": "walk",
+      "q": "회원",
+      "mustHit": [
+        "README.md",
+        "docs/회원 등급 안내.md",
+        "src/member/member_grade.py",
+        "src/reservation/ReservationQueue.java"
+      ],
+      "mustNotHit": [
+        ".env.example",
+        ".gitignore",
+        "config/app.yaml",
+        "config/signing.conf",
+        "db/schema.sql",
+        "docs/연체료 정책.md",
+        "docs/옛 대출 규정.md",
+        "legacy/공지 cp949.txt",
+        "notes/할 일.txt",
+        "package.json",
+        "src/loan/LoanCancelService.copy.ts",
+        "src/loan/LoanCancelService.ts",
+        "src/loan/late_fee_rule.ts"
+      ]
+    },
+    {
+      "fixture": "library-loans",
+      "mode": "walk",
+      "q": "반납",
+      "mustHit": [
+        "README.md",
+        "docs/연체료 정책.md",
+        "notes/할 일.txt",
+        "src/loan/LoanCancelService.copy.ts",
+        "src/loan/LoanCancelService.ts",
+        "src/loan/late_fee_rule.ts",
+        "src/reservation/ReservationQueue.java"
+      ],
+      "mustNotHit": [
+        ".env.example",
+        ".gitignore",
+        "config/app.yaml",
+        "config/signing.conf",
+        "db/schema.sql",
+        "docs/옛 대출 규정.md",
+        "docs/회원 등급 안내.md",
+        "legacy/공지 cp949.txt",
+        "package.json",
+        "src/member/member_grade.py"
+      ]
+    },
+    {
+      "fixture": "library-loans",
+      "mode": "walk",
+      "q": "late_fee_rule",
+      "mustHit": [
+        "README.md",
+        "docs/연체료 정책.md",
+        "src/loan/LoanCancelService.copy.ts",
+        "src/loan/LoanCancelService.ts",
+        "src/loan/late_fee_rule.ts"
+      ],
+      "mustNotHit": [
+        ".env.example",
+        ".gitignore",
+        "config/app.yaml",
+        "config/signing.conf",
+        "db/schema.sql",
+        "docs/옛 대출 규정.md",
+        "docs/회원 등급 안내.md",
+        "legacy/공지 cp949.txt",
+        "notes/할 일.txt",
+        "package.json",
+        "src/member/member_grade.py",
+        "src/reservation/ReservationQueue.java"
+      ]
+    },
+    {
+      "fixture": "library-loans",
+      "mode": "walk",
+      "q": "LoanCancelService",
+      "mustHit": [
+        "README.md",
+        "src/loan/LoanCancelService.copy.ts",
+        "src/loan/LoanCancelService.ts"
+      ],
+      "mustNotHit": [
+        ".env.example",
+        ".gitignore",
+        "config/app.yaml",
+        "config/signing.conf",
+        "db/schema.sql",
+        "docs/연체료 정책.md",
+        "docs/옛 대출 규정.md",
+        "docs/회원 등급 안내.md",
+        "legacy/공지 cp949.txt",
+        "notes/할 일.txt",
+        "package.json",
+        "src/loan/late_fee_rule.ts",
+        "src/member/member_grade.py",
+        "src/reservation/ReservationQueue.java"
+      ]
+    },
+    {
+      "fixture": "library-loans",
+      "mode": "walk",
+      "q": "member_grade",
+      "mustHit": [
+        "README.md",
+        "db/schema.sql",
+        "docs/회원 등급 안내.md",
+        "src/member/member_grade.py"
+      ],
+      "mustNotHit": [
+        ".env.example",
+        ".gitignore",
+        "config/app.yaml",
+        "config/signing.conf",
+        "docs/연체료 정책.md",
+        "docs/옛 대출 규정.md",
+        "legacy/공지 cp949.txt",
+        "notes/할 일.txt",
+        "package.json",
+        "src/loan/LoanCancelService.copy.ts",
+        "src/loan/LoanCancelService.ts",
+        "src/loan/late_fee_rule.ts",
+        "src/reservation/ReservationQueue.java"
+      ]
+    },
+    {
+      "fixture": "library-loans",
+      "mode": "git",
+      "q": "연체료",
+      "mustHit": [
+        "README.md",
+        "build/release-notes.md",
+        "docs/연체료 정책.md",
+        "legacy/공지 cp949.txt",
+        "src/loan/late_fee_rule.ts"
+      ],
+      "mustNotHit": [
+        ".env.example",
+        ".gitignore",
+        "config/app.yaml",
+        "config/signing.conf",
+        "db/schema.sql",
+        "docs/옛 대출 규정.md",
+        "docs/회원 등급 안내.md",
+        "notes/할 일.txt",
+        "package.json",
+        "src/loan/LoanCancelService.copy.ts",
+        "src/loan/LoanCancelService.ts",
+        "src/member/member_grade.py",
+        "src/reservation/ReservationQueue.java"
+      ]
+    },
+    {
+      "fixture": "library-loans",
+      "mode": "git",
+      "q": "예약",
+      "mustHit": [
+        "README.md",
+        "notes/할 일.txt",
+        "src/reservation/ReservationQueue.java"
+      ],
+      "mustNotHit": [
+        ".env.example",
+        ".gitignore",
+        "build/release-notes.md",
+        "config/app.yaml",
+        "config/signing.conf",
+        "db/schema.sql",
+        "docs/연체료 정책.md",
+        "docs/옛 대출 규정.md",
+        "docs/회원 등급 안내.md",
+        "legacy/공지 cp949.txt",
+        "package.json",
+        "src/loan/LoanCancelService.copy.ts",
+        "src/loan/LoanCancelService.ts",
+        "src/loan/late_fee_rule.ts",
+        "src/member/member_grade.py"
+      ]
+    },
+    {
+      "fixture": "library-loans",
+      "mode": "git",
+      "q": "회원",
+      "mustHit": [
+        "README.md",
+        "docs/회원 등급 안내.md",
+        "src/member/member_grade.py",
+        "src/reservation/ReservationQueue.java"
+      ],
+      "mustNotHit": [
+        ".env.example",
+        ".gitignore",
+        "build/release-notes.md",
+        "config/app.yaml",
+        "config/signing.conf",
+        "db/schema.sql",
+        "docs/연체료 정책.md",
+        "docs/옛 대출 규정.md",
+        "legacy/공지 cp949.txt",
+        "notes/할 일.txt",
+        "package.json",
+        "src/loan/LoanCancelService.copy.ts",
+        "src/loan/LoanCancelService.ts",
+        "src/loan/late_fee_rule.ts"
+      ]
+    },
+    {
+      "fixture": "library-loans",
+      "mode": "git",
+      "q": "반납",
+      "mustHit": [
+        "README.md",
+        "docs/연체료 정책.md",
+        "notes/할 일.txt",
+        "src/loan/LoanCancelService.copy.ts",
+        "src/loan/LoanCancelService.ts",
+        "src/loan/late_fee_rule.ts",
+        "src/reservation/ReservationQueue.java"
+      ],
+      "mustNotHit": [
+        ".env.example",
+        ".gitignore",
+        "build/release-notes.md",
+        "config/app.yaml",
+        "config/signing.conf",
+        "db/schema.sql",
+        "docs/옛 대출 규정.md",
+        "docs/회원 등급 안내.md",
+        "legacy/공지 cp949.txt",
+        "package.json",
+        "src/member/member_grade.py"
+      ]
+    },
+    {
+      "fixture": "library-loans",
+      "mode": "git",
+      "q": "late_fee_rule",
+      "mustHit": [
+        "README.md",
+        "docs/연체료 정책.md",
+        "src/loan/LoanCancelService.copy.ts",
+        "src/loan/LoanCancelService.ts",
+        "src/loan/late_fee_rule.ts"
+      ],
+      "mustNotHit": [
+        ".env.example",
+        ".gitignore",
+        "build/release-notes.md",
+        "config/app.yaml",
+        "config/signing.conf",
+        "db/schema.sql",
+        "docs/옛 대출 규정.md",
+        "docs/회원 등급 안내.md",
+        "legacy/공지 cp949.txt",
+        "notes/할 일.txt",
+        "package.json",
+        "src/member/member_grade.py",
+        "src/reservation/ReservationQueue.java"
+      ]
+    },
+    {
+      "fixture": "library-loans",
+      "mode": "git",
+      "q": "LoanCancelService",
+      "mustHit": [
+        "README.md",
+        "src/loan/LoanCancelService.copy.ts",
+        "src/loan/LoanCancelService.ts"
+      ],
+      "mustNotHit": [
+        ".env.example",
+        ".gitignore",
+        "build/release-notes.md",
+        "config/app.yaml",
+        "config/signing.conf",
+        "db/schema.sql",
+        "docs/연체료 정책.md",
+        "docs/옛 대출 규정.md",
+        "docs/회원 등급 안내.md",
+        "legacy/공지 cp949.txt",
+        "notes/할 일.txt",
+        "package.json",
+        "src/loan/late_fee_rule.ts",
+        "src/member/member_grade.py",
+        "src/reservation/ReservationQueue.java"
+      ]
+    },
+    {
+      "fixture": "library-loans",
+      "mode": "git",
+      "q": "member_grade",
+      "mustHit": [
+        "README.md",
+        "db/schema.sql",
+        "docs/회원 등급 안내.md",
+        "src/member/member_grade.py"
+      ],
+      "mustNotHit": [
+        ".env.example",
+        ".gitignore",
+        "build/release-notes.md",
+        "config/app.yaml",
+        "config/signing.conf",
+        "docs/연체료 정책.md",
+        "docs/옛 대출 규정.md",
+        "legacy/공지 cp949.txt",
+        "notes/할 일.txt",
+        "package.json",
+        "src/loan/LoanCancelService.copy.ts",
+        "src/loan/LoanCancelService.ts",
+        "src/loan/late_fee_rule.ts",
+        "src/reservation/ReservationQueue.java"
+      ]
+    },
+    {
+      "fixture": "library-docs",
+      "mode": "walk",
+      "q": "연체료",
+      "mustHit": [
+        "규정/대출 규정.pdf",
+        "규정/연체료 규정.docx",
+        "긴 경로/01-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-1/02-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-2/03-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-3/04-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-4/05-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-5/06-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-6/07-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-7/08-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-8/09-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-9/연체료 계산 예시.txt",
+        "메모/반납 안내.md",
+        "발표/도서관 이용 안내.pptx",
+        "통계/2026 대출 통계.xlsx"
+      ],
+      "mustNotHit": [
+        "규정/대출 내역 (암호).pdf",
+        "규정/예약 안내.hwpx",
+        "규정/옛 대출 규정.hwp",
+        "그림/열람실 안내.png",
+        "메모/공지 cp949.txt",
+        "메모/회원 안내 사본.txt",
+        "메모/회원 안내.txt",
+        "메모/회의 메모 utf16.txt",
+        "보관/2025 자료.zip",
+        "설정/backup.conf",
+        "회의록/예약 정책 회의록.md"
+      ]
+    },
+    {
+      "fixture": "library-docs",
+      "mode": "walk",
+      "q": "예약",
+      "mustHit": [
+        "규정/대출 규정.pdf",
+        "규정/예약 안내.hwpx",
+        "메모/회의 메모 utf16.txt",
+        "발표/도서관 이용 안내.pptx",
+        "회의록/예약 정책 회의록.md"
+      ],
+      "mustNotHit": [
+        "규정/대출 내역 (암호).pdf",
+        "규정/연체료 규정 (손상).docx",
+        "규정/연체료 규정.docx",
+        "규정/옛 대출 규정.hwp",
+        "그림/열람실 안내.png",
+        "긴 경로/01-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-1/02-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-2/03-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-3/04-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-4/05-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-5/06-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-6/07-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-7/08-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-8/09-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-9/연체료 계산 예시.txt",
+        "메모/공지 cp949.txt",
+        "메모/반납 안내.md",
+        "메모/회원 안내 사본.txt",
+        "메모/회원 안내.txt",
+        "보관/2025 자료.zip",
+        "설정/backup.conf",
+        "통계/2026 대출 통계.xlsx"
+      ]
+    },
+    {
+      "fixture": "library-docs",
+      "mode": "walk",
+      "q": "회원",
+      "mustHit": [
+        "규정/대출 규정.pdf",
+        "규정/연체료 규정.docx",
+        "메모/회원 안내 사본.txt",
+        "메모/회원 안내.txt",
+        "보관/2025 자료.zip",
+        "통계/2026 대출 통계.xlsx"
+      ],
+      "mustNotHit": [
+        "규정/대출 내역 (암호).pdf",
+        "규정/연체료 규정 (손상).docx",
+        "규정/예약 안내.hwpx",
+        "규정/옛 대출 규정.hwp",
+        "그림/열람실 안내.png",
+        "긴 경로/01-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-1/02-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-2/03-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-3/04-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-4/05-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-5/06-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-6/07-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-7/08-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-8/09-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-9/연체료 계산 예시.txt",
+        "메모/공지 cp949.txt",
+        "메모/반납 안내.md",
+        "메모/회의 메모 utf16.txt",
+        "발표/도서관 이용 안내.pptx",
+        "설정/backup.conf",
+        "회의록/예약 정책 회의록.md"
+      ]
+    },
+    {
+      "fixture": "library-docs",
+      "mode": "walk",
+      "q": "반납",
+      "mustHit": [
+        "규정/대출 규정.pdf",
+        "규정/연체료 규정.docx",
+        "규정/예약 안내.hwpx",
+        "메모/공지 cp949.txt",
+        "메모/반납 안내.md",
+        "발표/도서관 이용 안내.pptx",
+        "통계/2026 대출 통계.xlsx"
+      ],
+      "mustNotHit": [
+        "규정/대출 내역 (암호).pdf",
+        "규정/연체료 규정 (손상).docx",
+        "규정/옛 대출 규정.hwp",
+        "그림/열람실 안내.png",
+        "긴 경로/01-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-1/02-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-2/03-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-3/04-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-4/05-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-5/06-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-6/07-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-7/08-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-8/09-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-9/연체료 계산 예시.txt",
+        "메모/회원 안내 사본.txt",
+        "메모/회원 안내.txt",
+        "메모/회의 메모 utf16.txt",
+        "보관/2025 자료.zip",
+        "설정/backup.conf",
+        "회의록/예약 정책 회의록.md"
+      ]
+    },
+    {
+      "fixture": "library-docs",
+      "mode": "walk",
+      "q": "late_fee_rule",
+      "mustHit": [],
+      "mustNotHit": [
+        "규정/대출 규정.pdf",
+        "규정/대출 내역 (암호).pdf",
+        "규정/연체료 규정 (손상).docx",
+        "규정/연체료 규정.docx",
+        "규정/예약 안내.hwpx",
+        "규정/옛 대출 규정.hwp",
+        "그림/열람실 안내.png",
+        "긴 경로/01-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-1/02-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-2/03-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-3/04-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-4/05-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-5/06-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-6/07-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-7/08-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-8/09-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-9/연체료 계산 예시.txt",
+        "메모/공지 cp949.txt",
+        "메모/반납 안내.md",
+        "메모/회원 안내 사본.txt",
+        "메모/회원 안내.txt",
+        "메모/회의 메모 utf16.txt",
+        "발표/도서관 이용 안내.pptx",
+        "보관/2025 자료.zip",
+        "설정/backup.conf",
+        "통계/2026 대출 통계.xlsx",
+        "회의록/예약 정책 회의록.md"
+      ]
+    },
+    {
+      "fixture": "library-docs",
+      "mode": "walk",
+      "q": "LoanCancelService",
+      "mustHit": [],
+      "mustNotHit": [
+        "규정/대출 규정.pdf",
+        "규정/대출 내역 (암호).pdf",
+        "규정/연체료 규정 (손상).docx",
+        "규정/연체료 규정.docx",
+        "규정/예약 안내.hwpx",
+        "규정/옛 대출 규정.hwp",
+        "그림/열람실 안내.png",
+        "긴 경로/01-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-1/02-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-2/03-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-3/04-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-4/05-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-5/06-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-6/07-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-7/08-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-8/09-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-9/연체료 계산 예시.txt",
+        "메모/공지 cp949.txt",
+        "메모/반납 안내.md",
+        "메모/회원 안내 사본.txt",
+        "메모/회원 안내.txt",
+        "메모/회의 메모 utf16.txt",
+        "발표/도서관 이용 안내.pptx",
+        "보관/2025 자료.zip",
+        "설정/backup.conf",
+        "통계/2026 대출 통계.xlsx",
+        "회의록/예약 정책 회의록.md"
+      ]
+    },
+    {
+      "fixture": "library-docs",
+      "mode": "walk",
+      "q": "member_grade",
+      "mustHit": [],
+      "mustNotHit": [
+        "규정/대출 규정.pdf",
+        "규정/대출 내역 (암호).pdf",
+        "규정/연체료 규정 (손상).docx",
+        "규정/연체료 규정.docx",
+        "규정/예약 안내.hwpx",
+        "규정/옛 대출 규정.hwp",
+        "그림/열람실 안내.png",
+        "긴 경로/01-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-1/02-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-2/03-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-3/04-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-4/05-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-5/06-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-6/07-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-7/08-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-8/09-도서관-대출-관리-시스템-운영-자료-보관-폴더-깊이-9/연체료 계산 예시.txt",
+        "메모/공지 cp949.txt",
+        "메모/반납 안내.md",
+        "메모/회원 안내 사본.txt",
+        "메모/회원 안내.txt",
+        "메모/회의 메모 utf16.txt",
+        "발표/도서관 이용 안내.pptx",
+        "보관/2025 자료.zip",
+        "설정/backup.conf",
+        "통계/2026 대출 통계.xlsx",
+        "회의록/예약 정책 회의록.md"
+      ]
+    }
+  ]
+}

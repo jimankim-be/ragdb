@@ -1,0 +1,5 @@
+library:
+  name: 가상 시립 도서관
+  loan_days: 14
+  reservation_hold_days: 3
+  contact: desk@library.example

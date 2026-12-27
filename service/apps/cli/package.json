@@ -1,0 +1,25 @@
+{
+  "name": "@ragdb/cli",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "명령줄 도구 ragdb",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ragdb/blobstore": "*",
+    "@ragdb/contract": "*",
+    "@ragdb/core": "*",
+    "@ragdb/extract": "*",
+    "@ragdb/ingest": "*",
+    "@ragdb/jobs": "*",
+    "@ragdb/queries": "*",
+    "@ragdb/search": "*",
+    "@ragdb/server": "*",
+    "@ragdb/store": "*"
+  },
+  "devDependencies": {
+    "@ragdb/testkit": "*"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@ragdb/testkit",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "시험 도우미: 임시 폴더, fixtures 경로와 기대값, git 저장소 fixture, 이진 문서 만들기, 네트워크 막기",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ragdb/contract": "*",
+    "@ragdb/core": "*",
+    "@ragdb/store": "*",
+    "fflate": "0.8.4"
+  },
+  "devDependencies": {
+    "ignore": "7.0.18",
+    "mammoth": "1.13.1",
+    "unpdf": "3.1.0"
+  }
+}

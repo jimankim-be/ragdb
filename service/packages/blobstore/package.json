@@ -1,0 +1,16 @@
+{
+  "name": "@ragdb/blobstore",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "내용 해시 보관소(파일)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ragdb/core": "*"
+  },
+  "devDependencies": {
+    "@ragdb/testkit": "*"
+  }
+}

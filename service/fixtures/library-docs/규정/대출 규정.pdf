@@ -1,0 +1,128 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [9 0 R 11 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type0 /BaseFont /RagdbFixtureGothic /Encoding /Identity-H /DescendantFonts [5 0 R] /ToUnicode 7 0 R >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /CIDFontType2 /BaseFont /RagdbFixtureGothic /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor 6 0 R /DW 1000 /CIDToGIDMap /Identity >>
+endobj
+6 0 obj
+<< /Type /FontDescriptor /FontName /RagdbFixtureGothic /Flags 4 /FontBBox [0 -200 1000 900] /ItalicAngle 0 /Ascent 880 /Descent -120 /CapHeight 700 /StemV 80 >>
+endobj
+7 0 obj
+<<  /Length 809 >>
+stream
+/CIDInit /ProcSet findresource begin
+12 dict begin
+begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /Adobe-Identity-UCS def
+/CMapType 2 def
+1 begincodespacerange
+<0000> <FFFF>
+endcodespacerange
+23 beginbfrange
+<0000> <00FF> <0000>
+<AC00> <ACFF> <AC00>
+<AD00> <ADFF> <AD00>
+<AE00> <AEFF> <AE00>
+<B000> <B0FF> <B000>
+<B200> <B2FF> <B200>
+<B300> <B3FF> <B300>
+<B400> <B4FF> <B400>
+<B500> <B5FF> <B500>
+<B700> <B7FF> <B700>
+<B800> <B8FF> <B800>
+<B900> <B9FF> <B900>
+<BA00> <BAFF> <BA00>
+<BC00> <BCFF> <BC00>
+<BD00> <BDFF> <BD00>
+<C200> <C2FF> <C200>
+<C500> <C5FF> <C500>
+<C600> <C6FF> <C600>
+<C700> <C7FF> <C700>
+<CC00> <CCFF> <CC00>
+<CD00> <CDFF> <CD00>
+<D500> <D5FF> <D500>
+<D600> <D6FF> <D600>
+endbfrange
+endcmap
+CMapName currentdict /CMap defineresource pop
+end
+end
+endstream
+endobj
+8 0 obj
+<< /Title <FEFFB300CD9C0020ADDCC815> /Producer (ragdb fixture generator) /CreationDate (D:20260105000000Z) >>
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<<  /Length 240 >>
+stream
+BT
+14 TL
+72 770 Td
+/F1 11 Tf
+(Library loan rules) Tj
+T*
+/F2 11 Tf
+<B300CD9C0020AE30AC04C740002000310034C77CC785B2C8B2E4002E> Tj
+T*
+/F2 11 Tf
+<D68CC6D00020B4F1AE09C5D00020B530B77C0020B300CD9C0020AD8CC218AC000020B2E4B985B2C8B2E4002E> Tj
+T*
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<<  /Length 260 >>
+stream
+BT
+14 TL
+72 770 Td
+/F1 11 Tf
+(Page two: returns and reservations) Tj
+T*
+/F2 11 Tf
+<BC18B0A9C7740020B2A6C73CBA740020C5F0CCB4B8CCAC000020BD99C2B5B2C8B2E4002E> Tj
+T*
+/F2 11 Tf
+<C608C57DD55C0020CC45C74000200033C77C0020B3D9C5480020BCF4AD00D569B2C8B2E4002E> Tj
+T*
+ET
+endstream
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000368 00000 n 
+0000000582 00000 n 
+0000000758 00000 n 
+0000001619 00000 n 
+0000001744 00000 n 
+0000001881 00000 n 
+0000002174 00000 n 
+0000002312 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R /Info 8 0 R /ID [<DE8133E390EC0F08DD9352E6C90E35DE> <DE8133E390EC0F08DD9352E6C90E35DE>] >>
+startxref
+2625
+%%EOF

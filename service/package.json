@@ -1,0 +1,49 @@
+{
+  "name": "ragdb-service",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "자료 정리 도우미의 로컬 서버와 명령줄 도구(npm 작업 공간)",
+  "engines": {
+    "node": ">=22.17.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "bin": {
+    "ragdb": "bin/ragdb.mjs"
+  },
+  "scripts": {
+    "ragdb": "node bin/ragdb.mjs",
+    "check": "node scripts/check.mjs",
+    "check:pkg": "node scripts/check.mjs --pkg",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "doctor": "node bin/ragdb.mjs doctor",
+    "serve:web": "node bin/ragdb.mjs serve --allow-origin http://localhost:5174 --allow-origin http://127.0.0.1:5174",
+    "fixtures": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/gen-fixtures.ts",
+    "fixtures:check": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/gen-fixtures.ts --check",
+    "fixtures:bulk": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/gen-fixtures.ts --bulk",
+    "e2e": "vitest run --config e2e/vitest.config.ts",
+    "eval:search": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/eval-search.ts",
+    "measure:scale": "node --experimental-strip-types --disable-warning=ExperimentalWarning e2e/measure-scale.ts",
+    "measure:scatter": "node --experimental-strip-types --disable-warning=ExperimentalWarning e2e/measure-scatter.ts",
+    "measure:disk": "node --experimental-strip-types --disable-warning=ExperimentalWarning e2e/measure-disk.ts",
+    "contract:snapshot": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/contract-snapshot.ts --write",
+    "contract:snapshot:check": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/contract-snapshot.ts --check",
+    "contract:gen": "npm run contract:gen -w @ragdb/contract",
+    "contract:check": "npm run contract:check -w @ragdb/contract",
+    "contract:test": "node --experimental-strip-types --disable-warning=ExperimentalWarning packages/contract/scripts/contract-test.ts --strict --factory e2e/contract-factory.ts"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "22.20.8",
+    "oxlint": "1.99.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}
