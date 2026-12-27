@@ -192,7 +192,8 @@ node bin/ragdb.mjs export-index --out D:\index   # LLM용 Markdown 색인 내보
 | [`web`](web/README.md) | 화면 (React, Vite, Tailwind CSS) |
 | [`guide`](guide/index.md) | 구조, 흐름, API, 표, 용어, 코드 컨벤션 문서와 문서별 코드 위치 |
 | [`docs/workflows`](docs/workflows/README.md) | 업무 단위로 나눈 흐름 그림 |
-| [`.claude`](.claude) | 자주 하는 일의 스킬과 에이전트 역할 |
+| [`docs/design`](docs/design/README.md) | 큰 기능을 만들기 전에 쓰는 설계 글 |
+| [`.claude`](.claude) | 설계부터 마무리까지의 개발 과정 스킬, 자주 하는 일의 스킬, 에이전트 역할 |
 
 LLM으로 코드를 읽거나 고칠 때는 [`CLAUDE.md`](CLAUDE.md)부터 읽게 합니다. 이 저장소도 프로젝트 공간과 같은 구조(지도, 문서, 코드 위치, 스킬)로 되어 있습니다. API 목록, 표 목록, 문서별 코드 위치는 코드에서 만들며, `service`에서 `npm run guide`로 다시 만듭니다.
 

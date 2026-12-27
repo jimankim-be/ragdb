@@ -10,7 +10,8 @@
 | `web/` | 화면 (React, Vite, Tailwind CSS) | `web/CLAUDE.md` |
 | `guide/` | 갈래별 문서와 코드의 자리 | |
 | `docs/workflows/` | 업무 단위로 나눈 제품의 흐름 그림 (mermaid) | |
-| `.claude/skills/` | 자주 하는 일의 차례 | |
+| `docs/design/` | 큰 기능을 만들기 전에 쓰는 설계 글 | `docs/design/README.md` |
+| `.claude/skills/` | 개발 과정과 자주 하는 일의 차례 | |
 | `.claude/agents/` | 나눠 맡길 때의 역할 | |
 
 `service`와 `web`은 따로 설치하는 npm 폴더입니다. 뿌리에는 `package.json`이 없습니다.
@@ -64,18 +65,35 @@
 
 ## 자주 하는 일
 
+일의 크기를 모르겠으면 `/develop-feature`부터 봅니다. 어느 단계를 건너뛸지 거기서 정합니다.
+
+**개발 과정** — 기능 하나를 만드는 차례입니다.
+
+| 단계 | 스킬 |
+|---|---|
+| 처음부터 끝까지 이끌기 | `/develop-feature` |
+| 조사하고 설계 글 쓰기 | `/design-feature` |
+| 만들기 전에 설계 따져 보기 | `/review-design` |
+| 뼈대를 놓고 나눠 만들고 잇기 | `/build-feature` |
+| 바뀐 코드 검토 | `/review-change` |
+| 나온 지적 고치기, 가끔 떨어지는 시험 | `/fix-findings` |
+| 시험용 서버에서 눌러 보기 | `/walk-through` |
+| 전체 점검, 문서, 보고, 반영 묻기 | `/finish-work` |
+
+**낱개 작업** — 하나만 할 때 바로 부르고, 위의 단계 안에서도 부릅니다.
+
 | 일 | 스킬 |
 |---|---|
 | 코드를 분석해 답하기 | `/trace-code` |
+| 있는 기능을 점검하고 오류 재현하기 | `/audit-feature` |
 | 요청(API) 더하기 | `/add-api` |
 | 화면 더하기 | `/add-screen` |
 | 표 바꾸기 | `/add-migration` |
-| 바뀐 것 검토 | `/review-change` |
 
 Claude Code가 아니면 `.claude/skills/<이름>/SKILL.md`를 읽고 그 차례대로 합니다.
 
 ## 끝내기 전에
 
 - 요청, 표, `guide/`의 문서를 고쳤으면 점검보다 먼저 `service`에서 `npm run guide`를 돌립니다. 목록과 이음을 코드에서 다시 만듭니다.
-- `service`에서 `npm run check`, `web`에서 `npm run check`를 돌립니다. 여럿이 나눠 맡았으면 어디까지 돌리는지 `guide/decided/agents.md`에서 봅니다.
+- 고친 폴더에서 `npm run check`를 돌립니다. `service`를 고쳤으면 그다음 `npm run e2e`도 따로 돌립니다. 둘에 걸친 일이면 양쪽 모두 돌립니다. 여럿이 나눠 맡았으면 어디까지 돌리는지 `guide/decided/agents.md`에서 봅니다.
 - 직접 확인한 것, 전해 들은 것, 확인하지 못한 것을 갈라 적습니다. 실패는 실패로 적습니다.
