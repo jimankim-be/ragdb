@@ -196,3 +196,7 @@ node bin/ragdb.mjs export-index --out D:\index   # LLM용 Markdown 색인 내보
 ```powershell
 npm run check
 ```
+
+## 라이선스
+
+[MIT](LICENSE)
