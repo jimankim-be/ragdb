@@ -249,10 +249,12 @@ describe('프로젝트 모드의 도구 여섯', () => {
     expect(logged.find((row) => row.action === 'project_guide')?.item_ids_json).toContain(guideDoc)
   })
 
-  it('검색이 실패하면 까닭을 싣지 않고, 읽어 낸 글이 없는 자료는 경로 대신 ID 만 적습니다', async () => {
+  it('검색이 실패하면 이 PC의 경로를 싣지 않고, 읽어 낸 글이 없는 자료는 경로 대신 ID 만 적습니다', async () => {
     const broken = { search: async () => failed('corrupt', '낱말 색인(D:/somewhere/search.db)이 손상됐습니다.') } as unknown as SearchIndex
-    expect(await tool(mcpOf(projectA, broken), 'search_text', { query: '연체료' })).toEqual({ text: '검색하지 못했습니다', isError: true })
-    expect((await tool(mcpOf(undefined, broken), 'search_text', { query: '연체료' })).text).toContain('손상됐습니다')
+    for (const project of [projectA, undefined]) {
+      const answer = await tool(mcpOf(project, broken), 'search_text', { query: '연체료' })
+      expect([answer.isError, answer.text.includes('손상됐습니다'), /somewhere|search\.db/.test(answer.text)]).toEqual([true, true, false])
+    }
 
     const deps = { ...services, extractor: { ...services.extractor, readText: async () => failed('not_found', '없음') } } as unknown as Services
     const { store, clock, search } = services

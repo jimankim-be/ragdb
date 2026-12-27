@@ -4,6 +4,8 @@
  * 지키는 것
  *   - 보내기 전에 무엇을 몇 건, 대략 몇 토큰 보내는지 내고(plan), 승인이 있어야 보냅니다(run).
  *     '이 종류는 다시 묻지 않기'(llm_consent)가 켜져 있으면 그 종류는 묻지 않고 보냅니다. 승인 검사는 서버가 합니다.
+ *   - 보내는 글에는 LLM_KIND_SENDS 에 적은 것만 담습니다. 사용자가 그 글을 보고 승인하기 때문입니다(sends.test.ts).
+ *     보내는 것을 늘렸으면 CONSENT_KEYS 도 바꿔 전에 받은 '다시 묻지 않기'를 쓰지 않습니다.
  *   - 비밀 값 의심 · 격리 자료는 보낼 글을 만들 때 빼고, 전송 관문(../egress.ts)이 보내기 직전에 한 번 더 봅니다.
  *   - 모든 호출은 관문의 release 를 거칩니다. 관문이 막거나 기록하지 못하면 호출하지 않습니다.
  *     기록에는 언제 · 어디로 · 몇 건(자료 수) · 토큰 수(어림과 실제)가 남습니다. 보낸 글 자체는 남기지 않습니다.
@@ -13,6 +15,7 @@
  *   - LLM 이 없으면 아무것도 하지 않습니다. 다른 기능은 지금처럼 돕니다.
  */
 import { randomBytes } from 'node:crypto'
+import { sql } from 'kysely'
 import { z } from 'zod'
 import { v1, type ItemId } from '@ragdb/contract'
 import { RagdbError, type Clock, type DataHome, type Extractor, type Scope } from '@ragdb/core'
@@ -28,6 +31,14 @@ export const SUMMARY_MAX_CHARS = 12_000
 const SAMPLE_EXCERPT_CHARS = 600
 const CATEGORY_SAMPLE_ITEMS = 12
 const DRIFT_CONTEXT_LINES = 3
+/** 주소의 메서드가 다를 때의 추정(drift/judge.ts)의 앞머리 */
+const METHODS_GUESS = '코드에 있는 것: '
+/**
+ * '다시 묻지 않기'를 적어 두는 이름. 보통은 종류의 이름 그대로입니다.
+ * 보내는 것이 승인 글보다 늘어난 종류는 이름을 바꿉니다. 옛 이름의 줄은 승인으로 보지 않으므로 한 번 다시 묻습니다.
+ */
+const CONSENT_KEYS: Partial<Record<v1.LlmKind, string>> = { 'drift-fix': 'drift-fix:2' }
+const consentKey = (kind: v1.LlmKind): string => CONSENT_KEYS[kind] ?? kind
 /** 답과 생각하기에 쓰일 토큰의 어림(호출 하나) */
 const REPLY_TOKENS_ESTIMATE = 600
 
@@ -88,7 +99,7 @@ export interface LlmSources {
   questions(scope: Scope): Promise<v1.ClassifyQuestionsResponse>
   overview(scope: Scope): Promise<v1.ClassifyOverview>
   categoryItems(scope: Scope, id: string, page: { limit: number; offset: number }): Promise<v1.ClassifyItemsResponse>
-  driftDocs(scope: Scope): Promise<{ itemId: string; fileName: string; findings: { kind: string; name: string; nameKey: string; line: number; status: string; evidence: string; lastSeen: { itemId: string; path: string } | null; suggestion: string | null }[] }[]>
+  driftDocs(scope: Scope): Promise<{ itemId: string; fileName: string; findings: { seq: number; kind: string; name: string; nameKey: string; line: number; status: string; evidence: string; lastSeen: { itemId: string; path: string } | null; suggestion: string | null }[] }[]>
 }
 
 export interface LlmDeps {
@@ -171,7 +182,7 @@ export function createLlm(deps: LlmDeps) {
       }),
       keyFile: keys.path,
       kinds: v1.LLM_KINDS.map((kind) => {
-        const consent = consents.find((row) => row.kind === kind)
+        const consent = consents.find((row) => row.kind === consentKey(kind))
         return { kind, label: v1.LLM_KIND_LABEL[kind], sends: v1.LLM_KIND_SENDS[kind], consentAt: consent === undefined ? null : new Date(Number(consent.granted_at)).toISOString(), results: Number(counts.find((row) => row.kind === kind)?.n ?? 0) }
       }),
       usage: { calls: Number(usage?.n ?? 0), inputTokens: Number(usage?.tin ?? 0), outputTokens: Number(usage?.tout ?? 0) },
@@ -207,13 +218,13 @@ export function createLlm(deps: LlmDeps) {
 
   async function revokeConsent(scope: Scope, kind: v1.LlmKind): Promise<v1.LlmStatus> {
     await store.write(async (trx) => {
-      await trx.deleteFrom('llm_consent').where('workspace_id', '=', scope.workspaceId).where('kind', '=', kind).execute()
+      await trx.deleteFrom('llm_consent').where('workspace_id', '=', scope.workspaceId).where('kind', 'in', [kind, consentKey(kind)]).execute()
     })
     return status(scope)
   }
 
   async function hasConsent(scope: Scope, kind: v1.LlmKind): Promise<boolean> {
-    return (await db.selectFrom('llm_consent').select('kind').where('workspace_id', '=', scope.workspaceId).where('kind', '=', kind).executeTakeFirst()) !== undefined
+    return (await db.selectFrom('llm_consent').select('kind').where('workspace_id', '=', scope.workspaceId).where('kind', '=', consentKey(kind)).executeTakeFirst()) !== undefined
   }
 
   /** 연결 확인 — 자료 없이 짧은 글 하나만 보냅니다(관문을 거치고 기록에 남습니다) */
@@ -247,13 +258,89 @@ export function createLlm(deps: LlmDeps) {
   // ───────────────────────────── 보낼 글 만들기 ─────────────────────────────
 
   async function itemRows(scope: Scope, ids: readonly string[]) {
-    if (ids.length === 0) return new Map<string, { id: string; fileName: string; path: string; sha256: string; revisionId: string | null }>()
+    if (ids.length === 0) return new Map<string, { id: string; fileName: string; sha256: string; revisionId: string | null }>()
     const rows = await bodyVisibleItems(db, scope)
       .innerJoin('item_revision as r', 'r.id', 'i.current_revision_id')
-      .select(['i.id', 'i.file_name', 'i.display_path', 'i.current_revision_id', 'r.sha256'])
+      .select(['i.id', 'i.file_name', 'i.current_revision_id', 'r.sha256'])
       .where('i.id', 'in', ids as ItemId[])
       .execute()
-    return new Map(rows.map((row) => [row.id as string, { id: row.id as string, fileName: row.file_name, path: row.display_path, sha256: row.sha256, revisionId: row.current_revision_id }]))
+    return new Map(rows.map((row) => [row.id as string, { id: row.id as string, fileName: row.file_name, sha256: row.sha256, revisionId: row.current_revision_id }]))
+  }
+
+  /**
+   * 이 글에 내보일 수 없는 자료의 경로가 들었는가. 어긋남의 근거와 추정은 적어 둔 뒤에 가려진 자료를 가리킬 수 있습니다.
+   * 받을 때마다 표기가 달라질 수 있어 대소문자와 빗금은 가리지 않고 견줍니다.
+   */
+  async function namesHidden(scope: Scope, text: string): Promise<boolean> {
+    const plain = (value: string): string => value.replaceAll('\\', '/').toLowerCase()
+    const words = plain(text)
+    const rows = await db
+      .selectFrom('item')
+      .select(['id', 'display_path'])
+      .where('workspace_id', '=', scope.workspaceId)
+      // SQLite 의 lower 는 ASCII 만 바꾸므로 적힌 그대로도 견줍니다.
+      .where(sql<boolean>`(instr(${words}, lower(replace(display_path, '\\', '/'))) > 0 or instr(${text.replaceAll('\\', '/')}, replace(display_path, '\\', '/')) > 0)`)
+      .execute()
+    // 근거와 추정에서 경로 앞은 글의 처음이나 빈칸입니다. 'src/late-card.ts' 안의 'card.ts' 나 'card.tsx' 안의 'card.ts' 는 그 자료가 아닙니다.
+    const written = (path: string): boolean => {
+      for (let at = words.indexOf(path); at >= 0; at = words.indexOf(path, at + 1)) if ((at === 0 || /\s/.test(words[at - 1] as string)) && !/^[a-z0-9_-]/.test(words.slice(at + path.length))) return true
+      return false
+    }
+    const found = rows.map((row) => ({ id: row.id, path: plain(row.display_path) })).filter((row) => written(row.path))
+    const shown = await filterBodyVisibleItemIds(db, scope, found.map((row) => row.id))
+    // 뗐다가 다시 넣으면 지운 줄이 같은 경로로 남습니다. 같은 경로의 보이는 자료가 있으면 가려진 경로가 아닙니다.
+    const open = new Set(found.filter((row) => shown.has(row.id)).map((row) => row.path))
+    return found.some((row) => !open.has(row.path))
+  }
+
+  /**
+   * 어긋남의 근거와 추정에서 내보여도 되는 것만 고릅니다. 둘 다 코드에서 읽은 글이라, 경로가 없어도 가려진 코드의 이름 · 주소 · 폴더가 들 수 있습니다.
+   *   근거      판정이 가리키는 자료(ref_item_id)를 내보일 수 있을 때만. 가리키는 자료가 없는 판정의 근거에는 읽은 이름이 없습니다.
+   *   추정      다른 파일에서 온 것일 수 있어 따로 봅니다. 모르는 꼴은 보내지 않습니다.
+   * 근거와 추정의 꼴은 drift/judge.ts 가 짓습니다. 거기에 꼴을 더하면 여기도 봅니다.
+   */
+  async function driftClues(scope: Scope, docId: string, finding: { seq: number; name: string; evidence: string; suggestion: string | null }): Promise<{ evidence: string | null; guess: string | null; refId: ItemId | null; refShown: boolean }> {
+    const mention = await db
+      .selectFrom('doc_mention')
+      .select('ref_item_id')
+      .where('workspace_id', '=', scope.workspaceId)
+      .where('item_id', '=', docId as ItemId)
+      .where('seq', '=', finding.seq)
+      .where('name', '=', finding.name)
+      .executeTakeFirst()
+    const ref = mention?.ref_item_id ?? null
+    const refShown = ref !== null && (await filterBodyVisibleItemIds(db, scope, [ref])).size === 1
+    const shownRef = refShown ? ref : null
+    const guess = finding.suggestion !== null && (await guessShown(scope, finding.suggestion, shownRef)) ? finding.suggestion : null
+    // 메서드의 근거는 추정과 같은 목록이라 함께 보냅니다.
+    const ofMethods = finding.suggestion?.startsWith(METHODS_GUESS) === true
+    const evidence = mention !== undefined && (ref === null || refShown) && (!ofMethods || guess !== null) && !(await namesHidden(scope, finding.evidence)) ? finding.evidence : null
+    return { evidence, guess, refId: shownRef, refShown }
+  }
+
+  async function guessShown(scope: Scope, guess: string, shownRef: ItemId | null): Promise<boolean> {
+    if (await namesHidden(scope, guess)) return false
+    if (guess.startsWith('같은 이름의 파일: ')) return true
+    if (guess.startsWith(METHODS_GUESS)) return shownRef !== null && (await methodsShown(scope, guess.slice(METHODS_GUESS.length), shownRef))
+    const name = /^비슷한 이름: (.+)$/s.exec(guess)?.[1]
+    if (name === undefined) return false
+    // 내보여도 되는 코드에 지금 있는 이름일 때만
+    const rows = await db.selectFrom('code_name').select('item_id').distinct().where('workspace_id', '=', scope.workspaceId).where('name', '=', name).where('gone_at', 'is', null).execute()
+    return (await filterBodyVisibleItemIds(db, scope, rows.map((row) => row.item_id))).size > 0
+  }
+
+  /** 'GET, POST /api/v1/loans/:id' 의 메서드가 모두 내보여도 되는 코드에 등록된 것인가. 판정은 여러 파일의 메서드를 모아 적습니다 */
+  async function methodsShown(scope: Scope, listed: string, ref: ItemId): Promise<boolean> {
+    const [, methods, path] = /^([A-Z]+(?:, [A-Z]+)*) (.+)$/s.exec(listed) ?? []
+    if (methods === undefined || path === undefined) return false
+    const apis = db.selectFrom('code_name').where('workspace_id', '=', scope.workspaceId).where('kind', '=', 'api').where('gone_at', 'is', null)
+    const own = await apis.select(['name', 'name_key']).where('item_id', '=', ref).execute()
+    const keys = own.filter((row) => row.name.replace(/^[A-Z,]+ /, '') === path).map((row) => row.name_key)
+    if (keys.length === 0) return false
+    const rows = await apis.select(['item_id', 'name']).where('name_key', 'in', [...new Set(keys)]).execute()
+    const shown = await filterBodyVisibleItemIds(db, scope, [...new Set(rows.map((row) => row.item_id))])
+    const open = new Set(rows.filter((row) => shown.has(row.item_id)).flatMap((row) => (/^([A-Z,]+) /.exec(row.name)?.[1] ?? '').split(',')))
+    return methods.split(', ').every((method) => open.has(method))
   }
 
   async function textOf(scope: Scope, sha256: string): Promise<string | null> {
@@ -271,7 +358,7 @@ export function createLlm(deps: LlmDeps) {
     const blocks: string[] = []
     for (const item of items.values()) {
       const text = await textOf(scope, item.sha256)
-      blocks.push(block(item.path, text === null ? '(읽어 낸 글 없음)' : text.slice(0, SAMPLE_EXCERPT_CHARS)))
+      blocks.push(block(item.fileName, text === null ? '(읽어 낸 글 없음)' : text.slice(0, SAMPLE_EXCERPT_CHARS)))
     }
     const user = [
       `정리 도구가 자료 ${question.count}개를 어디에 둘지 묻고 있습니다.`,
@@ -328,10 +415,9 @@ export function createLlm(deps: LlmDeps) {
     const user = [
       '자료 정리 도구의 카테고리 하나의 이름과 설명을 다듬습니다.',
       `지금 이름: '${category.name}'`,
-      category.basis === null ? '' : `생긴 까닭: ${category.basis}`,
       category.keywords.length === 0 ? '' : `자주 나오는 낱말: ${category.keywords.join(', ')}`,
       `든 자료 ${category.count}개 가운데 ${rows.length}개의 파일 이름:`,
-      block('파일 이름 목록', rows.map((row) => `- ${row.path}`).join('\n')),
+      block('파일 이름 목록', rows.map((row) => `- ${row.fileName}`).join('\n')),
       '',
       'name: 무엇이 들었는지 바로 알 수 있는 짧은 이름(20자 안쪽). 지금 이름이 이미 좋으면 그대로 둡니다.',
       'description: 이 카테고리에 무엇이 드는지 한두 문장.',
@@ -347,7 +433,7 @@ export function createLlm(deps: LlmDeps) {
         itemId: null,
         revisionId: null,
         user,
-        note: '자료의 글은 보내지 않고 파일 이름만 보냅니다.',
+        note: '자료의 글과 경로는 보내지 않고 파일 이름만 보냅니다.',
         toSuggestion(value) {
           const parsed = REPLIES['category-polish'].safeParse(value)
           if (!parsed.success || parsed.data.name === '') return null
@@ -371,7 +457,7 @@ export function createLlm(deps: LlmDeps) {
       '아래 자료가 무엇인지 한 줄로 요약합니다.',
       'summary: 자료 목록에서 이 한 줄만 보고도 무슨 자료인지 알 수 있게, 80자 안쪽의 한 문장.',
       cut ? `글이 길어 앞의 ${SUMMARY_MAX_CHARS.toLocaleString('ko-KR')}자만 받았습니다(전체 ${text.length.toLocaleString('ko-KR')}자). 받은 부분만으로 요약하고, 그래서 불확실하면 confidence 를 낮춥니다.` : '',
-      block(item.path, cut ? text.slice(0, SUMMARY_MAX_CHARS) : text),
+      block(item.fileName, cut ? text.slice(0, SUMMARY_MAX_CHARS) : text),
     ]
       .filter((line) => line !== '')
       .join('\n')
@@ -410,16 +496,18 @@ export function createLlm(deps: LlmDeps) {
     const context = lines.slice(from, finding.line + DRIFT_CONTEXT_LINES).map((line, index) => `${from + index + 1}: ${line.slice(0, 400)}`)
     // 코드에서 마지막으로 보인 곳은 그 코드 자료를 내보여도 될 때만 적습니다.
     const seen = finding.lastSeen !== null && (await filterBodyVisibleItemIds(db, scope, [finding.lastSeen.itemId as ItemId])).size === 1 ? finding.lastSeen : null
+    const { evidence, guess, refId, refShown } = await driftClues(scope, item.id, finding)
     const user = [
       '문서에 적힌 이름이 지금의 코드와 맞지 않습니다. 문서의 그 줄을 어떻게 고치면 좋을지 한 문장을 제안합니다.',
-      `문서: ${item.path}`,
+      `문서: ${item.fileName}`,
       `어긋난 이름: '${finding.name}' (${v1.DRIFT_KIND_LABEL[finding.kind as keyof typeof v1.DRIFT_KIND_LABEL] ?? finding.kind})`,
-      finding.status === 'gone' ? '상태: 전에는 코드에 있었는데 지금은 없습니다.' : '상태: 받은 코드에서 본 적이 없는 이름입니다.',
-      `도구가 본 근거: ${finding.evidence}`,
+      // 가려진 코드에 있었다는 것도 그 코드에서 읽은 것입니다.
+      finding.status === 'gone' && !refShown ? '' : finding.status === 'gone' ? '상태: 전에는 코드에 있었는데 지금은 없습니다.' : '상태: 받은 코드에서 본 적이 없는 이름입니다.',
+      evidence === null ? '' : `도구가 본 근거: ${evidence}`,
       seen === null ? '' : `코드에서 마지막으로 보인 곳: ${seen.path}`,
-      finding.suggestion === null ? '' : `도구의 추정: ${finding.suggestion}`,
+      guess === null ? '' : `도구의 추정: ${guess}`,
       `문서의 ${finding.line}번째 줄과 그 앞뒤(줄 번호: 글):`,
-      block(item.path, context.join('\n')),
+      block(item.fileName, context.join('\n')),
       '',
       `sentence: ${finding.line}번째 줄을 대신할 고친 문장 하나(줄 번호 없이, 문서의 말투와 표기를 따름).`,
       '바뀐 이름을 알 수 없으면 지어내지 말고, 그 이름이 지금 코드에 없다는 것을 밝히는 문장으로 고치고 confidence 를 low 로 둡니다.',
@@ -431,7 +519,7 @@ export function createLlm(deps: LlmDeps) {
       prepared: {
         subject,
         title,
-        itemIds: seen === null ? [item.id] : [item.id, seen.itemId],
+        itemIds: [...new Set([item.id, ...(seen === null ? [] : [seen.itemId]), ...(refId === null ? [] : [refId])])],
         itemId: item.id,
         revisionId: item.revisionId,
         user,
@@ -549,7 +637,7 @@ export function createLlm(deps: LlmDeps) {
     if (!standing && !body.approved) throw new RagdbError('conflict', 'LLM 에 보내려면 먼저 승인이 필요합니다. 무엇을 보내는지 확인한 뒤 승인해 주세요.')
     if (body.approved && body.remember && !standing) {
       await store.write(async (trx) => {
-        await trx.insertInto('llm_consent').values({ workspace_id: ws, kind: body.kind, granted_at: clock.now(), member_id: scope.memberId }).onConflict((oc) => oc.columns(['workspace_id', 'kind']).doNothing()).execute()
+        await trx.insertInto('llm_consent').values({ workspace_id: ws, kind: consentKey(body.kind), granted_at: clock.now(), member_id: scope.memberId }).onConflict((oc) => oc.columns(['workspace_id', 'kind']).doNothing()).execute()
       })
     }
     const decidedBy = body.approved ? 'member' : 'member-standing'

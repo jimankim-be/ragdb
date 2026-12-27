@@ -9,8 +9,7 @@
  *
  * 인자 읽기와 거르개는 tools.ts 의 것을 받아 씁니다(가져오면 서로 물립니다).
  */
-import type { Extractor, Scope, SearchIndex } from '@ragdb/core'
-import { toErrorInfo } from '@ragdb/core'
+import { toErrorInfo, type ErrorKind, type Extractor, type Scope, type SearchIndex } from '@ragdb/core'
 import type { v1 } from '@ragdb/contract'
 import { typeGroupOf } from '@ragdb/queries'
 import { bodyVisibleItems, type Store } from '@ragdb/store'
@@ -70,6 +69,11 @@ export interface MeaningTools {
 }
 
 const OFF: BlendDeps['embedding'] = { seek: {} as BlendDeps['embedding']['seek'], queryVector: async () => ({ ok: false, reason: 'off' }) }
+/** 안쪽 오류의 글에는 이 PC의 경로가 들 수 있고 이 답은 전송 기록에 남지 않으므로, 할 일만 적습니다 */
+export const searchFailed = (kind?: ErrorKind): McpToolResult => ({
+  text: kind === 'corrupt' ? '검색하지 못했습니다. 낱말 색인이 손상됐습니다. 이 PC에서 `ragdb reindex` 로 다시 만듭니다(RAGDB_HOME 을 따로 정했으면 같은 값으로).' : '검색하지 못했습니다. 다시 해도 같으면 이 PC에서 자료 정리 도우미가 켜져 있는지, 색인이 다 됐는지 봅니다.',
+  isError: true,
+})
 const NOTHING: BlendResult = { rows: [], total: 0, used: [], fallback: null, coverage: null, model: null }
 
 interface Piece {
@@ -111,7 +115,7 @@ export async function searchMeaning(tools: MeaningTools, args: Args, destination
     try {
       found = await findBlended({ store, index: tools.search, embedding: embedding ?? OFF }, scope, { q: query, from: 'mcp', mode: 'hybrid', limit, offset: 0, filter })
     } catch (error) {
-      return { text: project === undefined ? `검색하지 못했습니다: ${toErrorInfo(error).message}` : '검색하지 못했습니다', isError: true }
+      return searchFailed(toErrorInfo(error).kind)
     }
   }
   const { rows, coverage } = found

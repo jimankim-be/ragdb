@@ -20,7 +20,7 @@ export interface LlmSettingTable {
 /** '이 종류는 다시 묻지 않기' */
 export interface LlmConsentTable {
   workspace_id: WorkspaceId
-  /** question-suggest · category-polish · item-summary · drift-fix */
+  /** 종류의 이름. 보내는 것이 늘어 다시 물은 종류는 뒤에 판이 붙습니다(drift-fix:2) */
   kind: string
   granted_at: Millis
   member_id: MemberId | null

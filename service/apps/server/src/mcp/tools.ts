@@ -11,7 +11,8 @@
  * 프로젝트 모드(`ragdb mcp --project <ID>`)에서는 그 프로젝트의 자료만 내주고, 맨 앞에 project_guide(안내문)가 더해집니다.
  * search_text · search_meaning · list_items 는 문서의 갈래(docKind)로도 거르고, read_item 은 갈래와 그 까닭을 글 앞에 적습니다.
  * read_item 은 문서의 절이 말하는 코드의 자리도 글 앞에 적습니다(../projects/sections/).
- * 부를 때마다 프로젝트가 아직 있는지 봅니다(지운 프로젝트를 '0건'이라고 답하지 않게). 오류 글에는 자료의 이름이나 자리를 싣지 않습니다.
+ * 부를 때마다 프로젝트가 아직 있는지 봅니다(지운 프로젝트를 '0건'이라고 답하지 않게). 오류 글은 관문을 거치지 않으므로 자료의 이름이나 자리,
+ * 안쪽 오류의 글(이 PC의 경로가 들 수 있음)을 싣지 않습니다.
  *
  * 지키는 것
  *   - 고치거나 지우는 도구는 없습니다.
@@ -31,7 +32,7 @@ import { readDocsSpace, readProjectDocs } from '../projects/docs/read.ts'
 import { docKindName, docKindNamed, docsAmongCode, driftNotice, kindNotice, maybeDocsOf, readProjectGuide } from '../projects/guide.ts'
 import { NO_NOTICE, sectionsForRead, type ReadNotice } from '../projects/sections/for-read.ts'
 import { costOf, textCost } from '../text-cost.ts'
-import { SEARCH_MEANING_TOOL, searchMeaning, type MeaningEmbedding } from './search-meaning.ts'
+import { SEARCH_MEANING_TOOL, searchFailed, searchMeaning, type MeaningEmbedding } from './search-meaning.ts'
 
 export interface McpToolDeps {
   store: Store
@@ -318,8 +319,7 @@ export function createMcpTools(deps: McpToolDeps): McpToolRunner {
     const accept = (item: WordSearchItem): boolean => fits(item) && (only === undefined || only.decided.has(item.itemId))
     // 결과가 많을 때는 자료마다의 발췌를 줄여 답을 작게 둡니다.
     const found = await searchWords(search, scope, { q: query, limit, offset, accept, maxSnippets: limit <= 10 ? 3 : limit <= 20 ? 2 : 1 })
-    if (found.status !== 'ok' && project !== undefined) return { text: '검색하지 못했습니다', isError: true }
-    if (found.status !== 'ok') return { text: `검색하지 못했습니다: ${found.status === 'blocked' ? found.reason : found.error.message}`, isError: true }
+    if (found.status !== 'ok') return searchFailed(found.status === 'failed' ? found.error.kind : undefined)
     // 색인이 낸 결과를 지금의 장부로 한 번 더 거릅니다(격리·비밀 의심으로 바뀐 자료가 새지 않게).
     const visible = await queries.bodyVisibleKinds(scope, found.value.hits.map((hit) => hit.itemId))
     const hits = found.value.hits.filter((hit) => visible.has(hit.itemId))
@@ -486,7 +486,7 @@ export function createMcpTools(deps: McpToolDeps): McpToolRunner {
       return { text: `자료를 찾지 못했습니다: ${itemId}`, isError: true }
     }
     const read = await extractor.readText(scope, row.sha256)
-    if (read.status !== 'ok') return { text: `이 자료에는 읽어 낸 글이 없습니다(파일 정보만 있거나 읽지 못한 자료): ${project === undefined ? row.display_path : row.id}`, isError: true }
+    if (read.status !== 'ok') return { text: `이 자료에는 읽어 낸 글이 없습니다(파일 정보만 있거나 읽지 못한 자료): ${row.id}`, isError: true }
     const all = read.value.text.split(/\r?\n/)
     const from = Math.min(startLine, Math.max(1, all.length))
     const firstLine = all[from - 1] as string

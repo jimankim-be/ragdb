@@ -28,6 +28,9 @@
 | 39 | LLM 보강의 걸음 | `llm_result` | `service/packages/store/src/schema-llm.ts` | 확실 | 표의 형식이 있는 파일 |
 | 46 | LLM 보강의 걸음 | `SUMMARY_MAX_CHARS` | `service/apps/server/src/llm/service.ts` | 확실 | 정의가 한 곳 |
 | 52 | LLM 보강의 걸음 | `LLM_KIND_SENDS` | `service/packages/contract/src/v1/llm.ts` | 확실 | 정의가 한 곳 |
+| 52 | LLM 보강의 걸음 | `service/apps/server/src/llm/service.ts` | `service/apps/server/src/llm/service.ts` | 확실 | 경로가 있음 |
+| 52 | LLM 보강의 걸음 | `CONSENT_KEYS` | `service/apps/server/src/llm/service.ts` | 확실 | 정의가 한 곳 |
+| 52 | LLM 보강의 걸음 | `service/apps/server/src/llm/sends.test.ts` | `service/apps/server/src/llm/sends.test.ts` | 확실 | 경로가 있음 |
 | 52 | LLM 보강의 걸음 | `service/apps/server/src/llm/doc-kind.ts` | `service/apps/server/src/llm/doc-kind.ts` | 확실 | 경로가 있음 |
 | 58 | 열쇠 | `service/apps/server/src/llm/keys.ts` | `service/apps/server/src/llm/keys.ts` | 확실 | 경로가 있음 |
 | 65 | 실패하면 | `failed` | `service/packages/core/src/result.ts` | 아마 | 함수의 이름과 같은 낱말 |

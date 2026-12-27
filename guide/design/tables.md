@@ -857,7 +857,7 @@
 | 칸 | 형 | 뜻 |
 |---|---|---|
 | `workspace_id` | text, 기본 키 |  |
-| `kind` | text, 기본 키 | question-suggest · category-polish · item-summary · drift-fix |
+| `kind` | text, 기본 키 | 종류의 이름. 보내는 것이 늘어 다시 물은 종류는 뒤에 판이 붙습니다(drift-fix:2) |
 | `granted_at` | bigint |  |
 | `member_id` | text, 비울 수 있음 |  |
 

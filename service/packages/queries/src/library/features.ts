@@ -67,8 +67,8 @@ const REGISTRY: readonly Entry[] = [
   { key: 'version-judge', area: '정리', label: '버전 묶음 판정 보강(어느 것이 정본인가)', grade: 'llm', how: '애매한 묶음만 LLM 에 묻습니다', state: needsLlm(false) },
   { key: 'item-summary', area: '정리', label: '자료의 한 줄 요약', grade: 'llm', how: '자료의 글(길면 앞부분)을 LLM 에 보내 한 줄로 줄입니다. 자료 화면에서 누를 때만', state: needsLlm(true) },
   { key: 'question-suggest', area: '정리', label: '질문함의 답 제안', grade: 'llm', how: '질문의 낱말과 보기 자료의 앞부분을 LLM 에 보내 어디에 둘지 제안받습니다. 답은 사람이 고릅니다', state: needsLlm(true) },
-  { key: 'category-polish', area: '정리', label: '카테고리 이름 · 설명 다듬기', grade: 'llm', how: '카테고리 이름과 든 자료의 파일 이름을 LLM 에 보냅니다(글은 보내지 않음)', state: needsLlm(true) },
-  { key: 'drift-fix', area: '정리', label: '문서 어긋남의 고칠 문장 제안', grade: 'llm', how: '어긋난 줄과 그 앞뒤 몇 줄을 LLM 에 보내 고친 문장을 제안받습니다. 문서는 고치지 않습니다', state: needsLlm(true) },
+  { key: 'category-polish', area: '정리', label: '카테고리 이름 · 설명 다듬기', grade: 'llm', how: '카테고리 이름과 낱말, 든 자료의 파일 이름을 LLM 에 보냅니다(글은 보내지 않음)', state: needsLlm(true) },
+  { key: 'drift-fix', area: '정리', label: '문서 어긋남의 고칠 문장 제안', grade: 'llm', how: '어긋난 줄과 그 앞뒤 몇 줄, 도구가 본 근거를 LLM 에 보내 고친 문장을 제안받습니다. 문서는 고치지 않습니다', state: needsLlm(true) },
   { key: 'doc-kind', area: '정리', label: '문서의 갈래 제안', grade: 'llm', how: '이름과 내용으로 갈래를 알 수 없는 문서의 파일 이름과 첫 제목을 LLM 에 보내 갈래를 제안받습니다(글은 보내지 않음). 갈래는 사람이 정합니다', state: needsLlm(true) },
 ]
 

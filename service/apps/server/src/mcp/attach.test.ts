@@ -6,7 +6,7 @@ import { mkdirSync, realpathSync, symlinkSync, writeFileSync } from 'node:fs'
 import { delimiter, join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { ProductProjectId } from '@ragdb/contract'
-import type { DataHome } from '@ragdb/core'
+import { failed, type DataHome } from '@ragdb/core'
 import { createQueries } from '@ragdb/queries'
 import { createSearchIndex } from '@ragdb/search'
 import { createTempDir, createTempHome, openTestStore, type SeedItemInput, type TempHome, type TestStore } from '@ragdb/testkit'
@@ -210,6 +210,28 @@ describe('도구의 인자와 답의 크기', () => {
     }
     expect(joined === `${LONG}\n끝줄\n`).toBe(true)
     expect((await call('read_item', { itemId: longId, startLine: 2, startChar: 999 })).isError).toBe(true)
+  })
+
+  it('관문을 거치지 않는 오류 글에는 자료의 경로도 이 PC의 자리도 없습니다', async () => {
+    const { item } = await t.seed.item({ path: '비공개 계약/표지.png', content: '그림' })
+    const count = async (): Promise<number> => (await t.store.db.selectFrom('egress_log').select('id').execute()).length
+    const before = await count()
+    const read = await call('read_item', { itemId: item.id })
+    expect([read.isError, read.text.includes('읽어 낸 글이 없습니다'), read.text.includes(item.id)]).toEqual([true, true, true])
+    expect(read.text).not.toMatch(/비공개 계약|표지/)
+
+    // 색인이 손상되면 색인의 오류 글에 색인 파일의 자리가 들어 있습니다.
+    const broken = failed('corrupt', `낱말 색인(${t.home.searchDb})이 손상됐습니다.`)
+    const search = new Proxy(index, { get: (target, key) => (typeof target[key as never] === 'function' ? async () => broken : target[key as never]) })
+    const other = createMcpTools({ store: t.store, search, extractor, queries: createQueries({ store: t.store, clock: t.clock }), gate: createEgressGate({ store: t.store, clock: t.clock }), scope: t.scope })
+    for (const name of ['search_text', 'search_meaning']) {
+      const found = await other.call(name, { query: '연체료' }, 'test')
+      expect([name, found.isError, found.text.startsWith('검색하지 못했습니다')]).toEqual([name, true, true])
+      expect(found.text).not.toContain(t.home.searchDb)
+      expect(found.text).not.toContain('search.db')
+      expect(found.text).toContain('`ragdb reindex`')
+    }
+    expect(await count()).toBe(before)
   })
 
   it('read_item: 한글 글은 maxLines 를 크게 줘도 어림한 토큰 한도 안에서 자르고 이어 읽을 줄을 적습니다', async () => {
