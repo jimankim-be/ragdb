@@ -140,7 +140,7 @@ function Folders({ detail }: { detail: ProjectDetail }) {
                 send={(runId) => linkWhole(detail.project.id, { sourceId: row.id }, { via: 'frame', runId, only: 'fresh' })}
               />
               {asking === row.id && (
-                <div ref={focusIt} tabIndex={-1} role="group" aria-label={T.folders.unlinkLabel(row.label)} className="space-y-2 rounded-md border p-2 outline-none" data-testid="project-folder-ask">
+                <div ref={focusIt} tabIndex={-1} role="group" aria-label={T.folders.unlinkLabel(row.label)} className="space-y-2 rounded-md border bg-card p-2 outline-none" data-testid="project-folder-ask">
                   <p>{T.folders.ask(row.label, formatCount(row.linked + row.vanished))}</p>
                   {unlink.isError && <ErrorNote error={unlink.error} />}
                   <div className="flex flex-wrap gap-2">
@@ -324,7 +324,7 @@ function OutsideItems({ detail }: { detail: ProjectDetail }) {
           )}
           <ul className="space-y-1 text-sm">
             {rows.map((row) => (
-              <li key={row.itemId} className="rounded-md border px-3 py-1.5" data-testid="project-item" data-id={row.itemId}>
+              <li key={row.itemId} className="rounded-md border bg-card px-3 py-1.5" data-testid="project-item" data-id={row.itemId}>
                 <label className="flex items-start gap-3">
                   {!base && (
                     <input
@@ -386,7 +386,7 @@ function OutsideItems({ detail }: { detail: ProjectDetail }) {
         </Button>
       )}
       {asking && chosen.length > 0 && (
-        <div ref={focusIt} tabIndex={-1} role="group" aria-label={T.items.unlink(formatCount(chosen.length))} className="space-y-2 rounded-md border p-2 text-sm outline-none" data-testid="project-items-ask">
+        <div ref={focusIt} tabIndex={-1} role="group" aria-label={T.items.unlink(formatCount(chosen.length))} className="space-y-2 rounded-md border bg-card p-2 text-sm outline-none" data-testid="project-items-ask">
           <p>{T.items.ask(formatCount(chosen.length))}</p>
           {unlink.isError && <ErrorNote error={unlink.error} />}
           <div className="flex flex-wrap gap-2">

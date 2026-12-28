@@ -121,7 +121,7 @@ export function LlmAssist({
   return (
     <div className="space-y-1.5" data-testid="llm-assist" data-kind={kind}>
       {stored !== null && (
-        <div className="space-y-1 rounded-md border border-dashed p-2 text-sm" data-testid="llm-result">
+        <div className="space-y-1 rounded-md border bg-card border-dashed p-2 text-sm" data-testid="llm-result">
           <p className="break-words">
             <span className="mr-1.5 rounded border px-1 text-[0.7rem] text-muted-foreground">LLM 제안</span>
             {mainText(stored)}
@@ -145,7 +145,7 @@ export function LlmAssist({
       ) : pending.count === 0 ? (
         <p className="text-xs" role="status" data-testid="llm-skipped">
           보내지 않았습니다. {pending.skipped[0]?.reason ?? '보낼 것이 없습니다.'}{' '}
-          <button type="button" className="text-primary underline-offset-4 hover:underline" onClick={() => setPending(null)}>
+          <button type="button" className="text-link underline underline-offset-3 hover:decoration-2" onClick={() => setPending(null)}>
             닫기
           </button>
         </p>

@@ -67,7 +67,7 @@ export function Features() {
       </p>
       <ul className="grid gap-3 sm:grid-cols-3" data-testid="feature-grades">
         {data.grades.map((grade) => (
-          <li key={grade.key} className="space-y-1 rounded-lg border p-3">
+          <li key={grade.key} className="space-y-1 rounded-lg border bg-card p-3">
             <GradeBadge grade={grade.key} />
             <p className="text-sm font-medium">
               {formatCount(grade.count)}개 가운데 {formatCount(grade.on)}개 됨
@@ -79,7 +79,7 @@ export function Features() {
 
       {areasOf(data.features).map(({ area, lines }) => (
         <Section key={area} title={area} testId="feature-area">
-          <Table className="table-fixed">
+          <Table className="min-w-xl table-fixed">
             <TableHeader>
               <TableRow>
                 <TableHead className="w-[36%]">기능</TableHead>

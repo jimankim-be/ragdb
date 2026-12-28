@@ -191,7 +191,7 @@ function BundleLine({
   const partial = answer === 'yes' && picked.length < bundle.itemIds.length
 
   return (
-    <li className="space-y-2 rounded-md border px-3 py-2 text-sm" data-testid="starter-bundle" data-key={bundle.key} data-confidence={bundle.confidence} data-answer={answer}>
+    <li className="space-y-2 rounded-md border bg-card px-3 py-2 text-sm" data-testid="starter-bundle" data-key={bundle.key} data-confidence={bundle.confidence} data-answer={answer}>
       <p className="break-all">
         {/* 단의 이름은 글로 적는다(색만으로 가르지 않는다). */}
         <span className="mr-2 rounded border px-1.5 py-0.5 text-xs font-semibold" data-testid="starter-bundle-tier">

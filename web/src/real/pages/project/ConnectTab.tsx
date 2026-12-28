@@ -1,7 +1,7 @@
 import { formatCount } from '@/lib/format'
 import { useProjectConnect, type ProjectDetail } from '../../api/projects'
 import { ATTACH } from '../../lib/attach-text'
-import { ErrorNote, Loading, Note, TextLink } from '../../parts'
+import { ErrorNote, Loading, Note, Section, TextLink } from '../../parts'
 import { PROJECTS } from '../../project/text'
 import { REAL_PATHS } from '../../screens'
 import { AttachCode } from '../AttachCode'
@@ -13,7 +13,7 @@ const T = PROJECTS.connect
 /** 내 Claude에 붙이기 탭. 글을 보여 주고 복사만 한다 — 명령을 대신 실행하거나 Claude 의 설정을 고치지 않는다 */
 export function ConnectTab({ detail }: { detail: ProjectDetail }) {
   return (
-    <div className="space-y-6" data-testid="project-tab-connect">
+    <div className="space-y-4" data-testid="project-tab-connect">
       {detail.project.isDefault ? (
         <p className="text-sm" data-testid="project-connect-base">
           {T.base} <TextLink to={REAL_PATHS.connectClaude}>{PROJECTS.tabs.connect}</TextLink>
@@ -45,14 +45,13 @@ function ConnectOne({ projectId }: { projectId: string }) {
         <Note>{T.whole}</Note>
       </div>
 
-      <section className="space-y-2">
-        <h2 className="text-sm font-semibold">{ATTACH.title}</h2>
+      <Section title={ATTACH.title}>
         <AttachCode mcp={mcp} ask={ATTACH.askProject(mcp.name)} copyId="project-copy-code" />
         {/* 붙인 것은 프로젝트의 번호로 이어져 있어 이름이 바뀌어도 그대로 읽는다 */}
         <Note>{T.renamed}</Note>
-      </section>
+      </Section>
 
-      <details className="text-sm" data-testid="project-connect-desktop">
+      <details className="rounded-xl border bg-card px-4 py-3 text-sm" data-testid="project-connect-desktop">
         <summary className="cursor-pointer font-semibold">{T.desktop}</summary>
         <div className="mt-2 space-y-2">
           <ol className="list-decimal space-y-1 pl-5">
@@ -66,13 +65,12 @@ function ConnectOne({ projectId }: { projectId: string }) {
         </div>
       </details>
 
-      <section className="space-y-2">
-        <h2 className="text-sm font-semibold">{T.guide}</h2>
+      <Section title={T.guide}>
         <Note>{T.guideNote}</Note>
         <pre className="rounded-md border bg-muted p-3 font-sans text-sm break-words whitespace-pre-wrap" aria-label={T.guide} data-testid="project-guide">
           {guide}
         </pre>
-      </section>
+      </Section>
 
       <Note>
         {T.log} <TextLink to={REAL_PATHS.egress}>{T.logLink}</TextLink>

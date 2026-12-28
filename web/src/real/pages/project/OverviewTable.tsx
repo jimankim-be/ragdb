@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { formatCount } from '@/lib/format'
-import { LINK_TONE } from '../../lib/tone'
+import { COUNT_TAG, LINK_TONE } from '../../lib/tone'
 import { OVERVIEW } from '../../project/overview-text'
 
 const T = OVERVIEW.table
@@ -18,17 +18,17 @@ export function TodoTable({ children }: { children: ReactNode }) {
       <colgroup>
         <col className="w-[41%]" />
         <col />
-        <col className="w-28" />
+        <col className="w-30" />
       </colgroup>
       <thead>
-        <tr className="border-b text-left text-muted-foreground">
-          <th scope="col" className="py-1.5 pr-3 pl-5 font-medium">
+        <tr className="border-b text-left">
+          <th scope="col" className="py-2 pr-3 pl-4 text-[0.8125rem]">
             {T.what}
           </th>
-          <th scope="col" className="py-1.5 pr-3 font-medium">
+          <th scope="col" className="py-2 pr-3 text-[0.8125rem]">
             {T.why}
           </th>
-          <th scope="col" className="py-1.5 font-medium">
+          <th scope="col" className="py-2 pr-4 text-[0.8125rem]">
             {T.act}
           </th>
         </tr>
@@ -43,9 +43,11 @@ export function TodoGroup({ name, n, testId, children }: { name: string; n: numb
   return (
     <tbody data-testid={testId}>
       <tr className="border-b bg-muted/50">
-        <th scope="rowgroup" colSpan={3} className="px-2 py-1.5 text-left font-normal">
-          <b className="font-semibold">{name}</b>
-          {n !== null && ` · ${formatCount(n)}`}
+        <th scope="rowgroup" colSpan={3} className="px-4 py-1.5 text-left font-normal">
+          <span className={COUNT_TAG}>
+            {name}
+            {n !== null && ` · ${formatCount(n)}`}
+          </span>
         </th>
       </tr>
       {children}
@@ -56,9 +58,9 @@ export function TodoGroup({ name, n, testId, children }: { name: string; n: numb
 export function TodoRow({ what, why, act, testId, id }: { what: ReactNode; why: ReactNode; act: ReactNode; testId?: string; id?: string }) {
   return (
     <tr className="border-b" data-testid={testId} data-id={id}>
-      <td className="py-1.5 pr-3 pl-5 break-words">{what}</td>
-      <td className="py-1.5 pr-3 break-words">{why}</td>
-      <td className="py-1.5">{act}</td>
+      <td className="py-2 pr-3 pl-4 break-words">{what}</td>
+      <td className="py-2 pr-3 break-words">{why}</td>
+      <td className="py-2 pr-4">{act}</td>
     </tr>
   )
 }
@@ -67,7 +69,7 @@ export function TodoRow({ what, why, act, testId, id }: { what: ReactNode; why: 
 export function TodoWide({ children, testId }: { children: ReactNode; testId?: string }) {
   return (
     <tr className="border-b" data-testid={testId}>
-      <td colSpan={3} className="py-2 pr-2 pl-5">
+      <td colSpan={3} className="px-4 py-2">
         {children}
       </td>
     </tr>

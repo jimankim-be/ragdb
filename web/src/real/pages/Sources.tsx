@@ -24,7 +24,7 @@ export function Sources() {
         이 PC에서 넣은 위치의 목록입니다. 새 위치는 <TextLink to={REAL_PATHS.drop}>넣기</TextLink>에서 넣습니다.
       </p>
       {notice !== null && (
-        <p className="rounded-lg border px-3 py-2 text-sm" role="status" data-testid="sources-notice">
+        <p className="rounded-lg border bg-card px-3 py-2 text-sm" role="status" data-testid="sources-notice">
           {notice}
         </p>
       )}
@@ -43,9 +43,9 @@ export function Sources() {
             const held = leftByPlace.get(placeKey(source.location))
             const heldLeft = held !== undefined && held.left.count > 0 ? held : undefined
             return (
-              <li key={source.id} className="space-y-1 rounded-lg border p-4" data-testid={`source-${source.id}`}>
+              <li key={source.id} className="space-y-1 rounded-lg border bg-card p-4" data-testid={`source-${source.id}`}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="text-sm font-semibold">{source.name}</h2>
+                  <h2 className="text-[0.9375rem] font-bold">{source.name}</h2>
                   <span className="text-xs text-muted-foreground">
                     {sourceKindLabel(source.kind)} · {storageLabel(source.storage)}
                   </span>

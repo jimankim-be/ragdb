@@ -6,7 +6,7 @@ import { formatCount } from '@/lib/format'
 import { DOC_LIMITS, useProjectDocsList, useSetDocKind, useUndoDocs, type DocKindValue, type DocRow, type DocsChange, type DocsListKind, type DocsSpace } from '../../api/project-docs'
 import type { ProjectDetail } from '../../api/projects'
 import { formatWhen } from '../../lib/text'
-import { LINK_TONE } from '../../lib/tone'
+import { LINK_TONE, SHEET } from '../../lib/tone'
 import { ErrorNote, Loading, Note, TextLink } from '../../parts'
 import { DOCS, clueText, kindName, placeLine } from '../../project/docs-text'
 import { dayOf } from '../../project/repos-text'
@@ -194,7 +194,7 @@ export function DocsTable({ detail, viewing, space, kind, reading, allPath }: {
             </div>
           )}
           {failed !== null && failed.itemId === null && <ErrorNote error={failed.error} />}
-          <div className="@container">
+          <div className={cn('@container', SHEET)}>
             <Table aria-busy={list.isPlaceholderData}>
               <TableHeader>
                 <TableRow>

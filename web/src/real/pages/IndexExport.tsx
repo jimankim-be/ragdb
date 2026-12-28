@@ -86,7 +86,7 @@ export function IndexExport() {
             </Note>
           </Section>
 
-          <form onSubmit={submit} className="space-y-3 rounded-lg border p-4" noValidate>
+          <form onSubmit={submit} className="space-y-3 rounded-lg border bg-card p-4" noValidate>
             <div className="space-y-1">
               <label htmlFor={dirId} className="text-sm font-medium">
                 써 낼 폴더(선택)

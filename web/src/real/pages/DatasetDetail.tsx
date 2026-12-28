@@ -184,7 +184,7 @@ function Loaded({ data }: { data: Detail }) {
             {lengths.buckets.map((bucket) => (
               <div key={bucket.key} className="flex items-center gap-2 text-xs">
                 <span className="w-28 shrink-0 text-muted-foreground">{bucket.label}</span>
-                <span className="h-2 rounded bg-primary/60" style={{ width: `${Math.round((bucket.count / longest) * 60)}%`, minWidth: bucket.count > 0 ? 2 : 0 }} />
+                <span className="h-2 rounded-full bg-ok" style={{ width: `${Math.round((bucket.count / longest) * 60)}%`, minWidth: bucket.count > 0 ? 2 : 0 }} />
                 <span>{formatCount(bucket.count)}</span>
               </div>
             ))}
@@ -254,7 +254,7 @@ function Loaded({ data }: { data: Detail }) {
             </p>
             <ol className="max-h-96 space-y-2 overflow-y-auto">
               {chunks.data.chunks.map((chunk) => (
-                <li key={chunk.index} className="rounded-md border p-2" data-testid="chunk">
+                <li key={chunk.index} className="rounded-md border bg-card p-2" data-testid="chunk">
                   <p className="text-xs text-muted-foreground">
                     #{chunk.index + 1} · {formatCount(chunk.chars)}자
                     {chunk.headings.length > 0 && ` · ${chunk.headings.join(' › ')}`}

@@ -1,6 +1,5 @@
 import { cn } from 'cn'
 import { useSearchParams } from 'react-router'
-import { Button } from '@/components/ui/button'
 import { formatCount } from '@/lib/format'
 import { DISK_RULE_INFO, DISK_SIZE_TABS, useDiskSizes, useDiskWatch, type DiskOverview, type DiskSizeRow, type DiskSizeTab } from '../../api/disk'
 import { entryKey, findingOf, isRowOn, pickEntry, updatePick, type PickState } from '../../disk/selection'
@@ -12,6 +11,7 @@ import { StateNote } from './DiskClean'
 import { DiskTray } from './DiskTray'
 import { CELL_GAP, DISK_BOX, HEAD_ROW, TIGHT, WIDE_NOWRAP, driveIn, filterDrives, limitsOf, sizeOrDash, useDiskPick, useSameScan, useTitleFocus } from './helpers'
 import { ConfidenceMark, CopyButton, Crumb, DiskError, DriveSelect, FirstScanRunning, MoreButton, NotScanned, OldResult, Rescanning, When } from './parts'
+import { SEG, SEG_ITEM, SEG_ON, SHEET } from '../../lib/tone'
 
 const T = DISK.sizes
 /** 내용을 알 수 없는 종류(그림 · 영상 · 소리) — 확장자로만 본다 */
@@ -88,20 +88,19 @@ function Files({ data, running }: { data: DiskOverview; running: boolean }) {
       )}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <DriveSelect drives={drives} value={drive} onChange={(id) => go({ d: id })} testId="disk-sizes-drive" />
-        <div className="flex flex-wrap gap-2" role="group" aria-label={T.tabsLabel}>
+        <div className={SEG} role="group" aria-label={T.tabsLabel}>
           {DISK_SIZE_TABS.map((one) => (
-            <Button
+            <button
               key={one}
               type="button"
-              variant={tab === one ? 'secondary' : 'outline'}
-              size="sm"
+              className={cn(SEG_ITEM, tab === one && SEG_ON)}
               aria-pressed={tab === one}
               onClick={() => go({ tab: one })}
               data-testid="disk-sizes-tab"
               data-tab={one}
             >
               {SIZES_TAB_LABEL[one]}
-            </Button>
+            </button>
           ))}
         </div>
       </div>
@@ -137,7 +136,7 @@ function Files({ data, running }: { data: DiskOverview; running: boolean }) {
           {rows.length === 0 ? (
             <Note>{T.none}</Note>
           ) : (
-            <div className="overflow-x-auto">
+            <div className={SHEET}>
               <table className="w-full text-left text-sm" data-testid="disk-sizes-table">
                 <thead>
                   <tr className={HEAD_ROW}>

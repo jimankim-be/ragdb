@@ -72,7 +72,7 @@ export function Mail() {
             보낸이·받는이는 메일에 적힌 그대로 보입니다. 본문은 다른 자료와 같은 규칙으로 찾기에 들어갑니다(민감정보 검사에
             걸린 메일은 격리 구역에서 결정할 때까지 본문이 가려집니다).
           </Note>
-          <ul className="divide-y rounded-lg border" data-testid="mail-list">
+          <ul className="divide-y rounded-lg border bg-card" data-testid="mail-list">
             {list.data.rows.map((row) => (
               <MailLine key={row.itemId} row={row} />
             ))}

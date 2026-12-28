@@ -21,13 +21,13 @@ export function FolderBrowser({ onClose }: { onClose: () => void }) {
 
   return (
     <section
-      className="space-y-3 rounded-lg border p-4"
+      className="space-y-3 rounded-lg border bg-card p-4"
       role="region"
       aria-label="폴더 고르기"
       data-testid="browse-panel"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold">다른 곳 고르기</h2>
+        <h2 className="text-[0.9375rem] font-bold">다른 곳 고르기</h2>
         <Button type="button" variant="ghost" size="sm" onClick={onClose} data-testid="browse-close">
           닫기
         </Button>
@@ -40,7 +40,7 @@ export function FolderBrowser({ onClose }: { onClose: () => void }) {
               {index > 0 && <span aria-hidden="true">›</span>}
               <button
                 type="button"
-                className="rounded px-1 font-medium text-primary underline-offset-4 hover:underline"
+                className="rounded px-1 font-medium text-link underline underline-offset-3 hover:decoration-2"
                 onClick={() => setPath(crumb.path)}
                 data-testid="browse-crumb"
               >
@@ -94,7 +94,7 @@ export function FolderBrowser({ onClose }: { onClose: () => void }) {
           ) : data.dirs.length === 0 ? (
             <Note>이 안에는 폴더가 없습니다.</Note>
           ) : (
-            <ul className={cn('max-h-80 overflow-y-auto rounded-lg border text-sm', loadingOther && 'opacity-60')}>
+            <ul className={cn('max-h-80 overflow-y-auto rounded-lg border bg-card text-sm', loadingOther && 'opacity-60')}>
               {data.dirs.map((dir) => (
                 <li key={dir.path} className="border-b last:border-b-0">
                   <button

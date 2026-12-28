@@ -52,32 +52,35 @@
 | 49 | 주소와 메뉴 | `web/src/real/shell/routes.test.tsx` | `web/src/real/shell/routes.test.tsx` | 확실 | 경로가 있음 |
 | 50 | 주소와 메뉴 | `web/src/real/guide/text.ts` | `web/src/real/guide/text.ts` | 확실 | 경로가 있음 |
 | 50 | 주소와 메뉴 | `PLACES` | `web/src/real/guide/text.ts` | 확실 | 정의가 한 곳 |
-| 53 | 주소와 메뉴 | `web/src/real/routes.tsx` | `web/src/real/routes.tsx` | 확실 | 경로가 있음 |
-| 53 | 주소와 메뉴 | `NotYet` | `web/src/real/pages/NotYet.tsx` | 확실 | 정의가 한 곳 |
-| 55 | 주소와 메뉴 | `itemPath` | `web/src/real/screens.ts` | 확실 | 정의가 한 곳 |
-| 55 | 주소와 메뉴 | `projectPath` | `web/src/real/screens.ts` | 확실 | 정의가 한 곳 |
-| 55 | 주소와 메뉴 | `batchPath` | `web/src/real/screens.ts` | 확실 | 정의가 한 곳 |
-| 61 | 조회와 다시 받기 | `web/src/real/query-client.ts` | `web/src/real/query-client.ts` | 확실 | 경로가 있음 |
-| 62 | 조회와 다시 받기 | `driftKeys` | `web/src/real/api/drift.ts` | 확실 | 정의가 한 곳 |
-| 62 | 조회와 다시 받기 | `mailKeys` | `web/src/real/api/mail.ts` | 확실 | 정의가 한 곳 |
-| 62 | 조회와 다시 받기 | `projectKeys` | `web/src/real/api/projects.ts` | 확실 | 정의가 한 곳 |
-| 62 | 조회와 다시 받기 | `web/src/api/` | `web/src/api/` | 확실 | 폴더가 있음 |
-| 63 | 조회와 다시 받기 | `web/src/real/api/classify.ts` | `web/src/real/api/classify.ts` | 확실 | 경로가 있음 |
-| 63 | 조회와 다시 받기 | `useRefresh` | `web/src/real/api/classify.ts` | 확실 | 정의가 한 곳 |
-| 64 | 조회와 다시 받기 | `useServerStatus` | `web/src/real/api/hooks.ts` | 확실 | 정의가 한 곳 |
-| 64 | 조회와 다시 받기 | `GET /api/v1/status` | `service/apps/server/src/routes/v1/index.ts` | 확실 | 이 주소를 등록한 파일 |
-| 65 | 조회와 다시 받기 | `useDriftAutoSync` | `web/src/real/api/drift.ts` | 확실 | 정의가 한 곳 |
-| 66 | 조회와 다시 받기 | `STALL_ANSWERS` | `web/src/real/constants.ts` | 확실 | 정의가 한 곳 |
-| 68 | 조회와 다시 받기 | `web/src/real/constants.ts` | `web/src/real/constants.ts` | 확실 | 경로가 있음 |
-| 72 | 고른 프로젝트 | `web/src/real/api/classify.ts` | `web/src/real/api/classify.ts` | 확실 | 경로가 있음 |
-| 74 | 고른 프로젝트 | `installProjectHeader` | `web/src/real/api/classify.ts` | 확실 | 정의가 한 곳 |
-| 76 | 고른 프로젝트 | `useSwitchProject` | `web/src/real/api/classify.ts` | 확실 | 정의가 한 곳 |
-| 77 | 고른 프로젝트 | `inProject` | `service/apps/server/src/projects/repo-links.ts`, `web/src/real/api/classify.ts` | 아마 | 정의가 여러 곳 |
-| 79 | 고른 프로젝트 | `setActiveProject` | `web/src/real/api/classify.ts` | 확실 | 정의가 한 곳 |
-| 79 | 고른 프로젝트 | `setActiveProject(null)` | `web/src/real/api/classify.ts` | 확실 | 정의가 한 곳 |
-| 87 | 브라우저에 적어 두는 것 | `web/src/real/starter/memory.ts` | `web/src/real/starter/memory.ts` | 확실 | 경로가 있음 |
-| 88 | 브라우저에 적어 두는 것 | `web/src/real/pages/survey/walk-memory.ts` | `web/src/real/pages/survey/walk-memory.ts` | 확실 | 경로가 있음 |
-| 89 | 브라우저에 적어 두는 것 | `web/src/real/guide/memory.ts` | `web/src/real/guide/memory.ts` | 확실 | 경로가 있음 |
-| 90 | 브라우저에 적어 두는 것 | `web/src/real/disk/selection.ts` | `web/src/real/disk/selection.ts` | 확실 | 경로가 있음 |
-| 97 | 빌드와 개발 서버 | `web/vite.real-server.ts` | `web/vite.real-server.ts` | 확실 | 경로가 있음 |
-| 97 | 빌드와 개발 서버 | `web/src/test/real-dev-server.test.ts` | `web/src/test/real-dev-server.test.ts` | 확실 | 경로가 있음 |
+| 51 | 주소와 메뉴 | `web/src/real/shell/RealMenu.tsx` | `web/src/real/shell/RealMenu.tsx` | 확실 | 경로가 있음 |
+| 51 | 주소와 메뉴 | `OPEN_STEPS` | `web/src/real/shell/RealMenu.tsx` | 확실 | 정의가 한 곳 |
+| 54 | 주소와 메뉴 | `web/src/real/routes.tsx` | `web/src/real/routes.tsx` | 확실 | 경로가 있음 |
+| 54 | 주소와 메뉴 | `NotYet` | `web/src/real/pages/NotYet.tsx` | 확실 | 정의가 한 곳 |
+| 56 | 주소와 메뉴 | `itemPath` | `web/src/real/screens.ts` | 확실 | 정의가 한 곳 |
+| 56 | 주소와 메뉴 | `projectPath` | `web/src/real/screens.ts` | 확실 | 정의가 한 곳 |
+| 56 | 주소와 메뉴 | `batchPath` | `web/src/real/screens.ts` | 확실 | 정의가 한 곳 |
+| 62 | 조회와 다시 받기 | `web/src/real/query-client.ts` | `web/src/real/query-client.ts` | 확실 | 경로가 있음 |
+| 63 | 조회와 다시 받기 | `driftKeys` | `web/src/real/api/drift.ts` | 확실 | 정의가 한 곳 |
+| 63 | 조회와 다시 받기 | `mailKeys` | `web/src/real/api/mail.ts` | 확실 | 정의가 한 곳 |
+| 63 | 조회와 다시 받기 | `projectKeys` | `web/src/real/api/projects.ts` | 확실 | 정의가 한 곳 |
+| 63 | 조회와 다시 받기 | `web/src/api/` | `web/src/api/` | 확실 | 폴더가 있음 |
+| 64 | 조회와 다시 받기 | `web/src/real/api/classify.ts` | `web/src/real/api/classify.ts` | 확실 | 경로가 있음 |
+| 64 | 조회와 다시 받기 | `useRefresh` | `web/src/real/api/classify.ts` | 확실 | 정의가 한 곳 |
+| 65 | 조회와 다시 받기 | `useServerStatus` | `web/src/real/api/hooks.ts` | 확실 | 정의가 한 곳 |
+| 65 | 조회와 다시 받기 | `GET /api/v1/status` | `service/apps/server/src/routes/v1/index.ts` | 확실 | 이 주소를 등록한 파일 |
+| 66 | 조회와 다시 받기 | `useDriftAutoSync` | `web/src/real/api/drift.ts` | 확실 | 정의가 한 곳 |
+| 67 | 조회와 다시 받기 | `STALL_ANSWERS` | `web/src/real/constants.ts` | 확실 | 정의가 한 곳 |
+| 69 | 조회와 다시 받기 | `web/src/real/constants.ts` | `web/src/real/constants.ts` | 확실 | 경로가 있음 |
+| 73 | 고른 프로젝트 | `web/src/real/api/classify.ts` | `web/src/real/api/classify.ts` | 확실 | 경로가 있음 |
+| 75 | 고른 프로젝트 | `installProjectHeader` | `web/src/real/api/classify.ts` | 확실 | 정의가 한 곳 |
+| 77 | 고른 프로젝트 | `useSwitchProject` | `web/src/real/api/classify.ts` | 확실 | 정의가 한 곳 |
+| 78 | 고른 프로젝트 | `inProject` | `service/apps/server/src/projects/repo-links.ts`, `web/src/real/api/classify.ts` | 아마 | 정의가 여러 곳 |
+| 80 | 고른 프로젝트 | `setActiveProject` | `web/src/real/api/classify.ts` | 확실 | 정의가 한 곳 |
+| 80 | 고른 프로젝트 | `setActiveProject(null)` | `web/src/real/api/classify.ts` | 확실 | 정의가 한 곳 |
+| 88 | 브라우저에 적어 두는 것 | `web/src/real/starter/memory.ts` | `web/src/real/starter/memory.ts` | 확실 | 경로가 있음 |
+| 89 | 브라우저에 적어 두는 것 | `web/src/real/pages/survey/walk-memory.ts` | `web/src/real/pages/survey/walk-memory.ts` | 확실 | 경로가 있음 |
+| 90 | 브라우저에 적어 두는 것 | `web/src/real/guide/memory.ts` | `web/src/real/guide/memory.ts` | 확실 | 경로가 있음 |
+| 91 | 브라우저에 적어 두는 것 | `web/src/real/disk/selection.ts` | `web/src/real/disk/selection.ts` | 확실 | 경로가 있음 |
+| 92 | 브라우저에 적어 두는 것 | `web/src/real/shell/theme.ts` | `web/src/real/shell/theme.ts` | 확실 | 경로가 있음 |
+| 99 | 빌드와 개발 서버 | `web/vite.real-server.ts` | `web/vite.real-server.ts` | 확실 | 경로가 있음 |
+| 99 | 빌드와 개발 서버 | `web/src/test/real-dev-server.test.ts` | `web/src/test/real-dev-server.test.ts` | 확실 | 경로가 있음 |

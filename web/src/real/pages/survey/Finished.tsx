@@ -30,7 +30,7 @@ export function Finished({ states }: { states: readonly StartedState[] }) {
   const picked = useProjects().data?.projects.find((row) => row.id === getActiveProject() && !row.isDefault)
   const fresh = states.reduce((sum, one) => sum + (one.state === 'done' ? one.fresh : 0), 0)
   return (
-    <div className={over ? 'space-y-2 rounded-lg border p-4' : undefined} data-testid="receive-finished" data-over={over}>
+    <div className={over ? 'space-y-2 rounded-lg border bg-card p-4' : undefined} data-testid="receive-finished" data-over={over}>
       <p role="status" className="text-sm font-medium">
         {over && (fresh > 0 ? FINISH.allDone(formatCount(fresh)) : FINISH.allDoneNone)}
       </p>

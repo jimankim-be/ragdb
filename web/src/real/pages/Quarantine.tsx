@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { cn } from 'cn'
+import { SEG, SEG_ITEM, SEG_ON } from '../lib/tone'
 import {
   useQuarantine,
   useQuarantineDecide,
@@ -53,7 +54,7 @@ function doneText(decision: QuarantineDecision, changed: number, skipped: number
 
 const buttonClass = (primary = false) =>
   cn(
-    'rounded-md border px-2.5 py-1 text-sm disabled:opacity-50',
+    'rounded-md border bg-card px-2.5 py-1 text-sm disabled:opacity-50',
     primary ? 'border-primary bg-primary text-primary-foreground hover:opacity-90' : 'hover:bg-muted',
   )
 
@@ -94,7 +95,7 @@ function FindingLine({
           {' '}
           <button
             type="button"
-            className="text-xs text-primary underline-offset-4 hover:underline"
+            className="text-xs text-link underline underline-offset-3 hover:decoration-2"
             onClick={() => onAskOff(row.itemId, row.sourceId, finding.ruleId)}
           >
             이 수집 경로에서 이 규칙 끄기
@@ -180,14 +181,14 @@ export function Quarantine() {
       </p>
 
       {notice !== null && (
-        <p className="rounded-lg border px-3 py-2 text-sm" role="status" data-testid="quarantine-notice">
+        <p className="rounded-lg border bg-card px-3 py-2 text-sm" role="status" data-testid="quarantine-notice">
           {notice.text}
           {notice.undo !== undefined && (
             <>
               {' '}
               <button
                 type="button"
-                className="font-medium text-primary underline-offset-4 hover:underline"
+                className="font-medium text-link underline underline-offset-3 hover:decoration-2"
                 disabled={busy}
                 onClick={() => run(notice.undo?.itemIds ?? [], 'pending', false)}
               >
@@ -305,7 +306,7 @@ function Body({
         </Warning>
       )}
 
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="상태">
+      <div className={SEG} role="tablist" aria-label="상태">
         {TABS.map((tab) => (
           <button
             key={tab.state}
@@ -313,7 +314,7 @@ function Body({
             role="tab"
             aria-selected={state === tab.state}
             data-testid={`quarantine-tab-${tab.state}`}
-            className={cn('rounded-md border px-3 py-1.5 text-sm', state === tab.state ? 'bg-muted font-medium' : 'hover:bg-muted')}
+            className={cn(SEG_ITEM, state === tab.state && SEG_ON)}
             onClick={() => onView({ state: tab.state })}
           >
             {tab.label} {data.counts[tab.state]}
@@ -401,7 +402,7 @@ function Body({
 
           <ul className="space-y-3">
             {rows.map((row) => (
-              <li key={row.itemId} className="space-y-2 rounded-lg border p-4" data-testid={`quarantine-row-${row.itemId}`}>
+              <li key={row.itemId} className="space-y-2 rounded-lg border bg-card p-4" data-testid={`quarantine-row-${row.itemId}`}>
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <label className="flex min-w-0 items-start gap-2">
                     <input

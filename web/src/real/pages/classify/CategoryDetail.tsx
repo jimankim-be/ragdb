@@ -124,7 +124,7 @@ function CategoryTools({ category, others }: { category: ClassifyCategory; other
         </button>
       </form>
       {preview !== null && (
-        <div className="space-y-1 rounded-md border p-3 text-sm" data-testid="word-rule-preview">
+        <div className="space-y-1 rounded-md border bg-card p-3 text-sm" data-testid="word-rule-preview">
           <p>
             이름이나 폴더에 '{preview.word}'가 있는 자료 {preview.matched}개
           </p>
@@ -375,7 +375,7 @@ export function CategoryDetail() {
                 onClose={() => setPicking(false)}
               />
             )}
-            <ul className="divide-y rounded-lg border">
+            <ul className="divide-y rounded-lg border bg-card">
               {rows.map((row) => (
                 <li key={row.itemId} className="flex items-start gap-2 px-3 py-2" data-testid={`category-item-${row.itemId}`}>
                   <input

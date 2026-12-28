@@ -71,7 +71,7 @@ export function Egress() {
 function EgressLine({ row }: { row: EgressRow }) {
   const refused = row.outcome === 'refused'
   return (
-    <li className="space-y-1 rounded-lg border p-3 text-sm" data-testid="egress-row" data-outcome={row.outcome}>
+    <li className="space-y-1 rounded-lg border bg-card p-3 text-sm" data-testid="egress-row" data-outcome={row.outcome}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <span className="font-medium break-all">{row.summary}</span>
         <span className={refused ? 'shrink-0 rounded border border-destructive/50 px-1.5 text-xs' : 'shrink-0 rounded border px-1.5 text-xs text-muted-foreground'}>

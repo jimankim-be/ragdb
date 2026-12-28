@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { useSwitchProject } from '../../api/classify'
 import type { ProjectDetail } from '../../api/projects'
 import { LINK_TONE } from '../../lib/tone'
+import { PrimaryLink } from '../../guide/links'
 import { TextLink } from '../../parts'
 
 /**
@@ -19,6 +20,7 @@ export function GoLink({
   switchText,
   labelOf = (shown) => shown,
   plain = false,
+  primary = false,
 }: {
   detail: ProjectDetail
   viewing: boolean
@@ -29,9 +31,18 @@ export function GoLink({
   labelOf?: (shown: string) => string
   /** 표의 칸처럼 좁은 자리에서 단추를 글처럼 보인다 */
   plain?: boolean
+  /** 화면의 '다음 할 일' 하나 */
+  primary?: boolean
 }) {
   const navigate = useNavigate()
   const switchTo = useSwitchProject()
+  if (viewing && primary) {
+    return (
+      <PrimaryLink to={to} label={labelOf(text)}>
+        {text}
+      </PrimaryLink>
+    )
+  }
   if (viewing) {
     return (
       <TextLink to={to} label={labelOf(text)} className={LINK_TONE}>
@@ -42,8 +53,8 @@ export function GoLink({
   return (
     <Button
       type="button"
-      variant={plain ? 'link' : 'outline'}
-      size="sm"
+      variant={primary ? 'default' : plain ? 'link' : 'outline'}
+      size={primary ? 'default' : 'sm'}
       className={plain ? cn('h-auto min-h-6 p-0 text-left text-sm whitespace-normal', LINK_TONE) : undefined}
       aria-label={labelOf(switchText)}
       onClick={() => {

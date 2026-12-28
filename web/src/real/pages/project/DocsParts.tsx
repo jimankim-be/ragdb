@@ -7,7 +7,7 @@ import { DOCS, kindName } from '../../project/docs-text'
 
 /** 문서 탭이 함께 쓰는 작은 부품 */
 
-export const SELECT = 'h-7 max-w-full rounded-md border bg-background px-1.5 text-sm'
+export const SELECT = 'h-7 max-w-full rounded-md border bg-card px-1.5 text-sm'
 
 /** 조회 실패와 [다시 시도]. 실패한 자리에는 수도 빈 목록도 보이지 않는다 */
 export function DocsError({ error, onRetry }: { error: unknown; onRetry: () => void }) {

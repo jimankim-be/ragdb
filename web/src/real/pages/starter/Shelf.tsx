@@ -41,7 +41,7 @@ export function Shelf() {
       {gone && <Note>{STARTER.frame.projectGone}</Note>}
 
       {draft !== null && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed p-3 text-sm" data-testid="starter-draft">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-card border-dashed p-3 text-sm" data-testid="starter-draft">
           <p>
             {draft.projectId !== null
               ? STARTER.shelf.draftMade(names.project?.name ?? STARTER.frame.nameUnknown)
@@ -92,7 +92,7 @@ export function Shelf() {
         </p>
       )}
 
-      <section className="space-y-3 rounded-lg border p-4" data-testid="starter-card-project">
+      <section className="space-y-3 rounded-lg border bg-card p-4" data-testid="starter-card-project">
         <h2 className="text-base font-semibold">{STARTER.card.title}</h2>
         <p className="text-sm">{STARTER.card.what}</p>
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
@@ -141,10 +141,10 @@ export function Shelf() {
 
       {memory.done.length > 0 && (
         <section className="space-y-2" data-testid="starter-done-list">
-          <h2 className="text-sm font-semibold">{STARTER.shelf.doneTitle}</h2>
+          <h2 className="text-[0.9375rem] font-bold">{STARTER.shelf.doneTitle}</h2>
           <ul className="space-y-1 text-sm">
             {memory.done.map((row) => (
-              <li key={row.projectId} className="flex flex-wrap items-baseline justify-between gap-2 rounded-md border px-3 py-2" data-testid="starter-done-row">
+              <li key={row.projectId} className="flex flex-wrap items-baseline justify-between gap-2 rounded-md border bg-card px-3 py-2" data-testid="starter-done-row">
                 <span>
                   {STARTER.shelf.doneLine(nameOf(row.projectId), formatWhen(new Date(row.at).toISOString()), formatCount(row.linked))}
                   {row.undoneAt !== null && STARTER.shelf.doneUndone}

@@ -79,7 +79,7 @@ describe('메뉴와 목록', () => {
     // 메뉴의 앞자리와 묶음 이름은 그대로다.
     expect(links[0]).toHaveTextContent('홈')
     expect(links[1]?.textContent).toBe(STARTER.menu)
-    expect([...menu.querySelectorAll('p')].map((p) => p.textContent)).toEqual(['① 넣기', '② 찾기·보기', '③ 정리', '④ RAG 준비', '⑤ 연결·설정', '내 PC', '기록'])
+    expect(within(menu).getAllByTestId('real-menu-group').map((group) => group.textContent)).toEqual(['① 넣기', '② 찾기·보기', '③ 정리', '④ RAG 준비', '⑤ 연결·설정', '내 PC', '기록'])
   })
 
   it('주소 둘이 그려진다 — 목록과 프로젝트 하나', async () => {

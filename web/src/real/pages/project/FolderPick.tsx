@@ -62,7 +62,7 @@ export function FolderPick({ onPick }: { onPick: (dir: string) => void }) {
       ) : data.dirs.length === 0 ? (
         <Note>{T.empty}</Note>
       ) : (
-        <ul className={cn('max-h-64 overflow-y-auto rounded-md border text-sm', moving && 'opacity-60')}>
+        <ul className={cn('max-h-64 overflow-y-auto rounded-md border bg-card text-sm', moving && 'opacity-60')}>
           {data.dirs.map((dir) => (
             <li key={dir.path} className="border-b last:border-b-0">
               <button

@@ -11,7 +11,7 @@ export function RealRouteError() {
       : String(error)
   return (
     <div className="mx-auto max-w-2xl space-y-3 p-8" role="alert" data-testid="route-error">
-      <h1 className="text-xl font-semibold">화면을 그리다 문제가 생겼습니다</h1>
+      <h1 className="text-2xl font-bold tracking-tight">화면을 그리다 문제가 생겼습니다</h1>
       <pre className="overflow-x-auto rounded-lg border bg-muted/40 p-3 text-xs whitespace-pre-wrap">{message}</pre>
       <TextLink to="/">홈으로</TextLink>
     </div>
@@ -22,7 +22,7 @@ export function RealRouteError() {
 export function RealNotFound() {
   return (
     <div className="mx-auto max-w-2xl space-y-3 p-8" data-testid="not-found">
-      <h1 className="text-xl font-semibold">없는 주소입니다</h1>
+      <h1 className="text-2xl font-bold tracking-tight">없는 주소입니다</h1>
       <p className="text-sm text-muted-foreground">왼쪽 메뉴에서 화면을 골라 주세요.</p>
       <TextLink to="/">홈으로</TextLink>
     </div>

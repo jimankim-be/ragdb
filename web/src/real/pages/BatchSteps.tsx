@@ -11,14 +11,14 @@ function StepRow({ label, step, testId, waiting }: { label: string; step: StepCo
     <li className="grid grid-cols-[9rem_1fr_7rem] items-center gap-3" data-testid={testId}>
       <span className={finished ? 'text-muted-foreground' : 'font-medium'}>{label}</span>
       <div
-        className="h-2 overflow-hidden rounded-full bg-muted"
+        className="h-2 overflow-hidden rounded-full bg-track"
         role="progressbar"
         aria-label={label}
         aria-valuemin={0}
         aria-valuemax={step.total}
         aria-valuenow={done}
       >
-        <div className="h-full bg-primary" style={{ width: `${percent}%` }} />
+        <div className="h-full bg-ok" style={{ width: `${percent}%` }} />
       </div>
       <span className="text-right text-xs text-muted-foreground">
         {step.total <= 0 ? waiting : `${formatCount(done)} / ${formatCount(step.total)}`}

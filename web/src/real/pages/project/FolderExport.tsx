@@ -24,7 +24,7 @@ export function FolderJump({ projectId }: { projectId: string }) {
     title?.focus({ preventScroll: true })
   }
   return (
-    <button type="button" onClick={jump} className={`text-sm font-medium underline-offset-4 hover:underline ${LINK_TONE}`}>
+    <button type="button" onClick={jump} className={`text-sm font-medium ${LINK_TONE}`}>
       {T.jump}
     </button>
   )
@@ -35,9 +35,9 @@ export function FolderExport({ projectId }: { projectId: string }) {
   const plan = useFolderPlan(projectId)
   if (plan.data === null) return null
   return (
-    <section className="space-y-4 border-t pt-6" aria-labelledby={TITLE_ID} data-testid="project-folder">
+    <section className="space-y-4 rounded-xl border bg-card p-4" aria-labelledby={TITLE_ID} data-testid="project-folder">
       <div className="space-y-1">
-        <h2 id={TITLE_ID} tabIndex={-1} className="text-sm font-semibold outline-none">
+        <h2 id={TITLE_ID} tabIndex={-1} className="text-[0.9375rem] font-bold outline-none">
           {T.title}
         </h2>
         <p className="text-sm">{T.purpose}</p>
@@ -116,7 +116,7 @@ function Receive({ plan }: { plan: ProjectFolderPlan }) {
               blocked={busy}
               aria-pressed={samePlace(place.dir, dir)}
               onClick={() => choose(place.dir)}
-              className={cn('h-auto max-w-full shrink flex-wrap justify-start gap-x-2 py-1.5 text-left whitespace-normal', samePlace(place.dir, dir) && 'border-sky-600 bg-sky-500/10')}
+              className={cn('h-auto max-w-full shrink flex-wrap justify-start gap-x-2 py-1.5 text-left whitespace-normal', samePlace(place.dir, dir) && 'border-primary bg-accent')}
               data-testid="folder-place"
             >
               <code className="text-xs break-all">{place.dir}</code>{' '}

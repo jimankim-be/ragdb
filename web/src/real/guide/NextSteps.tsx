@@ -15,7 +15,7 @@ export const SORTING_RECHECKS = 6
 
 function Card({ title, tag, children }: { title: string; tag?: string; children: ReactNode }) {
   return (
-    <li className="flex flex-col gap-1.5 rounded-md border p-3 text-sm" data-testid="next-card">
+    <li className="flex flex-col gap-1.5 rounded-md border bg-card p-3 text-sm" data-testid="next-card">
       <p className="font-semibold">
         {title}
         {tag !== undefined && <span className="ml-2 text-xs font-normal text-muted-foreground">{tag}</span>}

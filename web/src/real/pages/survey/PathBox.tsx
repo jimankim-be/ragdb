@@ -102,7 +102,7 @@ export function PathBox() {
 
   return (
     <details
-      className="rounded-lg border px-4 py-2 text-sm"
+      className="rounded-lg border bg-card px-4 py-2 text-sm"
       data-testid="path-box"
       open={open}
       onToggle={(event) => setOpen(event.currentTarget.open)}
@@ -148,7 +148,7 @@ export function PathBox() {
           </ErrorNote>
         )}
 
-        <details className="rounded-lg border px-3 py-2">
+        <details className="rounded-lg border bg-card px-3 py-2">
           <summary className="cursor-pointer text-muted-foreground">살펴보지 않고 바로 넣기 · 파일 하나 넣기</summary>
           <div className="space-y-3 pt-3">
             <Note>

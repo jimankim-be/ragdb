@@ -12,6 +12,7 @@ import { DiskTray } from './DiskTray'
 import { cn } from 'cn'
 import { CELL_GAP, DISK_BOX, OFF_LOOK, diskWhen, oldResultDays, splitDrives, useDiskPick, useLastFailed, useScanControl, useTitleFocus, type ScanControl } from './helpers'
 import { AgainButton, ConfidenceMark, DiskError, DrivePicker, FindingRows, OldResult, RunningBox } from './parts'
+import { SHEET } from '../../lib/tone'
 
 const T = DISK.home
 /** 「왜 비워도 되나」 칸 — 넓을 때만 너비를 지킨다. 좁으면 글이 접혀 표가 옆으로 넘치지 않는다 */
@@ -389,7 +390,7 @@ function Result({ data, result, control }: { data: DiskOverview; result: DiskRes
       <Totals data={data} result={result} />
       <Usage drives={drives} />
 
-      <div className="overflow-x-auto">
+      <div className={SHEET}>
         <table className="w-full text-left text-sm" data-testid="disk-table">
           <thead>
             <tr className="border-b text-xs text-muted-foreground">

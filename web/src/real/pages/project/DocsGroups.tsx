@@ -18,7 +18,7 @@ import {
   type DocsListKind,
   type DocsResponse,
 } from '../../api/project-docs'
-import { LINK_TONE } from '../../lib/tone'
+import { LINK_TONE, SHEET } from '../../lib/tone'
 import { ErrorNote, Loading, Note } from '../../parts'
 import { DOCS, groupText, isCut, kindName, placeLine } from '../../project/docs-text'
 import { withNear } from '../../project/near-docs'
@@ -243,7 +243,7 @@ export function DocsGroups({ projectId, docs, kind }: { projectId: string; docs:
       )}
       {doneLine}
       {groups.length > 0 && (
-        <div className="@container">
+        <div className={cn('@container', SHEET)}>
           <Table aria-busy={busy}>
             <TableHeader>
               <TableRow>
@@ -278,7 +278,7 @@ export function DocsGroups({ projectId, docs, kind }: { projectId: string; docs:
                       tabIndex={stop}
                       aria-label={T.row(what, formatCount(group.count), [tier, name].filter((one) => one !== null && one !== '').join(' '))}
                       aria-keyshortcuts={group.kind === null ? '1' : '1 2'}
-                      className="focus:bg-sky-500/10"
+                      className="focus:bg-accent"
                       onFocus={() => {
                         aim.current = null
                         setAt(group.key)

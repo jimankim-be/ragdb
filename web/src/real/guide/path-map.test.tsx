@@ -123,7 +123,7 @@ describe('홈의 길 지도', () => {
     const guide = await page.findByTestId('home-guide')
     expect(guide).toHaveAttribute('data-view', 'line')
     const line = await within(guide).findByTestId('guide-line')
-    expect(line).toHaveTextContent('다섯 곳 가운데 한 곳 · 다음은 ② 찾아보기 — 하면 받은 글에서 낱말이 든 자리를 바로 찾습니다')
+    expect(line).toHaveTextContent(/^다음 할 일찾아보기이걸 하면 받은 글에서 낱말이 든 자리를 바로 찾습니다 · 다섯 곳 가운데 한 곳 지남$/)
     // 한 줄 모습에 들어가는 글이므로 곳마다의 '하면' 줄은 짧게 둔다(가장 긴 것도 다른 곳의 길이를 크게 넘지 않는다).
     for (const place of PLACES) expect(place.effect.length).toBeLessThanOrEqual(30)
     const primary = within(guide).getByTestId('guide-primary')
@@ -132,7 +132,7 @@ describe('홈의 길 지도', () => {
     expect(within(guide).queryAllByTestId('guide-place')).toHaveLength(0)
 
     const dots = within(guide).getByTestId('guide-dots')
-    expect(dots).toHaveAttribute('aria-hidden', 'true')
+    expect(dots.querySelectorAll('[aria-current]')).toHaveLength(1)
     expect([...dots.children].map((dot) => dot.getAttribute('data-on'))).toEqual(['true', 'false', 'false', 'false', 'false'])
     // 서버가 센 수가 아니므로 아라비아 숫자를 쓰지 않는다.
     expect(guide.textContent ?? '').not.toMatch(/[0-9]/)
@@ -148,7 +148,7 @@ describe('홈의 길 지도', () => {
     renderRealApp('/', handlers)
     const guide = await page.findByTestId('home-guide')
     const line = await within(guide).findByTestId('guide-line')
-    expect(line).toHaveTextContent('다섯 곳 가운데 네 곳 · 다음은 ⑤ 내 Claude에 붙이기')
+    expect(line).toHaveTextContent(/^다음 할 일내 Claude에 붙이기.*다섯 곳 가운데 네 곳 지남/)
     expect(within(guide).getByTestId('guide-primary')).toHaveTextContent('붙이는 방법 보기')
     expect(within(guide).getByTestId('guide-primary')).toHaveAttribute('href', '/connect/claude')
     expect([...within(guide).getByTestId('guide-dots').children].map((dot) => dot.getAttribute('data-on'))).toEqual(['true', 'true', 'true', 'true', 'false'])
@@ -160,7 +160,7 @@ describe('홈의 길 지도', () => {
     const { handlers } = server(home(), { datasets: 1 })
     renderRealApp('/', handlers)
     const guide = await page.findByTestId('home-guide')
-    expect(await within(guide).findByTestId('guide-line')).toHaveTextContent('다섯 곳 가운데 두 곳 · 다음은 ② 찾아보기')
+    expect(await within(guide).findByTestId('guide-line')).toHaveTextContent(/^다음 할 일찾아보기.*다섯 곳 가운데 두 곳 지남/)
     expect([...within(guide).getByTestId('guide-dots').children].map((dot) => dot.getAttribute('data-on'))).toEqual(['true', 'false', 'false', 'true', 'false'])
   })
 
@@ -196,7 +196,7 @@ describe('홈의 길 지도', () => {
     renderRealApp('/', handlers)
     const guide = await page.findByTestId('home-guide')
     expect(await within(guide).findByTestId('guide-unknown')).toHaveTextContent('④와 ⑤는 지금 확인하지 못했습니다')
-    expect(within(guide).getByTestId('guide-line')).toHaveTextContent('다섯 곳 가운데 한 곳 · 다음은 ② 찾아보기')
+    expect(within(guide).getByTestId('guide-line')).toHaveTextContent(/^다음 할 일찾아보기.*다섯 곳 가운데 한 곳 지남/)
     expect(within(page.getByTestId('real-home')).queryByRole('alert')).not.toBeInTheDocument()
     expect(guide).not.toHaveTextContent('읽지 못했습니다')
   })
@@ -277,7 +277,7 @@ describe('홈의 길 지도', () => {
     renderRealApp('/', handlers)
     // '다 지남'이 따라왔다면 길 지도가 숨었을 것이다.
     const guide = await page.findByTestId('home-guide')
-    expect(await within(guide).findByTestId('guide-line')).toHaveTextContent('다섯 곳 가운데 한 곳 · 다음은 ② 찾아보기')
+    expect(await within(guide).findByTestId('guide-line')).toHaveTextContent(/^다음 할 일찾아보기.*다섯 곳 가운데 한 곳 지남/)
     expect([...within(guide).getByTestId('guide-dots').children].map((dot) => dot.getAttribute('data-on'))).toEqual(['true', 'false', 'false', 'false', 'false'])
     expect(page.queryByTestId('guide-notice')).not.toBeInTheDocument()
     await waitFor(() => expect(readGuide()).toEqual({ ...FIRST_GUIDE, anchor: SOURCE_ID }))
@@ -286,11 +286,11 @@ describe('홈의 길 지도', () => {
   it('같은 수집 경로가 그대로 있으면 표시는 남는다(홈을 거치지 않고 적힌 표시도)', async () => {
     remember({ searched: true })
     const first = renderRealApp('/', server(home()).handlers)
-    expect(await within(await page.findByTestId('home-guide')).findByTestId('guide-line')).toHaveTextContent('다섯 곳 가운데 두 곳 · 다음은 ③ 정리 확인')
+    expect(await within(await page.findByTestId('home-guide')).findByTestId('guide-line')).toHaveTextContent(/^다음 할 일정리 확인.*다섯 곳 가운데 두 곳 지남/)
     await waitFor(() => expect(readGuide()).toEqual({ ...FIRST_GUIDE, searched: true, anchor: SOURCE_ID }))
     first.unmount()
     renderRealApp('/', server(home()).handlers)
-    expect(await within(await page.findByTestId('home-guide')).findByTestId('guide-line')).toHaveTextContent('다섯 곳 가운데 두 곳 · 다음은 ③ 정리 확인')
+    expect(await within(await page.findByTestId('home-guide')).findByTestId('guide-line')).toHaveTextContent(/^다음 할 일정리 확인.*다섯 곳 가운데 두 곳 지남/)
   })
 
   it('자료도 수집 경로도 없는 홈을 보면 지난 표시를 지운다(치웠는지는 남긴다)', async () => {
@@ -301,7 +301,7 @@ describe('홈의 길 지도', () => {
     await waitFor(() => expect(readGuide()).toEqual({ ...FIRST_GUIDE, view: 'line' }))
     // 한 줄 모습이어도 켜진 것이 없으면 수를 적지 않고 다음 한 곳만 적는다.
     expect(guide).toHaveAttribute('data-view', 'line')
-    expect(within(guide).getByTestId('guide-line')).toHaveTextContent('다음은 ① 자료 넣기')
+    expect(within(guide).getByTestId('guide-line')).toHaveTextContent(/^다음 할 일자료 넣기/)
     expect(within(guide).getByTestId('guide-line')).not.toHaveTextContent('가운데')
     expect(within(guide).getByTestId('guide-primary')).toHaveAttribute('href', '/ingest/drop')
   })
@@ -326,9 +326,10 @@ describe('홈의 길 지도', () => {
     const first = renderRealApp('/', server(home()).handlers)
     const view = await page.findByTestId('real-home')
     const guide = await within(view).findByTestId('home-guide')
-    expect(await within(guide).findByTestId('guide-line')).toHaveTextContent('다음은 ② 찾아보기')
+    expect(await within(guide).findByTestId('guide-line')).toHaveTextContent(/^다음 할 일찾아보기/)
     expect(within(view).queryByTestId('home-next')).not.toBeInTheDocument()
-    expect(view).not.toHaveTextContent('다음 할 일')
+    // 다음을 말하는 곳은 하나다.
+    expect(within(view).getAllByText('다음 할 일')).toHaveLength(1)
     expect(within(within(view).getByTestId('home-attention')).getByRole('link', { name: '읽기 실패 4건' })).toHaveAttribute('href', '/organize/items?state=failed')
 
     // 길 지도를 치우면 서버의 다음 할 일이 전처럼 나온다.
@@ -378,7 +379,7 @@ describe('홈의 길 지도', () => {
     renderRealApp('/', server(emptyHome()).handlers)
     const menu = await page.findByTestId('real-menu')
     for (const label of ['① 넣기', '② 찾기·보기', '③ 정리', '④ RAG 준비', '⑤ 연결·설정', '내 PC', '기록']) {
-      expect(within(menu).getByText(label, { selector: 'p' })).toBeInTheDocument()
+      expect(within(menu).getByRole('button', { name: label })).toBeInTheDocument()
     }
     // 메뉴 줄(링크)의 이름은 그대로다.
     expect(within(menu).getByRole('link', { name: '넣기' })).toHaveAttribute('href', '/ingest/drop')

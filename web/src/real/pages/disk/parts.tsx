@@ -48,7 +48,7 @@ export function DiskError({ error }: { error: unknown }) {
 /** 끝난 찾기가 없을 때(아래 화면들) */
 export function NotScanned() {
   return (
-    <p className="rounded-lg border px-3 py-2 text-sm" data-testid="disk-not-scanned">
+    <p className="rounded-lg border bg-card px-3 py-2 text-sm" data-testid="disk-not-scanned">
       {C.notScanned} <TextLink to={REAL_PATHS.disk}>{C.toHome}</TextLink>
     </p>
   )
@@ -60,7 +60,7 @@ export function NotScanned() {
  */
 export function Rescanning() {
   return (
-    <p role="status" className="rounded-lg border px-3 py-2 text-sm" data-testid="disk-rescanning">
+    <p role="status" className="rounded-lg border bg-card px-3 py-2 text-sm" data-testid="disk-rescanning">
       {C.rescanning} <TextLink to={REAL_PATHS.disk}>{C.rescanningLink}</TextLink>
     </p>
   )
@@ -69,7 +69,7 @@ export function Rescanning() {
 /** 끝난 찾기가 아직 없는데 첫 찾기가 도는 중일 때(아래 화면들) */
 export function FirstScanRunning() {
   return (
-    <p role="status" className="rounded-lg border px-3 py-2 text-sm" data-testid="disk-first-running">
+    <p role="status" className="rounded-lg border bg-card px-3 py-2 text-sm" data-testid="disk-first-running">
       <TextLink to={REAL_PATHS.disk}>{DISK.notice.running}</TextLink>
     </p>
   )
@@ -321,7 +321,7 @@ export function RunningBox({ control, note }: { control: ScanControl; note?: str
       <div
         ref={running ? control.focusIt : undefined}
         tabIndex={running ? -1 : undefined}
-        className={running ? 'space-y-2 rounded-lg border px-3 py-2 text-sm outline-none' : undefined}
+        className={running ? 'space-y-2 rounded-lg border bg-card px-3 py-2 text-sm outline-none' : undefined}
         data-testid={running ? 'disk-running' : undefined}
         data-step={running ? scan.step : undefined}
       >

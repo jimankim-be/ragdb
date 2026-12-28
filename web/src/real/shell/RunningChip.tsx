@@ -13,7 +13,7 @@ export function RunningChip({ batch, stalled }: { batch: StatusBatch; stalled: b
     <Link
       to={batchPath(batch.batchId)}
       title={batch.label === undefined ? undefined : `${batch.label} — 눌러서 진행 보기`}
-      className="flex items-center gap-2 rounded-full border border-primary/40 px-2 py-0.5 text-xs font-medium text-primary hover:underline"
+      className="flex items-center gap-2 rounded-full border border-primary/40 px-2 py-0.5 text-xs font-medium text-link hover:underline"
       data-testid="running-chip"
     >
       <span>
@@ -21,8 +21,8 @@ export function RunningChip({ batch, stalled }: { batch: StatusBatch; stalled: b
         {percent !== undefined && ` ${percent}%`}
       </span>
       {percent !== undefined && (
-        <span className="h-1.5 w-12 overflow-hidden rounded-full bg-primary/20" aria-hidden="true">
-          <span className="block h-full bg-primary" style={{ width: `${percent}%` }} />
+        <span className="h-1.5 w-12 overflow-hidden rounded-full bg-track" aria-hidden="true">
+          <span className="block h-full bg-ok" style={{ width: `${percent}%` }} />
         </span>
       )}
     </Link>

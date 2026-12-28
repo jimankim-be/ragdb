@@ -65,7 +65,7 @@ function RepoCard({ repo, copies }: { repo: RepoRow; copies: RepoRow[] }) {
   // 만든 프로젝트를 보는 동안에만 그 프로젝트의 수를 곁들인다(받은 파일 수는 어느 프로젝트를 보든 같다).
   const linked = getActiveProject() === null ? undefined : repo.projectFileCount
   return (
-    <li className="space-y-2 rounded-lg border p-3" data-testid="repo-row">
+    <li className="space-y-2 rounded-lg border bg-card p-3" data-testid="repo-row">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-base font-medium break-all">{repo.label ?? repo.name}</h2>
         <span className="text-xs text-muted-foreground">수집 경로: {repo.sourceName}</span>

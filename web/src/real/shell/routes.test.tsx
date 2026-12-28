@@ -1,4 +1,4 @@
-import { fireEvent, screen as page, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, screen as page, waitFor, within } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
 import { SCREENS } from '@/screens/registry'
@@ -144,7 +144,7 @@ describe('메뉴와 위쪽 띠', () => {
     expect(links[1]?.textContent).toBe('시작하기')
     expect(links[1]?.getAttribute('href')).toBe('/starters')
     // 묶음 이름은 일곱이다(번호가 붙는 다섯 + 번호 없는 「내 PC」 · 기록).
-    expect([...menu.querySelectorAll('p')].map((p) => p.textContent)).toEqual(['① 넣기', '② 찾기·보기', '③ 정리', '④ RAG 준비', '⑤ 연결·설정', '내 PC', '기록'])
+    expect(within(menu).getAllByTestId('real-menu-group').map((group) => group.textContent)).toEqual(['① 넣기', '② 찾기·보기', '③ 정리', '④ RAG 준비', '⑤ 연결·설정', '내 PC', '기록'])
     fireEvent.click(links[1]!)
     expect(await page.findByTestId('real-starters')).toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/starters')
@@ -161,13 +161,55 @@ describe('메뉴와 위쪽 띠', () => {
   it('위쪽 띠: 연결 표시와 LLM·임베딩 상태를 서버 값으로 보이고, 아직 없는 기능의 단추는 없다', async () => {
     renderRealApp('/', basics())
     const bar = await page.findByTestId('real-top-bar')
-    await waitFor(() => expect(within(bar).getByTestId('real-connection')).toHaveTextContent('이 PC의 서버에 연결됨'))
+    await waitFor(() => expect(page.getByTestId('real-connection')).toHaveTextContent('이 PC의 서버에 연결됨'))
     expect(bar).toHaveTextContent('LLM 연결 없음')
     expect(bar).toHaveTextContent('임베딩 없음')
     expect(within(bar).getByRole('textbox', { name: '본문에서 찾기' })).toBeInTheDocument()
     expect(bar).not.toHaveTextContent('새 프로젝트')
     expect(bar).not.toHaveTextContent('질문')
     expect(bar).not.toHaveTextContent('코디네이터')
-    expect(within(bar).queryAllByRole('button')).toHaveLength(0)
+    // 띠의 단추는 좁은 창의 「메뉴」와 밝기 둘뿐이다.
+    expect(within(bar).getAllByRole('button')).toHaveLength(2)
+  })
+
+  it('메뉴의 묶음: 넣기 · 찾기 · 정리만 펴 두고, 접힌 묶음의 화면으로 가면 그 묶음을 편다', async () => {
+    const { router } = renderRealApp('/', basics())
+    const menu = await page.findByTestId('real-menu')
+    const open = () => within(menu).getAllByTestId('real-menu-group').filter((group) => group.getAttribute('aria-expanded') === 'true').map((group) => group.textContent)
+    expect(open()).toEqual(['① 넣기', '② 찾기·보기', '③ 정리'])
+    expect(within(menu).queryByRole('link', { name: '활동 기록' })).not.toBeInTheDocument()
+    await act(() => router.navigate('/activity'))
+    expect(open()).toEqual(['① 넣기', '② 찾기·보기', '③ 정리', '기록'])
+    expect(within(menu).getByRole('link', { name: '활동 기록' })).toHaveAttribute('aria-current', 'page')
+    // 지금 화면이 든 묶음도 직접 접을 수 있다.
+    fireEvent.click(within(menu).getByRole('button', { name: '기록' }))
+    expect(open()).toEqual(['① 넣기', '② 찾기·보기', '③ 정리'])
+  })
+
+  it('좁은 창의 「메뉴」 단추는 메뉴를 펴고, Esc 나 화면을 옮기면 접는다', async () => {
+    renderRealApp('/', basics())
+    const menu = await page.findByTestId('real-menu')
+    const button = within(page.getByTestId('real-top-bar')).getByRole('button', { name: '메뉴' })
+    expect(button).toHaveAttribute('aria-expanded', 'false')
+    expect(button).toHaveAttribute('aria-controls', menu.id)
+    fireEvent.click(button)
+    expect(button).toHaveAttribute('aria-expanded', 'true')
+    fireEvent.keyDown(document.body, { key: 'Escape' })
+    expect(button).toHaveAttribute('aria-expanded', 'false')
+    fireEvent.click(button)
+    fireEvent.click(within(menu).getByRole('link', { name: '자료 목록' }))
+    await waitFor(() => expect(button).toHaveAttribute('aria-expanded', 'false'))
+  })
+
+  it('밝기는 처음에 밝게이고, 바꾸면 이 브라우저에 남는다', async () => {
+    renderRealApp('/', basics())
+    const bar = await page.findByTestId('real-top-bar')
+    expect(document.documentElement).not.toHaveClass('dark')
+    fireEvent.click(within(bar).getByRole('button', { name: '어두운 화면으로' }))
+    expect(document.documentElement).toHaveClass('dark')
+    expect(localStorage.getItem('ragdb.real.theme')).toBe('dark')
+    fireEvent.click(within(bar).getByRole('button', { name: '밝은 화면으로' }))
+    expect(document.documentElement).not.toHaveClass('dark')
+    localStorage.removeItem('ragdb.real.theme')
   })
 })

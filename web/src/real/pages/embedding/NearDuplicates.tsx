@@ -177,7 +177,7 @@ function MeaningList({ text }: { text: readonly NearDuplicateGroup[] }) {
 function GroupCard({ group, unit, testId, folded = 0 }: { group: NearDuplicateGroup; unit: string; testId: string; folded?: number }) {
   const { min, max } = group.similarity
   return (
-    <li className="space-y-2 rounded-lg border p-3" data-testid={testId}>
+    <li className="space-y-2 rounded-lg border bg-card p-3" data-testid={testId}>
       <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
         <span className="font-medium">
           {formatCount(group.members.length)}건 · {percentText(min) === percentText(max) ? percentText(max) : `${percentText(min)}~${percentText(max)}`} {unit}

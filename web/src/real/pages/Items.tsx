@@ -22,7 +22,9 @@ import { ErrorNote, Loading, Note, TextLink } from '../parts'
 import { REAL_PATHS, itemPath, itemsPath, projectPath, searchPath } from '../screens'
 import { OPEN_ADD } from './project/go'
 
-const SELECT_CLASS = 'h-8 rounded-lg border bg-background px-2 text-sm'
+const SELECT_CLASS = 'h-8 rounded-lg border bg-card px-2 text-sm'
+/** 고른 거르기 값 */
+const PICKED = 'bg-pill font-bold text-pill-foreground hover:bg-pill'
 
 const SORT_CHOICES: ReadonlyArray<{ value: LibrarySort; label: string }> = [
   { value: 'received-desc', label: '최근에 받은 것부터' },
@@ -167,137 +169,39 @@ export function Items() {
   const data = items.data
   const total = data?.total ?? 0
   const pages = Math.max(1, Math.ceil(total / ITEMS_PAGE_SIZE))
-  const facets = data?.facets
 
   return (
-    <div className="mx-auto max-w-7xl space-y-4 p-6" data-testid="real-items">
-      <h1 className="text-xl font-semibold">자료 목록</h1>
+    <div className="mx-auto max-w-7xl space-y-4 p-4 sm:p-6" data-testid="real-items">
+      <h1 className="text-2xl font-bold tracking-tight">자료 목록</h1>
 
       {batchId !== '' && (
-        <p className="rounded-lg border px-3 py-2 text-sm" data-testid="items-batch-filter">
+        <p className="rounded-lg border bg-card px-3 py-2 text-sm" data-testid="items-batch-filter">
           {batch.data === undefined ? '이 묶음' : `묶음 #${batch.data.no}`} 이 새로 들여온 자료만 보는 중 —{' '}
           <TextLink to={REAL_PATHS.items}>모두 보기</TextLink>
         </p>
       )}
       {secretOnly && (
-        <p className="rounded-lg border px-3 py-2 text-sm" data-testid="items-secret-filter">
+        <p className="rounded-lg border bg-card px-3 py-2 text-sm" data-testid="items-secret-filter">
           비밀 값(키·암호 등)으로 의심되는 자료만 보는 중입니다. 이런 자료는 목록에는 보이지만 본문을 감추고 낱말
           찾기에서 뺍니다 — <TextLink to={REAL_PATHS.items}>모두 보기</TextLink>
         </p>
       )}
       {chain !== '' && chain !== '1' && (
-        <p className="rounded-lg border px-3 py-2 text-sm" data-testid="items-chain-filter">
+        <p className="rounded-lg border bg-card px-3 py-2 text-sm" data-testid="items-chain-filter">
           버전 묶음 하나에 든 자료만 보는 중 — <TextLink to={REAL_PATHS.duplicates}>중복·버전 화면에서 보기</TextLink> ·{' '}
           <TextLink to={REAL_PATHS.items}>모두 보기</TextLink>
         </p>
       )}
 
-      {/* 종류 묶음: 섞인 폴더를 한눈에. 누르면 그 종류만 걸린다 */}
-      {facets !== undefined && facets.group.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2" data-testid="items-groups" aria-label="종류별 건수">
-          {facets.group.map((line) => {
-            const on = picked.group.includes(line.key)
-            return (
-              <button
-                key={line.key}
-                type="button"
-                aria-pressed={on}
-                onClick={() => toggle('group', line.key)}
-                className={cn(
-                  'rounded-full border px-3 py-1 text-sm hover:bg-muted',
-                  on && 'border-primary bg-primary/10 font-medium',
-                  line.count === 0 && !on && 'text-muted-foreground',
-                )}
-              >
-                {line.label} <span className="tabular-nums">{formatCount(line.count)}</span>
-              </button>
-            )
-          })}
-        </div>
-      )}
-
-      <div className="flex flex-wrap items-end gap-3" data-testid="items-filters">
-        <form onSubmit={submit} className="flex items-end gap-2">
-          <label className="space-y-1 text-xs">
-            <span className="block">이름·경로로 거르기</span>
-            <Input
-              value={word}
-              onChange={(event) => setWord(event.target.value)}
-              className="w-64"
-              placeholder="예: 계약 최종"
-            />
-          </label>
-          <Button type="submit" variant="outline">
-            거르기
-          </Button>
-        </form>
-        <label className="space-y-1 text-xs">
-          <span className="block">정렬</span>
-          <select
-            className={SELECT_CLASS}
-            value={sort}
-            onChange={(event) => set('sort', event.target.value === 'received-desc' ? '' : event.target.value)}
-          >
-            {SORT_CHOICES.map((choice) => (
-              <option key={choice.value} value={choice.value}>
-                {choice.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <div className="space-y-1 text-xs">
-          <span className="block">보기</span>
-          <div className="flex overflow-hidden rounded-lg border" role="group" aria-label="보기 방식">
-            <button
-              type="button"
-              aria-pressed={!cards}
-              onClick={() => set('view', '', true)}
-              className={cn('h-8 px-3 text-sm', !cards && 'bg-muted font-medium')}
-            >
-              줄
-            </button>
-            <button
-              type="button"
-              aria-pressed={cards}
-              onClick={() => set('view', 'cards', true)}
-              className={cn('h-8 border-l px-3 text-sm', cards && 'bg-muted font-medium')}
-            >
-              카드
-            </button>
-          </div>
-        </div>
-        {filtered && (
-          <Button type="button" variant="ghost" onClick={clearAll} data-testid="items-clear">
-            조건 지우기
-          </Button>
-        )}
-      </div>
-      <Note>
-        파일 이름과 경로만 봅니다(띄어 쓴 낱말은 모두 들어 있어야 합니다). 본문은{' '}
-        <TextLink to={searchPath()}>찾기</TextLink>에서 찾습니다.
-      </Note>
-
-      {items.isPending ? (
-        <Loading />
-      ) : items.isError ? (
-        <ErrorNote error={items.error} />
-      ) : data === undefined || (data.all === 0 && !filtered) ? (
-        <p className="text-sm" data-testid="items-empty">
-          {project === null ? (
-            <>
-              아직 받은 자료가 없습니다 — <TextLink to={REAL_PATHS.drop}>넣기</TextLink>
-            </>
-          ) : (
-            <>
-              이 프로젝트에 이어진 자료가 없습니다 — <TextLink to={projectPath(project, 'repos') + OPEN_ADD.repo}>저장소 더하기</TextLink>
-              {' · '}
-              <TextLink to={projectPath(project, 'items') + OPEN_ADD.folder}>폴더 더하기</TextLink>
-            </>
-          )}
-        </p>
-      ) : (
-        <div className="grid gap-6 md:grid-cols-[14rem_1fr]">
-          <aside className="space-y-4" data-testid="items-facets" aria-label="거르기">
+      <div className={cn('grid items-start gap-4', data !== undefined && data.all > 0 && 'lg:grid-cols-[14rem_minmax(0,1fr)]')}>
+        {data !== undefined && data.all > 0 && (
+          <aside className="grid grid-cols-2 items-start gap-4 rounded-xl border bg-card p-3 sm:grid-cols-4 lg:grid-cols-1" data-testid="items-facets" aria-label="거르기">
+            {/* 종류 묶음: 섞인 폴더를 한눈에. 누르면 그 종류만 걸린다 */}
+            {data.facets.group.length > 0 && (
+              <div data-testid="items-groups">
+                <Facet title="종류" lines={data.facets.group} picked={picked.group} onToggle={(key) => toggle('group', key)} all />
+              </div>
+            )}
             <Facet title="읽기 상태" lines={data.facets.read} picked={picked.read} onToggle={(key) => toggle('read', key)} />
             <Facet
               title="형식"
@@ -328,69 +232,143 @@ export function Items() {
               />
             )}
             {(data.facets.flags.dup > 0 || data.facets.flags.chain > 0 || data.facets.flags.secret > 0 || dupOnly || chain !== '' || secretOnly) && (
-            <FacetBox title="더 좁히기">
-              <FlagButton
-                label="같은 내용이 또 있는 것"
-                count={data.facets.flags.dup}
-                on={dupOnly}
-                onClick={() => flip('dup', !dupOnly)}
-              />
-              <FlagButton
-                label="버전 묶음에 든 것"
-                count={data.facets.flags.chain}
-                on={chain !== ''}
-                onClick={() => flip('chain', chain === '')}
-              />
-              <FlagButton
-                label="비밀 값 의심"
-                count={data.facets.flags.secret}
-                on={secretOnly}
-                onClick={() => flip('secret', !secretOnly)}
-              />
-            </FacetBox>
+              <FacetBox title="더 좁히기">
+                <FlagButton
+                  label="같은 내용이 또 있는 것"
+                  count={data.facets.flags.dup}
+                  on={dupOnly}
+                  onClick={() => flip('dup', !dupOnly)}
+                />
+                <FlagButton
+                  label="버전 묶음에 든 것"
+                  count={data.facets.flags.chain}
+                  on={chain !== ''}
+                  onClick={() => flip('chain', chain === '')}
+                />
+                <FlagButton
+                  label="비밀 값 의심"
+                  count={data.facets.flags.secret}
+                  on={secretOnly}
+                  onClick={() => flip('secret', !secretOnly)}
+                />
+              </FacetBox>
             )}
           </aside>
+        )}
 
-          <div className="min-w-0 space-y-3">
-            {total === 0 ? (
-              <p className="text-sm" data-testid="items-empty">
-                조건에 맞는 자료가 없습니다.
-              </p>
-            ) : (
-              <>
-                <p className="text-sm" data-testid="items-total">
+        <section className="min-w-0 overflow-hidden rounded-xl border bg-card" aria-label="자료">
+          <div className="space-y-2 border-b px-4 py-3">
+            <div className="flex flex-wrap items-end gap-x-3 gap-y-2" data-testid="items-filters">
+              <form onSubmit={submit} className="flex items-end gap-2">
+                <label className="space-y-1 text-xs">
+                  <span className="block">이름·경로로 거르기</span>
+                  <Input
+                    value={word}
+                    onChange={(event) => setWord(event.target.value)}
+                    className="w-64 max-w-full"
+                    placeholder="예: 계약 최종"
+                  />
+                </label>
+                <Button type="submit" variant="outline">
+                  거르기
+                </Button>
+              </form>
+              <label className="space-y-1 text-xs">
+                <span className="block">정렬</span>
+                <select
+                  className={SELECT_CLASS}
+                  value={sort}
+                  onChange={(event) => set('sort', event.target.value === 'received-desc' ? '' : event.target.value)}
+                >
+                  {SORT_CHOICES.map((choice) => (
+                    <option key={choice.value} value={choice.value}>
+                      {choice.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <div className="space-y-1 text-xs">
+                <span className="block">보기</span>
+                <div className="flex overflow-hidden rounded-lg border bg-card" role="group" aria-label="보기 방식">
+                  <button
+                    type="button"
+                    aria-pressed={!cards}
+                    onClick={() => set('view', '', true)}
+                    className={cn('h-8 px-3 text-sm', !cards && 'bg-accent font-bold text-link')}
+                  >
+                    줄
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={cards}
+                    onClick={() => set('view', 'cards', true)}
+                    className={cn('h-8 border-l px-3 text-sm', cards && 'bg-accent font-bold text-link')}
+                  >
+                    카드
+                  </button>
+                </div>
+              </div>
+              {filtered && (
+                <Button type="button" variant="ghost" onClick={clearAll} data-testid="items-clear">
+                  조건 지우기
+                </Button>
+              )}
+            </div>
+            <Note>
+              파일 이름과 경로만 봅니다(띄어 쓴 낱말은 모두 들어 있어야 합니다). 본문은{' '}
+              <TextLink to={searchPath()}>찾기</TextLink>에서 찾습니다.
+            </Note>
+          </div>
+          {items.isPending ? (
+            <div className="p-4">
+              <Loading />
+            </div>
+          ) : items.isError ? (
+            <div className="p-4">
+              <ErrorNote error={items.error} />
+            </div>
+          ) : data === undefined || (data.all === 0 && !filtered) ? (
+            <p className="p-4 text-sm" data-testid="items-empty">
+              {project === null ? (
+                <>
+                  아직 받은 자료가 없습니다 — <TextLink to={REAL_PATHS.drop}>넣기</TextLink>
+                </>
+              ) : (
+                <>
+                  이 프로젝트에 이어진 자료가 없습니다 — <TextLink to={projectPath(project, 'repos') + OPEN_ADD.repo}>저장소 더하기</TextLink>
+                  {' · '}
+                  <TextLink to={projectPath(project, 'items') + OPEN_ADD.folder}>폴더 더하기</TextLink>
+                </>
+              )}
+            </p>
+          ) : total === 0 ? (
+            <p className="p-4 text-sm" data-testid="items-empty">
+              조건에 맞는 자료가 없습니다.
+            </p>
+          ) : (
+            <>
+              {cards ? <CardGrid rows={data.rows} /> : <RowTable rows={data.rows} />}
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t px-4 py-2.5 text-sm">
+                <p className="text-muted-foreground" data-testid="items-total">
                   {formatCount(total)}건
                   {filtered && ` (모두 ${formatCount(data.all)}건 가운데)`} · {sizeText(data.totalBytes)}
                 </p>
-                {cards ? <CardGrid rows={data.rows} /> : <RowTable rows={data.rows} />}
-                <div className="flex items-center gap-3 text-sm" data-testid="items-pager">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    disabled={page <= 1}
-                    onClick={() => set('page', String(page - 1), true)}
-                  >
+                <div className="flex items-center gap-3" data-testid="items-pager">
+                  <Button type="button" variant="outline" size="sm" disabled={page <= 1} onClick={() => set('page', String(page - 1), true)}>
                     이전
                   </Button>
                   <span>
                     {formatCount(Math.min(page, pages))} / {formatCount(pages)}쪽
                   </span>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    disabled={page >= pages}
-                    onClick={() => set('page', String(page + 1), true)}
-                  >
+                  <Button type="button" variant="outline" size="sm" disabled={page >= pages} onClick={() => set('page', String(page + 1), true)}>
                     다음
                   </Button>
                 </div>
-              </>
-            )}
-          </div>
-        </div>
-      )}
+              </div>
+            </>
+          )}
+        </section>
+      </div>
     </div>
   )
 }
@@ -398,7 +376,7 @@ export function Items() {
 function FacetBox({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-1">
-      <h2 className="text-xs font-semibold text-muted-foreground">{title}</h2>
+      <h2 className="px-2 text-[0.8125rem] font-bold">{title}</h2>
       {children}
     </section>
   )
@@ -413,15 +391,18 @@ function Facet({
   lines,
   picked,
   onToggle,
+  all = false,
 }: {
   title: string
   lines: FacetLine[]
   picked: string[]
   onToggle: (key: string) => void
+  /** 줄 수와 상관없이 다 편다 */
+  all?: boolean
 }) {
   const [open, setOpen] = useState(false)
   if (lines.length === 0) return null
-  const shown = open ? lines : lines.filter((line, index) => index < FACET_SHORT || picked.includes(line.key))
+  const shown = open || all ? lines : lines.filter((line, index) => index < FACET_SHORT || picked.includes(line.key))
   const hidden = lines.length - shown.length
   return (
     <FacetBox title={title}>
@@ -436,22 +417,22 @@ function Facet({
                 onClick={() => onToggle(line.key)}
                 className={cn(
                   'flex w-full items-center justify-between gap-2 rounded-md px-2 py-1 text-left text-sm hover:bg-muted',
-                  on && 'bg-primary/10 font-medium',
+                  on && PICKED,
                   line.count === 0 && !on && 'text-muted-foreground',
                 )}
               >
-                <span className="truncate">{line.label}</span>
-                <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{formatCount(line.count)}</span>
+                <span className="truncate">{line.label}</span>{' '}
+                <span className={cn('shrink-0 text-xs tabular-nums', !on && 'text-muted-foreground')}>{formatCount(line.count)}</span>
               </button>
             </li>
           )
         })}
       </ul>
-      {(hidden > 0 || open) && lines.length > FACET_SHORT && (
+      {!all && (hidden > 0 || open) && lines.length > FACET_SHORT && (
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
-          className="px-2 text-xs text-primary underline-offset-4 hover:underline"
+          className="px-2 text-xs text-link underline underline-offset-3 hover:decoration-2"
         >
           {open ? '접기' : `${formatCount(hidden)}개 더 보기`}
         </button>
@@ -470,11 +451,11 @@ function FlagButton({ label, count, on, onClick }: { label: string; count: numbe
       onClick={onClick}
       className={cn(
         'flex w-full items-center justify-between gap-2 rounded-md px-2 py-1 text-left text-sm hover:bg-muted',
-        on && 'bg-primary/10 font-medium',
+        on && PICKED,
       )}
     >
-      <span>{label}</span>
-      <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{formatCount(count)}</span>
+      <span>{label}</span>{' '}
+      <span className={cn('shrink-0 text-xs tabular-nums', !on && 'text-muted-foreground')}>{formatCount(count)}</span>
     </button>
   )
 }
@@ -508,7 +489,7 @@ function RowTable({ rows }: { rows: LibraryRow[] }) {
         <TableRow>
           <TableHead>이름</TableHead>
           <TableHead>종류</TableHead>
-          <TableHead>크기</TableHead>
+          <TableHead className="text-right">크기</TableHead>
           <TableHead>고친 날</TableHead>
           <TableHead>받은 때</TableHead>
           <TableHead>읽기 상태</TableHead>
@@ -528,7 +509,7 @@ function RowTable({ rows }: { rows: LibraryRow[] }) {
               {row.groupLabel}
               <span className="block text-xs text-muted-foreground">{kindLabel(row.kind)}</span>
             </TableCell>
-            <TableCell className="tabular-nums">{sizeText(row.sizeBytes)}</TableCell>
+            <TableCell className="text-right tabular-nums">{sizeText(row.sizeBytes)}</TableCell>
             <TableCell>{row.modifiedAt ?? ''}</TableCell>
             <TableCell>{formatWhen(row.receivedAt)}</TableCell>
             <TableCell>{readText(row)}</TableCell>
@@ -541,7 +522,7 @@ function RowTable({ rows }: { rows: LibraryRow[] }) {
 
 function CardGrid({ rows }: { rows: LibraryRow[] }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" data-testid="items-cards">
+    <ul className="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-3" data-testid="items-cards">
       {rows.map((row) => (
         <li key={row.id} className="space-y-1.5 rounded-lg border p-3 text-sm">
           <div className="flex items-start justify-between gap-2">

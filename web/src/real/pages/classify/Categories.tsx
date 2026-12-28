@@ -25,7 +25,7 @@ function AsideRow({ group }: { group: AsideGroup }) {
   const [remember, setRemember] = useState(true)
   const [open, setOpen] = useState(false)
   return (
-    <li className="space-y-1.5 rounded-md border p-3" data-testid={`aside-${group.kind}`}>
+    <li className="space-y-1.5 rounded-md border bg-card p-3" data-testid={`aside-${group.kind}`}>
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-sm font-medium">
           {group.label} {group.count}개
@@ -100,7 +100,7 @@ function CategoryRow({ category, max }: { category: ClassifyCategory; max: numbe
   const busy = update.isPending || remove.isPending
   const width = max === 0 ? 0 : Math.max(2, Math.round((category.count / max) * 100))
   return (
-    <li className="space-y-1 rounded-md border p-3" data-testid={`category-${category.id}`}>
+    <li className="space-y-1 rounded-md border bg-card p-3" data-testid={`category-${category.id}`}>
       <div className="flex flex-wrap items-center gap-2">
         <TextLink to={categoryPath(category.id)} className="text-sm">
           {category.name}
@@ -124,8 +124,8 @@ function CategoryRow({ category, max }: { category: ClassifyCategory; max: numbe
           </>
         )}
       </div>
-      <div className="h-1.5 rounded bg-muted" aria-hidden="true">
-        <div className="h-1.5 rounded bg-primary/60" style={{ width: `${width}%` }} />
+      <div className="h-1.5 rounded bg-track" aria-hidden="true">
+        <div className="h-1.5 rounded-full bg-ok" style={{ width: `${width}%` }} />
       </div>
       {category.basis !== null && <Note>{category.basis}</Note>}
       {(update.isError || remove.isError) && <ErrorNote error={update.error ?? remove.error} />}
@@ -186,12 +186,12 @@ export function Categories() {
       </Note>
 
       {auto.busy && (
-        <p className="rounded-lg border px-3 py-2 text-sm" role="status" data-testid="classify-running">
+        <p className="rounded-lg border bg-card px-3 py-2 text-sm" role="status" data-testid="classify-running">
           {classifyingText(auto)}
         </p>
       )}
       {!auto.busy && auto.result !== null && (
-        <p className="rounded-lg border px-3 py-2 text-sm" role="status" data-testid="classify-redone">
+        <p className="rounded-lg border bg-card px-3 py-2 text-sm" role="status" data-testid="classify-redone">
           {reclassifiedText(auto.result)}
         </p>
       )}

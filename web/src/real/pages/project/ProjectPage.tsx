@@ -7,7 +7,7 @@ import { formatCount } from '@/lib/format'
 import { getActiveProject, useSwitchProject } from '../../api/classify'
 import { useProjectDetail, useProjectDriftSync, useProjectOverview, useProjectScattered, type ProjectDetail, type ProjectOverviewResponse } from '../../api/projects'
 import { formatWhen } from '../../lib/text'
-import { LINK_TONE } from '../../lib/tone'
+import { LINK_TONE, SEG, SEG_ITEM, SEG_ON } from '../../lib/tone'
 import { ErrorNote, Loading, Note, Page, TextLink } from '../../parts'
 import { OVERVIEW } from '../../project/overview-text'
 import { PROJECTS } from '../../project/text'
@@ -94,16 +94,13 @@ function Loaded({ detail, tab, refreshing }: { detail: ProjectDetail; tab: Proje
 
   return (
     // 표와 오른쪽 칸이 함께 들어가야 해서 다른 화면(Page)보다 넓다.
-    <div className="mx-auto max-w-7xl space-y-4 p-6" data-testid="real-project">
+    <div className="mx-auto max-w-7xl space-y-4 p-4 sm:p-6" data-testid="real-project">
       <header className="flex flex-wrap items-start gap-x-3 gap-y-2">
         <div className="min-w-0 flex-1 basis-80 space-y-0.5">
-          <h1 className="text-xl font-semibold break-words outline-none">
-            <Link to={REAL_PATHS.projects} className="underline-offset-4 hover:underline">
-              {O.crumb}
-            </Link>
-            {' › '}
-            {project.name}
-          </h1>
+          <p className="text-xs">
+            <TextLink to={REAL_PATHS.projects}>{O.crumb}</TextLink>
+          </p>
+          <h1 className="text-2xl font-bold tracking-tight break-words outline-none">{project.name}</h1>
           <p className="text-sm text-muted-foreground" data-testid="project-counts" aria-busy={refreshing}>
             {overview.data === undefined ? T.page.counts(formatCount(project.items), formatCount(project.repos), formatCount(detail.outside)) : countsLine(overview.data)}
           </p>
@@ -170,19 +167,16 @@ function Tabs({ detail, tab, docs }: { detail: ProjectDetail; tab: ProjectTab | 
     { key: 'connect', text: T.tabs.connect },
   ]
   return (
-    <nav aria-label={T.tabs.label} className="flex flex-wrap gap-x-5 border-b" data-testid="project-tabs">
+    <nav aria-label={T.tabs.label} className={SEG} data-testid="project-tabs">
       {tabs.map((one) => (
         <Link
           key={one.text}
           to={projectPath(project.id, one.key)}
           aria-current={tab === one.key ? 'page' : undefined}
-          className={cn(
-            '-mb-px border-b-2 py-2 text-sm',
-            tab === one.key ? 'border-foreground font-semibold' : 'border-transparent text-muted-foreground hover:text-foreground',
-          )}
+          className={cn(SEG_ITEM, tab === one.key && SEG_ON)}
         >
           {one.text}
-          {one.count !== undefined && <span className="font-normal text-muted-foreground"> {formatCount(one.count)}</span>}
+          {one.count !== undefined && <span className="font-normal"> {formatCount(one.count)}</span>}
         </Link>
       ))}
     </nav>

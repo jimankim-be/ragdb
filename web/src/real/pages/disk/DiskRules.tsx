@@ -6,6 +6,7 @@ import { CONFIDENCE_LABEL, DISK, GROUP_NAME, RULE_LABEL, WAY_LABEL } from '../..
 import { ErrorNote, Page } from '../../parts'
 import { OFF_LOOK, diskWhen, limitsOf, useTitleFocus } from './helpers'
 import { ConfidenceMark, Crumb, DiskError } from './parts'
+import { SHEET } from '../../lib/tone'
 
 const T = DISK.rules
 const C = DISK.cleanup
@@ -31,7 +32,7 @@ export function DiskRules() {
     <Page title={T.title} testId="real-disk-rules">
       <Crumb here={T.here} rulesLink={false} />
       <p className="text-sm">{T.sub}</p>
-      <div className="overflow-x-auto">
+      <div className={SHEET}>
         <table className="w-full text-left text-sm" data-testid="disk-rules-table">
           <thead>
             <tr className="border-b text-xs text-muted-foreground">
@@ -109,7 +110,7 @@ export function DiskRules() {
       </p>
 
       <section id="never" className="space-y-2" data-testid="disk-rules-never">
-        <h2 className="text-sm font-semibold">{T.neverHead}</h2>
+        <h2 className="text-[0.9375rem] font-bold">{T.neverHead}</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>

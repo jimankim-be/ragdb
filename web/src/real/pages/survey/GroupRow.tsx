@@ -15,7 +15,7 @@ import { removeRow, setRowOn } from './walk-memory'
 import type { RowView } from './walk-model'
 import type { ReceiveOutcome } from './walk-receive'
 
-const LINK = 'font-medium text-primary underline-offset-4 hover:underline'
+const LINK = 'font-medium text-link underline underline-offset-3 hover:decoration-2'
 
 /**
  * 여러 곳 살펴보기 화면의 곳 한 줄. 줄(li)은 걸음 ② · ③ · 받은 뒤에 걸쳐 같은 것이 그대로 남는다.

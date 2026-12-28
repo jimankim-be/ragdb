@@ -492,7 +492,7 @@ export function CleanupBox({ overview }: { overview: DiskOverview }) {
     }
     return (
       <div className="space-y-2">
-        <div className="space-y-2 rounded-lg border px-3 py-2 text-sm" data-testid="disk-cleaning" data-cleanup-id={run.cleanupId} data-step={run.step}>
+        <div className="space-y-2 rounded-lg border bg-card px-3 py-2 text-sm" data-testid="disk-cleaning" data-cleanup-id={run.cleanupId} data-step={run.step}>
           <p>
             <span role="status" className="font-medium" data-testid="disk-cleaning-step">
               {T.step[run.step]}
@@ -542,7 +542,7 @@ function CleanedBox({ run, overview, focusRef, onClose }: { run: DiskCleanupStat
   const result = overview.result !== null && overview.result.scanId === run.scanId ? overview.result : null
   const why = run.skippedWhy.slice(0, 3)
   return (
-    <div className="space-y-2 rounded-lg border px-3 py-2 text-sm" data-testid="disk-cleaned" data-cleanup-id={run.cleanupId} data-status={run.status}>
+    <div className="space-y-2 rounded-lg border bg-card px-3 py-2 text-sm" data-testid="disk-cleaned" data-cleanup-id={run.cleanupId} data-status={run.status}>
       <p
         ref={focusRef}
         tabIndex={-1}

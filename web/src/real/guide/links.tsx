@@ -4,9 +4,9 @@ import { cn } from 'cn'
 import { buttonVariants } from '@/components/ui/button'
 
 /** 주된 단추 모양의 링크. 길잡이가 '지금 할 하나'에만 쓴다(단추가 아니라 가는 길이다) */
-export function PrimaryLink({ to, testId, children }: { to: string; testId: string; children: ReactNode }) {
+export function PrimaryLink({ to, testId, state, label, children }: { to: string; testId?: string; state?: unknown; label?: string; children: ReactNode }) {
   return (
-    <Link to={to} className={cn(buttonVariants(), 'no-underline')} data-testid={testId} data-kind="primary">
+    <Link to={to} state={state} aria-label={label} className={cn(buttonVariants(), 'no-underline')} data-testid={testId} data-kind="primary">
       {children}
     </Link>
   )
@@ -31,7 +31,7 @@ export function PlainLink({
   return (
     <Link
       to={to}
-      className={cn('font-medium underline-offset-4 hover:underline', muted ? 'text-muted-foreground underline' : 'text-primary', className)}
+      className={cn('font-medium underline-offset-4 hover:underline', muted ? 'text-muted-foreground underline' : 'text-link', className)}
       data-testid={testId}
       data-kind="plain"
       data-value={value}

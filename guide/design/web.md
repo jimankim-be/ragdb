@@ -9,7 +9,7 @@
 1. `web/src/main.tsx`가 `web/src/real/main.tsx`의 `startReal`을 부릅니다. 이 출처에 남은 Service Worker를 지우고, 지운 것이 있으면 한 번만 새로 고칩니다. 남은 일꾼이 `/api` 요청을 가로챌 수 있기 때문입니다.
 2. `web/src/real/RealApp.tsx`가 해시 라우터를 만듭니다. 화면 주소는 `#/organize/items` 꼴이고, 서버는 화면 주소를 보지 못합니다.
 3. `web/src/real/providers.tsx`의 `RealProviders`가 조회 설정, 다시 묻는 간격, 말풍선을 깔고 `installProjectHeader`로 `fetch`를 감쌉니다.
-4. `web/src/real/shell/RealShell.tsx`가 왼쪽 메뉴와 위쪽 띠를 그리고, 서버가 꺼졌거나 잠겼으면 띠로 알립니다.
+4. `web/src/real/shell/RealShell.tsx`가 왼쪽 메뉴와 위쪽 띠를 그리고, 서버가 꺼졌거나 잠겼으면 띠로 알립니다. 너비 768 아래에서는 메뉴를 위쪽 띠의 「메뉴」 단추로 엽니다.
 
 ## 폴더
 
@@ -48,6 +48,7 @@
 
 - 묶음을 더하거나 이름과 차례를 바꾸면 `web/src/real/shell/routes.test.tsx`의 묶음 이름 목록도 고칩니다. 있는 묶음에 항목을 더할 때는 고치지 않아도 됩니다.
 - 묶음의 번호(`step`)는 홈의 길 지도(`web/src/real/guide/text.ts`의 `PLACES`)와 같은 차례입니다. 길 지도에 없는 새 묶음에는 붙이지 않습니다.
+- 처음에 펴 두는 묶음은 `web/src/real/shell/RealMenu.tsx`의 `OPEN_STEPS`가 정합니다. 접힌 묶음의 화면으로 옮겨 가면 그 묶음이 펴집니다.
 - 메뉴는 딱 그 주소에서만 켜집니다. 아래 주소에서도 켜려면 항목에 `end: false`를 줍니다.
 
 `web/src/real/routes.tsx`는 이 표에서 라우트를 만들기만 합니다. 등록부에는 있지만 이을 화면이 없는 주소는 `NotYet` 화면이 받습니다. 화면마다 따로 싣도록(`lazy`) 되어 있어, 등록할 때는 `() => import(...)` 꼴로 적습니다.
@@ -88,6 +89,7 @@
 | `web/src/real/pages/survey/walk-memory.ts` | 여러 곳을 한 번에 살펴보는 묶음 |
 | `web/src/real/guide/memory.ts` | 홈의 길 지도에 켠 표시 |
 | `web/src/real/disk/selection.ts` | 디스크 정리에서 고른 것. 탭을 닫으면 사라집니다 |
+| `web/src/real/shell/theme.ts` | 밝은 화면과 어두운 화면 가운데 고른 것. 처음은 밝은 화면입니다 |
 
 앞의 셋에는 번호와 수만 적고 경로, 파일 이름은 적지 않습니다. 프로젝트 이름은 만들기 전까지만 적습니다. 저장이 막힌 브라우저에서도 화면이 돌도록 읽기와 쓰기의 실패를 삼킵니다. 칸을 더할 때는 옛 값에 그 칸이 없는 경우를 기본값으로 읽습니다. 그러지 않으면 하다 만 일을 버리게 됩니다.
 

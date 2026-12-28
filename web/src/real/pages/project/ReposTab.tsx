@@ -21,6 +21,7 @@ import { RepoSiblings } from './RepoSiblings'
 import { didUnlinkWhole } from './did'
 import { ADD_REPO_BUTTON } from './go'
 import { LatestContext, useLatest, useLatestValue } from './latest'
+import { SHEET } from '../../lib/tone'
 
 const T = PROJECTS.repos
 type LinkedRepo = ProjectDetail['repos'][number]
@@ -163,7 +164,7 @@ function Repos({ detail, viewing }: { detail: ProjectDetail; viewing: boolean })
         )}
       </div>
       {asking === picked.id && (
-        <div ref={focusIt} tabIndex={-1} role="group" aria-label={T.unlinkLabel(nameOf(picked))} className="space-y-2 rounded-md border p-2 text-sm outline-none" data-testid="project-repo-ask">
+        <div ref={focusIt} tabIndex={-1} role="group" aria-label={T.unlinkLabel(nameOf(picked))} className="space-y-2 rounded-md border bg-card p-2 text-sm outline-none" data-testid="project-repo-ask">
           <p>{T.ask(nameOf(picked), formatCount(picked.items))}</p>
           {unlink.isError && <ErrorNote error={unlink.error} />}
           <div className="flex flex-wrap gap-2">
@@ -198,9 +199,9 @@ function Repos({ detail, viewing }: { detail: ProjectDetail; viewing: boolean })
         <p className="text-sm">{T.none}</p>
       ) : (
         <div className="space-y-2">
-          <div className={cn('@container', detail.repos.length > LONG_FROM && '[&>div]:max-h-[26rem] [&>div]:overflow-y-auto')}>
+          <div className={cn('@container', SHEET, detail.repos.length > LONG_FROM && '[&>div]:max-h-[26rem] [&>div]:overflow-y-auto')}>
             <Table>
-              <TableHeader className={detail.repos.length > LONG_FROM ? 'sticky top-0 z-10 bg-background' : undefined}>
+              <TableHeader className={detail.repos.length > LONG_FROM ? 'sticky top-0 z-10 bg-card' : undefined}>
                 <TableRow>
                   <TableHead>{T.title}</TableHead>
                   {failed ? (
@@ -227,10 +228,10 @@ function Repos({ detail, viewing }: { detail: ProjectDetail; viewing: boolean })
                       data-state={on ? 'selected' : undefined}
                       data-testid="project-repo"
                       data-id={repo.id}
-                      className={on ? 'data-[state=selected]:bg-sky-500/10' : 'cursor-pointer'}
+                      className={on ? 'data-[state=selected]:bg-accent' : 'cursor-pointer'}
                       onClick={(event) => pickRow(event, repo.id)}
                     >
-                      <TableCell className={cn('min-w-24 whitespace-normal', on && 'shadow-[inset_3px_0_0_var(--color-sky-600)]')}>
+                      <TableCell className={cn('min-w-24 whitespace-normal', on && 'shadow-[inset_3px_0_0_var(--primary)]')}>
                         <button
                           ref={on ? nameRef : undefined}
                           type="button"

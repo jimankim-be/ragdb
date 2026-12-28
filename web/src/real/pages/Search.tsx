@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from 'cn'
+import { SEG, SEG_ITEM, SEG_ON } from '../lib/tone'
 import { formatCount } from '@/lib/format'
 import { fallbackText, percentText, placeOf, useEmbeddingState, useSemanticSearch, type SearchMode, type SemanticRow } from '../api/embedding'
 import { useRealSources, useSearch } from '../api/hooks'
@@ -116,7 +117,7 @@ export function Search() {
       </form>
       {canSearch && (
         <div className="space-y-1" data-testid="search-modes">
-          <div className="inline-flex rounded-lg border p-0.5" role="radiogroup" aria-label="찾는 방식">
+          <div className={SEG} role="radiogroup" aria-label="찾는 방식">
             {MODES.map((one) => (
               <button
                 key={one.key}
@@ -124,7 +125,7 @@ export function Search() {
                 role="radio"
                 aria-checked={mode === one.key}
                 onClick={() => pick(one.key)}
-                className={cn('rounded-md px-3 py-1 text-sm', mode === one.key ? 'bg-primary text-primary-foreground' : 'hover:bg-muted')}
+                className={cn(SEG_ITEM, mode === one.key && SEG_ON)}
               >
                 {one.label}
               </button>
@@ -180,7 +181,7 @@ export function Search() {
               const name = sourceName(row.sourceId)
               const matched = fallback === null ? matchedOf(row) : null
               return (
-                <li key={row.itemId} className="space-y-1 rounded-lg border p-3">
+                <li key={row.itemId} className="space-y-1 rounded-lg border bg-card p-3">
                   <div className="flex flex-wrap items-baseline gap-x-3">
                     <TextLink to={itemPath(row.itemId)}>{row.title}</TextLink>
                     <span className="text-xs text-muted-foreground">{kindLabel(row.kind)}</span>

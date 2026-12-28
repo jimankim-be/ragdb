@@ -1,25 +1,18 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
+import { Menu, Moon, Search, Sun } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { isServerDown } from '../api/errors'
 import { isMoving, isStalled, useServerStatus } from '../api/hooks'
 import { SEARCH_MAX_LENGTH } from '../constants'
 import { searchPath } from '../screens'
 import { ProjectPicker } from './ProjectPicker'
 import { RunningChip } from './RunningChip'
+import { useTheme } from './theme'
 
-const NOT_ON_SERVER = '아직 서버에 없는 기능입니다'
-
-function Chip({ children }: { children: string }) {
-  return (
-    <span className="rounded-full border px-2 py-0.5 text-xs text-muted-foreground" title={NOT_ON_SERVER}>
-      {children}
-    </span>
-  )
-}
-
-/** 위쪽 띠: 연결 표시, 본문 찾기, 돌고 있는 묶음, LLM·임베딩 상태 */
-export function RealTopBar() {
+/** 위쪽 띠: 본문 찾기, 프로젝트 고르기, 돌고 있는 묶음, LLM·임베딩 상태, 밝기. 좁은 창에서는 메뉴를 여는 단추가 앞에 선다 */
+export function RealTopBar({ menuOpen, onMenu }: { menuOpen: boolean; onMenu: () => void }) {
+  const theme = useTheme()
   const status = useServerStatus()
   const navigate = useNavigate()
   const [word, setWord] = useState('')
@@ -31,32 +24,22 @@ export function RealTopBar() {
     void navigate(searchPath(q))
   }
 
-  const connection = status.isSuccess
-    ? '이 PC의 서버에 연결됨'
-    : status.isError
-      ? isServerDown(status.error)
-        ? '서버에 닿지 못했습니다'
-        : '서버가 요청을 받지 않았습니다'
-      : '서버를 확인하는 중…'
-
   const batches = status.isSuccess ? status.data.batches : []
 
   return (
-    <header className="flex items-center gap-4 border-b px-4 py-2" data-testid="real-top-bar">
-      <div className="flex shrink-0 items-baseline gap-2">
-        <span className="text-sm font-semibold">자료 정리 도우미</span>
-        <span className="text-xs text-muted-foreground" data-testid="real-connection">
-          {connection}
-        </span>
-      </div>
-      <form onSubmit={submit} className="min-w-0 flex-1" role="search">
+    <header className="flex min-h-13 flex-wrap items-center gap-x-4 gap-y-2 border-b bg-card px-4 py-2" data-testid="real-top-bar">
+      <Button type="button" variant="ghost" size="icon" className="md:hidden" aria-label="메뉴" aria-expanded={menuOpen} aria-controls="real-menu" onClick={onMenu}>
+        <Menu aria-hidden="true" />
+      </Button>
+      <form onSubmit={submit} className="relative min-w-0 flex-1 basis-40" role="search">
+        <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           aria-label="본문에서 찾기"
           placeholder="본문의 낱말로 찾기"
           value={word}
           maxLength={SEARCH_MAX_LENGTH}
           onChange={(event) => setWord(event.target.value)}
-          className="max-w-md"
+          className="max-w-md pl-8.5"
         />
       </form>
       <ProjectPicker />
@@ -69,12 +52,14 @@ export function RealTopBar() {
           />
         ))}
         {status.isSuccess && (
-          <>
-            <Chip>{status.data.llm.state === 'on' ? 'LLM 연결됨' : 'LLM 연결 없음'}</Chip>
-            <Chip>{status.data.embedding.state === 'ready' ? '임베딩 있음' : '임베딩 없음'}</Chip>
-          </>
+          <span className="text-xs text-muted-foreground max-lg:sr-only">
+            {status.data.llm.state === 'on' ? 'LLM 연결됨' : 'LLM 연결 없음'} · {status.data.embedding.state === 'ready' ? '임베딩 있음' : '임베딩 없음'}
+          </span>
         )}
       </div>
+      <Button type="button" variant="ghost" size="icon" aria-label={theme.dark ? '밝은 화면으로' : '어두운 화면으로'} onClick={theme.toggle}>
+        {theme.dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+      </Button>
     </header>
   )
 }

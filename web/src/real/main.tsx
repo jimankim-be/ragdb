@@ -1,11 +1,13 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RealApp } from './RealApp'
+import { applyStoredTheme } from './shell/theme'
 import { clearServiceWorkers } from './sw'
 
 const RELOADED_KEY = 'ragdb.real.sw-cleared'
 
 function mount(): void {
+  applyStoredTheme()
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <RealApp />

@@ -461,7 +461,9 @@ describe('기능 등급', () => {
 
   it('기능마다 등급과 지금 상태를 한 표로 보이고, 메뉴에서 갈 수 있다', async () => {
     renderRealApp('/', [getJson('/v1/status', status()), getJson('/v1/features', features)])
-    fireEvent.click(within(await page.findByTestId('real-menu')).getByRole('link', { name: '기능 등급' }))
+    const menu = await page.findByTestId('real-menu')
+    fireEvent.click(within(menu).getByRole('button', { name: '기록' }))
+    fireEvent.click(within(menu).getByRole('link', { name: '기능 등급' }))
     const view = await page.findByTestId('real-features')
     await waitFor(() => expect(view).toHaveTextContent('임베딩 모델 없음, LLM 연결 없음 상태입니다.'))
     const grades = within(view).getByTestId('feature-grades')

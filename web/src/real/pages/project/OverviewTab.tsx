@@ -11,26 +11,30 @@ import {
   useProjectOverview,
   type ProjectDetail,
   type ProjectDriftRow,
+  type ProjectMissingList,
   type useProjectDriftSync,
   type ProjectOverviewResponse,
   type ScatteredResponse,
 } from '../../api/projects'
 import { formatWhen } from '../../lib/text'
 import { LINK_TONE } from '../../lib/tone'
-import { ErrorNote, Loading, Note, TextLink } from '../../parts'
+import { ErrorNote, Loading, Note, Section, TextLink } from '../../parts'
 import { OVERVIEW } from '../../project/overview-text'
 import { PROJECTS } from '../../project/text'
 import { REAL_PATHS, itemPath, projectPath } from '../../screens'
 import { useTouchedFocus } from '../../starter/focus'
 import { newRunId, readProjectNo } from '../../starter/memory'
 import { CoverageLine } from '../embedding/CoverageLine'
+import { PrimaryLink } from '../../guide/links'
 import { DidLine, type Did } from './DidLine'
 import { GoLink } from './GoLink'
 import { OverviewAside } from './OverviewAside'
-import { MissingGroup } from './OverviewMissing'
+import { MissingGroup, MissingWhy } from './OverviewMissing'
+import { OverviewNext } from './OverviewNext'
 import { CELL_LINK, FIRST, TodoGroup, TodoRest, TodoRow, TodoTable, TodoWide } from './OverviewTable'
 import { docsAutoLink, docsLink } from './docs-link'
 import { useFreshLink } from './fresh'
+import { emptyText, missingListOf, missingRepoPath, missingToggleId, missingWhat } from './missing'
 import { DRIFT_UNSURE_PATH, FIND_STATE, OPEN_ADD, OPEN_ALL } from './go'
 
 const T = PROJECTS
@@ -77,6 +81,14 @@ export function OverviewTab({
   const notNeeded = useNotNeeded(project.id)
   const link = useFreshLink(project.id, (runId) => linkFresh(project.id, runId))
   const { touch, focusIt } = useTouchedFocus()
+  const [opened, setOpened] = useState<ReadonlySet<ProjectMissingList>>(new Set())
+  const openList = (kind: ProjectMissingList, open: boolean) =>
+    setOpened((before) => {
+      const next = new Set(before)
+      if (open) next.add(kind)
+      else next.delete(kind)
+      return next
+    })
 
   if (project.items === 0) {
     return (
@@ -109,96 +121,220 @@ export function OverviewTab({
   }
 
   return (
-    <div className="grid gap-6 min-[1120px]:grid-cols-[minmax(0,1fr)_292px]" data-testid="project-tab-overview">
-      <div className="min-w-0 space-y-4">
-        {data === undefined &&
-          (overview.isError && !overview.isFetching ? (
-            <div className="space-y-2" data-testid="project-overview-failed">
-              <ErrorNote error={overview.error} />
-              <Button type="button" variant="outline" size="sm" onClick={() => void overview.refetch()}>
-                {O.retry}
-              </Button>
-            </div>
-          ) : (
-            <Loading />
-          ))}
-        {data !== undefined && <Compare pending={pending} sync={sync} onSync={syncAgain} focusIt={focusIt} />}
-        {link.error !== null && <ErrorNote error={link.error} />}
-        {link.did !== null && <DidLine key={link.did.key} projectId={project.id} did={link.did} focusIt={link.focusIt} testId="project-fresh-done" />}
+    <div className="space-y-4" data-testid="project-tab-overview">
+      {data !== undefined && (
+        <NextOne
+          detail={detail}
+          viewing={viewing}
+          overview={data}
+          newcomers={fresh + more}
+          fresh={fresh}
+          linking={link.busy}
+          onLink={() => void link.go()}
+          onOpen={(kind) => {
+            openList(kind, true)
+            // 펼친 줄의 단추로 초점을 옮긴다 — 화면도 그 줄로 따라간다.
+            document.getElementById(missingToggleId(kind))?.focus()
+          }}
+        />
+      )}
+      <div className="grid items-start gap-4 min-[1120px]:grid-cols-[minmax(0,1fr)_19rem]">
+        <div className="min-w-0 space-y-4">
+          {data === undefined &&
+            (overview.isError && !overview.isFetching ? (
+              <div className="space-y-2" data-testid="project-overview-failed">
+                <ErrorNote error={overview.error} />
+                <Button type="button" variant="outline" size="sm" onClick={() => void overview.refetch()}>
+                  {O.retry}
+                </Button>
+              </div>
+            ) : (
+              <Loading />
+            ))}
+          {data !== undefined && <Compare pending={pending} sync={sync} onSync={syncAgain} focusIt={focusIt} />}
+          {link.error !== null && <ErrorNote error={link.error} />}
+          {link.did !== null && <DidLine key={link.did.key} projectId={project.id} did={link.did} focusIt={link.focusIt} testId="project-fresh-done" />}
 
-        {notNeeded.error !== null && <ErrorNote error={notNeeded.error} />}
-        {notNeeded.did !== null && <DidLine key={notNeeded.did.key} projectId={project.id} did={notNeeded.did} focusIt={notNeeded.focusIt} testId="project-not-needed-done" />}
+          {notNeeded.error !== null && <ErrorNote error={notNeeded.error} />}
+          {notNeeded.did !== null && <DidLine key={notNeeded.did.key} projectId={project.id} did={notNeeded.did} focusIt={notNeeded.focusIt} testId="project-not-needed-done" />}
 
-        {anyRow && (
-          <section className="space-y-1">
-            <h2 className="text-sm font-semibold">{O.table.title}</h2>
-            <TodoTable>
-              {data !== undefined && data.drift.docs > 0 && <DriftGroup detail={detail} viewing={viewing} overview={data} pending={pending} />}
-              {showsMissing(data) && (
-                <MissingGroup projectId={project.id} missing={data?.missing ?? null} empty={docs?.empty ?? []} viewing={viewing} busy={notNeeded.busy} onNotNeeded={notNeeded.go} />
-              )}
-              {newcomers && (
-                <TodoGroup name={O.table.fresh} n={fresh + more === 0 ? null : fresh + more} testId="project-new">
-                  {fresh > 0 && (
-                    <TodoRow
-                      testId="project-fresh"
-                      what={T.overview.fresh(formatCount(fresh))}
-                      why={T.overview.freshWhy}
-                      act={
-                        <Button type="button" variant="link" size="sm" className={CELL_LINK} disabled={link.busy} aria-label={T.fresh.go(formatCount(fresh))} onClick={() => void link.go()}>
-                          {O.table.link}
-                        </Button>
-                      }
-                    />
-                  )}
-                  {scattered.data !== undefined ? (
-                    found !== null &&
-                    more > 0 && (
+          {anyRow && (
+            <Section title={O.table.title} flush>
+              <TodoTable>
+                {data !== undefined && data.drift.docs > 0 && <DriftGroup detail={detail} viewing={viewing} overview={data} pending={pending} />}
+                {showsMissing(data) && (
+                  <MissingGroup projectId={project.id} missing={data?.missing ?? null} empty={docs?.empty ?? []} viewing={viewing} busy={notNeeded.busy} onNotNeeded={notNeeded.go} opened={opened} onOpen={openList} />
+                )}
+                {newcomers && (
+                  <TodoGroup name={O.table.fresh} n={fresh + more === 0 ? null : fresh + more} testId="project-new">
+                    {fresh > 0 && (
                       <TodoRow
-                        testId="project-found"
-                        what={T.overview.scattered(formatCount(more))}
-                        why={T.overview.scatteredWhy(found.sure === 0 ? null : formatCount(found.sure), found.likely === 0 ? null : formatCount(found.likely))}
+                        testId="project-fresh"
+                        what={T.overview.fresh(formatCount(fresh))}
+                        why={T.overview.freshWhy}
                         act={
-                          <TextLink to={projectPath(project.id, 'items')} state={FIND_STATE} className={LINK_TONE}>
-                            {T.overview.bundles}
-                          </TextLink>
+                          <Button type="button" variant="link" size="sm" className={CELL_LINK} disabled={link.busy} aria-label={T.fresh.go(formatCount(fresh))} onClick={() => void link.go()}>
+                            {O.table.link}
+                          </Button>
                         }
                       />
-                    )
-                  ) : scattered.isError ? (
-                    <TodoWide testId="project-found-failed">
-                      <div className="space-y-2">
-                        <p>{T.overview.findFailed}</p>
-                        <ErrorNote error={scattered.error} />
-                      </div>
-                    </TodoWide>
-                  ) : (
-                    <TodoWide>
-                      <Loading text={T.overview.finding} />
-                    </TodoWide>
-                  )}
-                </TodoGroup>
-              )}
-            </TodoTable>
-          </section>
-        )}
+                    )}
+                    {scattered.data !== undefined ? (
+                      found !== null &&
+                      more > 0 && (
+                        <TodoRow
+                          testId="project-found"
+                          what={T.overview.scattered(formatCount(more))}
+                          why={T.overview.scatteredWhy(found.sure === 0 ? null : formatCount(found.sure), found.likely === 0 ? null : formatCount(found.likely))}
+                          act={
+                            <TextLink to={projectPath(project.id, 'items')} state={FIND_STATE} className={LINK_TONE}>
+                              {T.overview.bundles}
+                            </TextLink>
+                          }
+                        />
+                      )
+                    ) : scattered.isError ? (
+                      <TodoWide testId="project-found-failed">
+                        <div className="space-y-2">
+                          <p>{T.overview.findFailed}</p>
+                          <ErrorNote error={scattered.error} />
+                        </div>
+                      </TodoWide>
+                    ) : (
+                      <TodoWide>
+                        <Loading text={T.overview.finding} />
+                      </TodoWide>
+                    )}
+                  </TodoGroup>
+                )}
+              </TodoTable>
+            </Section>
+          )}
 
-        {quiet && groups === 0 && (
-          <p className="text-sm" data-testid="project-overview-none">
-            {T.overview.none}
-          </p>
-        )}
-        {quiet && docs !== null && groups > 0 && (
-          <p className="text-sm" data-testid="project-overview-groups">
-            {O.docs.left(formatCount(docs.groups.docs))} <TextLink to={docsLink(project.id, 'none')} className={LINK_TONE}>{O.docs.groups(formatCount(groups))}</TextLink>
-          </p>
-        )}
-        {docs !== null && <AutoDone projectId={project.id} docs={docs} />}
-        {data !== undefined && <Foot detail={detail} viewing={viewing} overview={data} pending={pending} sync={sync} onSync={syncAgain} />}
-        <CoverageLine of={{ project: project.id }} />
+          {quiet && groups === 0 && (
+            <p className="text-sm" data-testid="project-overview-none">
+              {T.overview.none}
+            </p>
+          )}
+          {quiet && docs !== null && groups > 0 && (
+            <p className="text-sm" data-testid="project-overview-groups">
+              {O.docs.left(formatCount(docs.groups.docs))} <TextLink to={docsLink(project.id, 'none')} className={LINK_TONE}>{O.docs.groups(formatCount(groups))}</TextLink>
+            </p>
+          )}
+          {docs !== null && <AutoDone projectId={project.id} docs={docs} />}
+          {data !== undefined && <Foot detail={detail} viewing={viewing} overview={data} pending={pending} sync={sync} onSync={syncAgain} />}
+          <CoverageLine of={{ project: project.id }} />
+        </div>
+        {data !== undefined && <OverviewAside detail={detail} overview={data} />}
       </div>
-      {data !== undefined && <OverviewAside detail={detail} overview={data} />}
     </div>
+  )
+}
+
+/** 할 일 표의 맨 앞 하나를 크게 꺼낸다. 표에 줄이 없으면 그리지 않는다. 가는 곳은 표의 그 줄과 같다 */
+function NextOne({
+  detail,
+  viewing,
+  overview,
+  newcomers,
+  fresh,
+  linking,
+  onLink,
+  onOpen,
+}: {
+  detail: ProjectDetail
+  viewing: boolean
+  overview: ProjectOverviewResponse
+  newcomers: number
+  fresh: number
+  linking: boolean
+  onLink: () => void
+  onOpen: (kind: ProjectMissingList) => void
+}) {
+  const { project } = detail
+  const label = O.next.label
+  const [doc] = overview.drift.rows
+  if (doc !== undefined) {
+    return (
+      <OverviewNext
+        group={O.table.drift}
+        n={overview.drift.docs}
+        what={`${doc.fileName}${doc.first?.section == null ? '' : ` › ${doc.first.section}`}`}
+        why={<Why row={doc} evidence={undefined} />}
+        act={<GoLink detail={detail} viewing={viewing} to={itemPath(doc.itemId, doc.first?.line)} text={O.table.see} switchText={O.table.seeSwitch} labelOf={label} primary />}
+      />
+    )
+  }
+  const ready = overview.missing?.state === 'ready' ? overview.missing : null
+  const empty = overview.docs?.empty ?? []
+  const missing = (ready?.total ?? 0) + empty.length
+  const row = ready?.rows[0]
+  if (row !== undefined) {
+    return (
+      <OverviewNext
+        group={O.table.missing}
+        n={missing}
+        what={missingWhat(row)}
+        why={<MissingWhy row={row} />}
+        act={
+          row.kind !== 'repo' ? (
+            <Button type="button" aria-label={label(O.missing.list)} onClick={() => onOpen(missingListOf(row))}>
+              {O.missing.list}
+            </Button>
+          ) : row.repoId === null ? null : (
+            <PrimaryLink to={missingRepoPath(project.id, row.repoId)} label={label(O.missing.repo)}>
+              {O.missing.repo}
+            </PrimaryLink>
+          )
+        }
+      />
+    )
+  }
+  const [kind] = empty
+  if (kind !== undefined) {
+    const { what, reason, go, to } = emptyText(project.id, kind)
+    return (
+      <OverviewNext
+        group={O.table.missing}
+        n={missing}
+        what={what}
+        why={reason}
+        act={
+          <PrimaryLink to={to} label={label(go)}>
+            {go}
+          </PrimaryLink>
+        }
+      />
+    )
+  }
+  if (project.isDefault || newcomers === 0) return null
+  if (fresh > 0) {
+    return (
+      <OverviewNext
+        group={O.table.fresh}
+        n={newcomers}
+        what={T.overview.fresh(formatCount(fresh))}
+        why={T.overview.freshWhy}
+        act={
+          <Button type="button" disabled={linking} aria-label={label(O.table.link)} onClick={onLink}>
+            {O.table.link}
+          </Button>
+        }
+      />
+    )
+  }
+  return (
+    <OverviewNext
+      group={O.table.fresh}
+      n={1}
+      what={T.overview.scattered(formatCount(newcomers))}
+      why={null}
+      act={
+        <PrimaryLink to={projectPath(project.id, 'items')} state={FIND_STATE} label={label(T.overview.bundles)}>
+          {T.overview.bundles}
+        </PrimaryLink>
+      }
+    />
   )
 }
 

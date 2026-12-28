@@ -6,6 +6,7 @@ import { formatWhen } from '../../lib/text'
 import { ErrorNote, Loading, Note, Page, TextLink } from '../../parts'
 import { PROJECTS } from '../../project/text'
 import { REAL_PATHS, projectPath } from '../../screens'
+import { SHEET } from '../../lib/tone'
 
 const T = PROJECTS.list
 
@@ -33,7 +34,7 @@ export function Projects() {
         <ErrorNote error={projects.error} />
       ) : (
         <>
-          <div className="overflow-x-auto">
+          <div className={SHEET}>
             <table className="w-full text-left text-sm" data-testid="project-table">
               <thead className="text-xs text-muted-foreground">
                 <tr>

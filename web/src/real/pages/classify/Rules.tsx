@@ -19,7 +19,7 @@ export function Rules() {
           {rules.data.rules.length === 0 ? (
             <Note>아직 규칙이 없습니다.</Note>
           ) : (
-            <ul className="divide-y rounded-lg border">
+            <ul className="divide-y rounded-lg border bg-card">
               {rules.data.rules.map((rule) => (
                 <li key={rule.id} className="flex flex-wrap items-center gap-2 px-3 py-2 text-sm">
                   <span className="min-w-0 flex-1 break-all">{rule.name}</span>

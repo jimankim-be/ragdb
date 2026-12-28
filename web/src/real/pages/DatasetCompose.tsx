@@ -48,7 +48,7 @@ function Picks({
           </label>
         ))}
         {limit !== undefined && lines.length > shown.length && (
-          <button type="button" className="text-sm text-primary hover:underline" onClick={() => setAll(true)}>
+          <button type="button" className="text-sm text-link hover:underline" onClick={() => setAll(true)}>
             더 보기({formatCount(lines.length - shown.length)})
           </button>
         )}
@@ -157,7 +157,7 @@ export function DatasetCompose() {
             자료만 들어갑니다. 조건을 저장하므로, 나중에 자료를 더 받으면 맞는 것이 따라 들어옵니다.
           </p>
 
-          <div className="space-y-4 rounded-lg border p-4">
+          <div className="space-y-4 rounded-lg border bg-card p-4">
             <Picks
               title="수집 경로"
               hint="자료를 받아 온 폴더·저장소입니다."
@@ -229,7 +229,7 @@ export function DatasetCompose() {
             )}
           </Section>
 
-          <div className="space-y-3 rounded-lg border p-4">
+          <div className="space-y-3 rounded-lg border bg-card p-4">
             <div className="space-y-1">
               <label htmlFor={nameId} className="text-sm font-medium">
                 이름

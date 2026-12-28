@@ -85,7 +85,7 @@ export function StartedList({
             <li key={batch.batchId}>
               <Link
                 to={batchPath(batch.batchId)}
-                className="font-medium text-primary underline-offset-4 hover:underline"
+                className="font-medium text-link underline underline-offset-3 hover:decoration-2"
                 data-testid="started-batch"
                 data-batch-id={batch.batchId}
                 data-kind={batch.kind}
@@ -146,7 +146,7 @@ export function ReceiveBar({ surveyId, result, flow }: { surveyId: string; resul
       <ReceiveInto />
 
       {picked.count > 0 && (
-        <div className="rounded-lg border px-3 py-2 text-sm" data-testid="survey-estimate">
+        <div className="rounded-lg border bg-card px-3 py-2 text-sm" data-testid="survey-estimate">
           {estimate.isError ? (
             <ErrorNote error={estimate.error} />
           ) : data === undefined ? (

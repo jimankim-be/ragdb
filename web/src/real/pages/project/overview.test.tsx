@@ -40,7 +40,8 @@ describe('머리', () => {
     open(`${HERE}/connect`, fake)
     const line = `${O.head.counts('5', '340', '1,225', null)}${O.head.received(formatWhen(AT))}`
     await waitFor(() => expect(page.getByTestId('project-counts').textContent).toBe(line))
-    expect(page.getByRole('heading', { level: 1 })).toHaveTextContent('프로젝트 › 반납 안내 개편')
+    expect(page.getByRole('heading', { level: 1 })).toHaveTextContent(/^반납 안내 개편$/)
+    expect(within(page.getByTestId('real-project')).getByRole('link', { name: '프로젝트' })).toHaveAttribute('href', '/organize/projects')
     expect(page.getByRole('button', { name: T.rename.open })).toBeInTheDocument()
     fireEvent.click(page.getByRole('button', { name: O.head.find }))
     expect(await page.findByTestId('project-tab-items')).toBeVisible()
@@ -131,6 +132,34 @@ describe('빠진 것', () => {
     expect(within(box).getByRole('rowheader').textContent).toBe('빠진 것')
     await waitFor(() => expect(page.queryByText(T.overview.finding)).not.toBeInTheDocument())
     expect(page.queryByTestId('project-overview-none')).not.toBeInTheDocument()
+  })
+})
+
+describe('다음 할 일', () => {
+  it('할 일 표의 첫 줄 하나를 크게 꺼낸다. 빠진 것이면 단추가 표의 그 줄을 펴고 그리로 초점을 옮긴다', async () => {
+    const fake = server()
+    fake.space.over = { missing: missing({ total: 2, rows: [{ kind: 'apis', count: 6, name: 'GET /loans/overdue', repoId: null }] }) }
+    fake.space.lists = { apis: { total: 1, truncated: false, rows: [{ name: 'GET /loans/overdue', repoId: REPO_API, repoLabel: 'loan-api', itemId: 'itm_api_00001', path: 'app/loans.py', line: 31 }] } }
+    open(HERE, fake)
+    const next = await page.findByTestId('project-next')
+    const first = within(await page.findByTestId('project-missing')).getAllByTestId('project-missing-row')[0]!
+    expect(next).toHaveTextContent('다음 할 일 · 빠진 것 2 가운데 먼저')
+    expect(next).toHaveTextContent('문서에 없는 API 주소 6개')
+    fireEvent.click(within(next).getByRole('button', { name: O.next.label(O.missing.list) }))
+    const toggle = within(first).getByRole('button')
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(toggle).toHaveFocus()
+    expect(await page.findByTestId('project-missing-item')).toBeInTheDocument()
+    expect(fake.writes()).toHaveLength(0)
+  })
+
+  it('낡은 것이 있으면 그것이 먼저다', async () => {
+    const fake = server()
+    fake.drift.rows = [driftRow(1)]
+    open(HERE, fake)
+    const next = await page.findByTestId('project-next')
+    await waitFor(() => expect(next).toHaveTextContent('대출-흐름-1.md'))
+    expect(next).not.toHaveTextContent('API 주소')
   })
 })
 
@@ -345,11 +374,12 @@ describe('문서 갈래', () => {
 
 describe('홈의 프로젝트 줄', () => {
   const at = (body: unknown) => renderRealApp('/', [getJson('/v1/status', status()), getJson('/home', home()), getJson('/v1/projects/todo', body)])
+  const rows = (box: HTMLElement) => within(box).getAllByTestId('home-project').map((row) => [...row.children].map((cell) => cell.textContent))
 
-  it('0 이거나 모르는 수는 빼고, 다섯을 넘으면 목록으로 잇는다', async () => {
+  it('모르는 수는 0 이 아니라 –로 적고, 다섯을 넘으면 목록으로 잇는다', async () => {
     at({ rows: [{ projectId: OTHER_PROJECT, name: '반납 안내 개편', drift: 7, missing: 3, fresh: 14 }, { projectId: 'prj_third', name: '연체 알림 정리', drift: 0, missing: null, fresh: 2 }], total: 4 })
     const box = await page.findByTestId('home-projects')
-    expect(within(box).getAllByRole('listitem').map((line) => line.textContent)).toEqual(['반납 안내 개편 — 낡은 것 7 · 빠진 것 3 · 새 파일 14', '연체 알림 정리 — 새 파일 2'])
+    expect(rows(box)).toEqual([['반납 안내 개편', '7', '3', '14'], ['연체 알림 정리', '0', '–견주지 않음', '2']])
     expect(within(box).getByRole('link', { name: '반납 안내 개편' })).toHaveAttribute('href', HERE)
     expect(within(box).getByRole('link', { name: O.home.more('2') })).toHaveAttribute('href', '/organize/projects')
   })
@@ -357,7 +387,7 @@ describe('홈의 프로젝트 줄', () => {
   it('빈 갈래를 빠진 것에 더하고, 견준 수를 몰라도 빈 갈래는 적는다', async () => {
     at({ rows: [{ projectId: OTHER_PROJECT, name: '반납 안내 개편', drift: 0, missing: 3, fresh: 0, emptyKinds: 1 }, { projectId: 'prj_third', name: '연체 알림 정리', drift: 0, missing: null, fresh: 0, emptyKinds: 2 }], total: 2 })
     const box = await page.findByTestId('home-projects')
-    expect(within(box).getAllByRole('listitem').map((line) => line.textContent)).toEqual(['반납 안내 개편 — 빠진 것 4', '연체 알림 정리 — 빠진 것 2'])
+    expect(rows(box)).toEqual([['반납 안내 개편', '0', '4', '0'], ['연체 알림 정리', '0', '2', '0']])
   })
 
   it('줄이 없으면 구역을 그리지 않는다', async () => {

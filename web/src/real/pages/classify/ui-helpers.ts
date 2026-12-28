@@ -6,14 +6,14 @@ import type { NearCategory } from '../../api/embedding-more'
 
 export const buttonClass = (primary = false) =>
   cn(
-    'rounded-md border px-2.5 py-1 text-sm disabled:opacity-50',
+    'rounded-md border bg-card px-2.5 py-1 text-sm disabled:opacity-50',
     primary ? 'border-primary bg-primary text-primary-foreground hover:opacity-90' : 'hover:bg-muted',
   )
 
 /** 줄 안에 두는 작은 단추 */
 export const smallButtonClass = 'rounded-md border px-2 py-0.5 text-xs hover:bg-muted disabled:opacity-50'
 
-export const linkButtonClass = 'text-xs text-primary underline-offset-4 hover:underline disabled:opacity-50'
+export const linkButtonClass = 'text-xs text-link underline underline-offset-3 hover:decoration-2 disabled:opacity-50'
 
 /** 붙인 까닭을 한 줄로 */
 export function whyText(evidence: ClassifyEvidence[]): string {

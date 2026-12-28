@@ -97,7 +97,7 @@ export function BatchPage() {
                     aria-current={state === 'now' ? 'true' : undefined}
                     className={cn(
                       'rounded-full border px-2 py-0.5',
-                      state === 'now' && 'border-primary font-semibold text-primary',
+                      state === 'now' && 'border-pill bg-pill font-bold text-pill-foreground',
                       state === 'next' && 'text-muted-foreground',
                     )}
                   >
@@ -130,13 +130,13 @@ function Bar({ done, total }: { done: number; total: number }) {
   const percent = total <= 0 ? 0 : Math.min(100, Math.round((done / total) * 100))
   return (
     <div
-      className="h-2 w-full overflow-hidden rounded-full bg-muted"
+      className="h-2 w-full overflow-hidden rounded-full bg-track"
       role="progressbar"
       aria-valuemin={0}
       aria-valuemax={total}
       aria-valuenow={Math.min(done, total)}
     >
-      <div className="h-full bg-primary" style={{ width: `${percent}%` }} />
+      <div className="h-full bg-ok" style={{ width: `${percent}%` }} />
     </div>
   )
 }
@@ -327,7 +327,7 @@ function AfterLinks({ batch, surveys }: { batch: Batch; surveys: SurveyListRespo
         <li>
           <Link
             to={surveyPath(left.surveyId, { left: true })}
-            className="font-medium text-primary underline-offset-4 hover:underline"
+            className="font-medium text-link underline underline-offset-3 hover:decoration-2"
             data-testid="batch-left-link"
             data-value={left.left.count}
           >

@@ -124,7 +124,7 @@ describe('디스크 정리 — 메뉴와 주소', () => {
   it('「내 PC」 묶음이 ⑤ 와 기록 사이에 번호 없이 있고, 아래 주소에서도 「디스크 정리」가 켜진다', async () => {
     const first = open('/pc/disk')
     const menu = await page.findByTestId('real-menu')
-    const groups = [...menu.querySelectorAll('p')].map((p) => p.textContent)
+    const groups = within(menu).getAllByTestId('real-menu-group').map((group) => group.textContent)
     expect(groups.slice(-3)).toEqual(['⑤ 연결·설정', '내 PC', '기록'])
     const link = within(menu).getByRole('link', { name: '디스크 정리' })
     expect(link).toHaveAttribute('href', '/pc/disk')

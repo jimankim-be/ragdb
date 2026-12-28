@@ -72,7 +72,7 @@ function Body({ lineage }: { lineage: ItemLineage }) {
         </h3>
         <ol className="space-y-3">
           {revisions.map((revision) => (
-            <li key={revision.revisionId} className="space-y-1 rounded-lg border p-3" data-testid="lineage-revision">
+            <li key={revision.revisionId} className="space-y-1 rounded-lg border bg-card p-3" data-testid="lineage-revision">
               <p>
                 <span className="font-medium">{revision.seq}번째 판</span>
                 {revision.current && <span className="ml-2 rounded bg-primary/10 px-1.5 py-0.5 text-xs">지금 판</span>}

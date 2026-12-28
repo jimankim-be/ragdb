@@ -85,7 +85,7 @@ export function BundleList({
     const count = lines.reduce((total, bundle) => total + (leftOnly ? remainingOf(bundle) : bundle.count), 0)
     return (
       <section
-        className={side === 'leave' ? 'rounded-lg border bg-muted/30 p-4' : 'rounded-lg border p-4'}
+        className={side === 'leave' ? 'rounded-xl border bg-muted/40 p-4' : 'rounded-xl border bg-card p-4'}
         data-testid={`bundle-group-${side}`}
       >
         <div className="flex items-center justify-between gap-3 pb-1">
@@ -230,7 +230,7 @@ function BundleRow({
           type="button"
           aria-expanded={open}
           onClick={onToggle}
-          className="w-16 text-right text-sm font-medium text-primary underline-offset-4 hover:underline"
+          className="w-16 text-right text-sm font-medium text-link underline underline-offset-3 hover:decoration-2"
           data-testid="bundle-expand"
         >
           {open ? '접기 ▾' : '펼치기 ▸'}

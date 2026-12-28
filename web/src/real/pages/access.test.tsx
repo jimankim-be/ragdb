@@ -80,6 +80,7 @@ describe('내 Claude에 붙이기', () => {
     renderRealApp('/connect/claude', [...quietServer(), getJson('/v1/mcp/setup', SETUP)])
     const menu = await page.findByTestId('real-menu')
     expect(within(menu).getByRole('link', { name: '내 Claude에 붙이기' }).getAttribute('href')).toBe('/connect/claude')
+    fireEvent.click(within(menu).getByRole('button', { name: '기록' }))
     expect(within(menu).getByRole('link', { name: '전송 기록' }).getAttribute('href')).toBe('/outbox')
 
     expect((await page.findByTestId('copy-claude-code')).textContent).toBe(SETUP.claudeCode)

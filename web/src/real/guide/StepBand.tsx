@@ -1,4 +1,5 @@
 import { cn } from 'cn'
+import { PILL, PILL_NOW } from '../lib/tone'
 import { BAND, DONE_MARK, NUMBER_MARKS, STEPS, effectLine, type StepNumber } from './text'
 
 /**
@@ -22,7 +23,7 @@ export function StepBand({
   const line = note ?? (effect === null ? null : effectLine(effect))
   return (
     <div className="space-y-1">
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm" data-testid="ingest-steps" aria-label={BAND.label}>
+      <ol className="flex flex-wrap items-center gap-1.5 text-sm" data-testid="ingest-steps" aria-label={BAND.label}>
         {STEPS.map((step, index) => {
           const number = (index + 1) as StepNumber
           const state = number === now ? 'now' : done.includes(number) ? 'done' : 'plain'
@@ -31,22 +32,24 @@ export function StepBand({
               key={step.name}
               data-state={state}
               aria-current={state === 'now' ? 'step' : undefined}
-              className={cn('flex items-center gap-1', state === 'now' && 'font-semibold', state === 'done' && 'text-muted-foreground')}
+              className="flex items-center gap-1.5"
             >
               {index > 0 && (
-                <span aria-hidden="true" className="mr-1 font-normal text-muted-foreground">
+                <span aria-hidden="true" className="text-muted-foreground">
                   →
                 </span>
               )}
-              <span>
-                {NUMBER_MARKS[index]} {step.name}
+              <span className={cn(PILL, state === 'now' && PILL_NOW)}>
+                <span>
+                  {NUMBER_MARKS[index]} {step.name}
+                </span>
+                {state === 'done' && (
+                  <>
+                    <span aria-hidden="true" className="text-ok">{DONE_MARK}</span>
+                    <span className="sr-only">{BAND.doneSpoken}</span>
+                  </>
+                )}
               </span>
-              {state === 'done' && (
-                <>
-                  <span aria-hidden="true">{DONE_MARK}</span>
-                  <span className="sr-only">{BAND.doneSpoken}</span>
-                </>
-              )}
             </li>
           )
         })}

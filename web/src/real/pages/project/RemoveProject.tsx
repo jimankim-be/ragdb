@@ -108,7 +108,7 @@ export function RemoveProject({ detail }: { detail: ProjectDetail }) {
           {project.items > 0 ? T.remove.openAll : T.remove.open}
         </Button>
       ) : (
-        <div ref={focusIt} tabIndex={-1} role="group" aria-label={T.remove.title} className="space-y-2 rounded-md border p-2 text-sm outline-none" data-testid="project-remove-ask">
+        <div ref={focusIt} tabIndex={-1} role="group" aria-label={T.remove.title} className="space-y-2 rounded-md border bg-card p-2 text-sm outline-none" data-testid="project-remove-ask">
           <ul className="list-disc space-y-1 pl-5">
             {(project.items > 0 ? T.remove.askAll(project.name, formatCount(project.items)) : T.remove.ask(project.name)).map((line) => (
               <li key={line}>{line}</li>

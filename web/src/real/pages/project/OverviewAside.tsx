@@ -6,7 +6,7 @@ import type { OverviewDocs } from '../../api/project-docs'
 import type { ProjectDetail, ProjectOverviewResponse } from '../../api/projects'
 import { formatWhen } from '../../lib/text'
 import { LINK_TONE } from '../../lib/tone'
-import { Note, TextLink } from '../../parts'
+import { Note, Section, TextLink } from '../../parts'
 import { OVERVIEW } from '../../project/overview-text'
 import { PROJECTS } from '../../project/text'
 import { REAL_PATHS, projectPath } from '../../screens'
@@ -19,10 +19,9 @@ export function OverviewAside({ detail, overview }: { detail: ProjectDetail; ove
   const { counts, given, held, vanished, lastRead, docs } = overview
   const base = detail.project.isDefault
   return (
-    <aside aria-label={T.label} className="space-y-5 text-sm min-[1120px]:border-l min-[1120px]:pl-5" data-testid="project-side">
+    <aside aria-label={T.label} className="space-y-4 text-sm" data-testid="project-side">
       {docs != null && (docs.total > 0 || docs.reading > 0) && <Filled projectId={detail.project.id} docs={docs} />}
-      <section className="space-y-2">
-        <h2 className="font-semibold">{T.scope}</h2>
+      <Section title={T.scope}>
         {base ? (
           <p>
             {T.base} <TextLink to={REAL_PATHS.connectClaude} className={LINK_TONE}>{PROJECTS.tabs.connect}</TextLink>
@@ -46,16 +45,15 @@ export function OverviewAside({ detail, overview }: { detail: ProjectDetail; ove
             </p>
           </>
         )}
-      </section>
-      <section className="space-y-2">
-        <h2 className="font-semibold">{T.made}</h2>
+      </Section>
+      <Section title={T.made}>
         <dl className="space-y-1">
           <Fact name={T.repos}>{formatCount(counts.repos)}</Fact>
           <Fact name={T.docs}>{formatCount(counts.docs)}</Fact>
           <Fact name={T.code}>{formatCount(counts.code)}</Fact>
           {counts.other > 0 && <Fact name={T.other}>{formatCount(counts.other)}</Fact>}
         </dl>
-      </section>
+      </Section>
     </aside>
   )
 }
@@ -66,10 +64,14 @@ function Filled({ projectId, docs }: { projectId: string; docs: OverviewDocs }) 
   const most = Math.max(1, ...docs.kinds.map((one) => one.count))
   const left = formatCount(docs.reading)
   return (
-    <section className="space-y-2" data-testid="project-filled">
-      <h2 className="font-semibold">
-        {D.title} <span className="font-normal text-muted-foreground">{D.total(formatCount(docs.total))}</span>
-      </h2>
+    <Section
+      testId="project-filled"
+      title={
+        <>
+          {D.title} <span className="font-normal text-muted-foreground">{D.total(formatCount(docs.total))}</span>
+        </>
+      }
+    >
       {docs.reading > 0 &&
         (docs.stalled ? (
           <p>
@@ -81,10 +83,10 @@ function Filled({ projectId, docs }: { projectId: string; docs: OverviewDocs }) 
       <ul className="space-y-1">
         {docs.kinds.map((one) => (
           <li key={one.key}>
-            <Link to={docsLink(projectId, one.key)} className="group grid grid-cols-[minmax(0,1fr)_6rem_3rem] items-center gap-x-3" data-testid="project-filled-kind">
-              <span className={cn('break-words underline-offset-4 group-hover:underline', LINK_TONE)}>{one.label}</span>
-              <span aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-muted">
-                <span className="block h-full rounded-full bg-foreground/70" style={{ width: `${(one.count / most) * 100}%` }} />
+            <Link to={docsLink(projectId, one.key)} className="group grid grid-cols-[minmax(0,1fr)_6rem_2rem] items-center gap-x-3" data-testid="project-filled-kind">
+              <span className={cn('break-words', LINK_TONE)}>{one.label}</span>
+              <span aria-hidden="true" className="h-2 overflow-hidden rounded-full bg-track">
+                <span className="block h-full rounded-full bg-ok" style={{ width: `${(one.count / most) * 100}%` }} />
               </span>{' '}
               <span className="text-right text-muted-foreground tabular-nums">{formatCount(one.count)}</span>
             </Link>
@@ -97,13 +99,13 @@ function Filled({ projectId, docs }: { projectId: string; docs: OverviewDocs }) 
           <TextLink to={docsLink(projectId, 'none')} className={LINK_TONE}>{docs.groups.count > 0 ? D.groups(formatCount(docs.groups.count)) : D.see}</TextLink>
         </p>
       )}
-    </section>
+    </Section>
   )
 }
 
 function Fact({ name, children }: { name: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[9.25rem_minmax(0,1fr)] gap-x-3">
+    <div className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-x-3">
       <dt className="text-muted-foreground">{name}</dt>
       <dd>{children}</dd>
     </div>

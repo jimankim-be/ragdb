@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/screen-ingest.png" alt="다운로드, 바탕 화면, 문서 폴더를 살펴보고 받을 자료를 고르는 화면" width="820">
+  <img src="assets/screen-home.png" alt="다음 할 일, 프로젝트에서 손볼 것, 받은 자료의 수를 보여 주는 홈 화면" width="820">
 </p>
 
 폴더를 고르면 안에 든 파일을 읽고, 분류하고, 색인합니다. 정리한 자료는 쓰던 Claude에 연결하거나 파일로 내보내 다른 LLM과 RAG에 넣습니다. 분류와 검색에는 LLM이 필요 없습니다.
@@ -59,7 +59,7 @@
 프로젝트를 만들 때는 저장소 이름, 이슈 번호, 파일 내용 같은 단서로 관련 자료를 찾습니다. 확실한 것만 미리 선택하고 나머지는 직접 고릅니다.
 
 <p align="center">
-  <img src="assets/screen-project.png" alt="프로젝트에 넣을 자료를 확실, 아마, 물어봐야 함으로 나눠 보여 주는 화면" width="760">
+  <img src="assets/screen-project.png" alt="프로젝트의 다음 할 일, 문서에 빠진 API 주소와 환경 변수, 채워진 정도를 보여 주는 화면" width="820">
 </p>
 
 ## 동작 방식

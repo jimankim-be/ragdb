@@ -57,7 +57,7 @@ export function Places() {
   return (
     <div className="mx-auto max-w-5xl space-y-5 p-6" data-testid="real-places">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-semibold">넣기</h1>
+        <h1 className="text-2xl font-bold tracking-tight">넣기</h1>
         <div className="flex flex-wrap items-center gap-3">
           <TextLink to={REAL_PATHS.left} className="text-sm">
             둔 것 보기
@@ -88,9 +88,9 @@ export function Places() {
 
       {browsing && <FolderBrowser onClose={() => setBrowsing(false)} />}
 
-      <section className="space-y-3 rounded-lg border p-4">
+      <section className="space-y-3 rounded-lg border bg-card p-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-sm font-semibold">이 PC에서 찾은 곳</h2>
+          <h2 className="text-[0.9375rem] font-bold">이 PC에서 찾은 곳</h2>
           <p className="text-xs text-muted-foreground">{SHORT.placesHint}</p>
         </div>
 
@@ -152,7 +152,7 @@ export function Places() {
               <div
                 role="alertdialog"
                 aria-label={MULTI.restartYes}
-                className="space-y-2 rounded-lg border px-3 py-2 text-sm"
+                className="space-y-2 rounded-lg border bg-card px-3 py-2 text-sm"
                 data-testid="places-restart"
                 data-count={openCount}
               >

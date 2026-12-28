@@ -48,7 +48,7 @@ function Frame({
       <p className="text-xs text-muted-foreground">
         <TextLink to={REAL_PATHS.drop}>넣기</TextLink> › {title}
       </p>
-      <h1 className="text-xl font-semibold" data-testid="group-title">
+      <h1 className="text-2xl font-bold tracking-tight" data-testid="group-title">
         {title}
       </h1>
       {band}
@@ -250,7 +250,7 @@ function Walk({ walk, onAllGone }: { walk: WalkMemory; onAllGone: () => void }) 
 
       {places.isError && views.some((view) => view.row.surveyId === null) && <ErrorNote error={places.error} />}
 
-      <ul className="divide-y rounded-lg border px-4" data-testid="group-rows">
+      <ul className="divide-y rounded-lg border bg-card px-4" data-testid="group-rows">
         {views.map((view) => (
           <GroupRow
             key={view.row.key}
@@ -285,7 +285,7 @@ function Walk({ walk, onAllGone }: { walk: WalkMemory; onAllGone: () => void }) 
           {/* 살펴본 곳이 없는 목록은 한 번에 치울 수 있다(줄마다 [빼기]를 누르지 않아도) */}
           <button
             type="button"
-            className="ml-2 font-medium text-primary underline-offset-4 hover:underline"
+            className="ml-2 font-medium text-link underline underline-offset-3 hover:decoration-2"
             onClick={() => {
               clearWalk()
               void navigate(REAL_PATHS.drop)
@@ -299,8 +299,8 @@ function Walk({ walk, onAllGone }: { walk: WalkMemory; onAllGone: () => void }) 
 
       {/* 받은 뒤(sent)에는 받을 것이 남은 곳이 있을 때만 다시 나온다 — 받을 것이 없는 곳만 남았으면 나오지 않는다 */}
       {picking && (sending || phase === 'pick' || more.length > 0) && (
-        <section className="space-y-2 rounded-lg border p-4" data-testid="group-receive-bar">
-          <h2 className="text-sm font-semibold">{MULTI.receiveTitle}</h2>
+        <section className="space-y-2 rounded-lg border bg-card p-4" data-testid="group-receive-bar">
+          <h2 className="text-[0.9375rem] font-bold">{MULTI.receiveTitle}</h2>
           <p
             className="text-sm"
             data-testid="group-sum"
@@ -323,7 +323,7 @@ function Walk({ walk, onAllGone }: { walk: WalkMemory; onAllGone: () => void }) 
           )}
 
           {!sending && asked.length > 0 && (
-            <div className="rounded-lg border px-3 py-2 text-sm" data-testid="group-estimate" data-copy-bytes={estimating ? undefined : copyBytes} data-free-bytes={estimating ? undefined : (freeBytes ?? undefined)}>
+            <div className="rounded-lg border bg-card px-3 py-2 text-sm" data-testid="group-estimate" data-copy-bytes={estimating ? undefined : copyBytes} data-free-bytes={estimating ? undefined : (freeBytes ?? undefined)}>
               {estimating ? (
                 <span className="text-muted-foreground">{MULTI.estimateWaiting}</span>
               ) : answers.length === 0 ? (
@@ -365,7 +365,7 @@ function Walk({ walk, onAllGone }: { walk: WalkMemory; onAllGone: () => void }) 
               <>
                 <button
                   type="button"
-                  className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+                  className="text-sm font-medium text-link underline underline-offset-3 hover:decoration-2"
                   onClick={() => {
                     clearWalk()
                     void navigate(REAL_PATHS.left)
@@ -398,7 +398,7 @@ function Walk({ walk, onAllGone }: { walk: WalkMemory; onAllGone: () => void }) 
           <TextLink to={REAL_PATHS.left}>{MULTI.sentLeft}</TextLink>
           <button
             type="button"
-            className="font-medium text-primary underline-offset-4 hover:underline"
+            className="font-medium text-link underline underline-offset-3 hover:decoration-2"
             onClick={() => {
               clearWalk()
               void navigate(REAL_PATHS.drop)

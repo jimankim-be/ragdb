@@ -10,6 +10,7 @@ import { ErrorNote, Loading, Note, Page, TextLink } from '../../parts'
 import { REAL_PATHS } from '../../screens'
 import { CELL_GAP, DISK_BOX, HEAD_ROW, OFF_LOOK, SIZE_CELL, TIGHT, WIDE_NOWRAP, diskWhen, sizeOrDash, useTitleFocus } from './helpers'
 import { Crumb, DiskError, MoreButton, When } from './parts'
+import { SHEET } from '../../lib/tone'
 
 const T = DISK.cleanup.log
 const WARN_MARK = 'inline-block rounded border border-amber-500/50 bg-amber-500/10 px-1.5 py-0.5 text-xs whitespace-nowrap'
@@ -37,7 +38,7 @@ export function DiskLog() {
           </Button>
         </div>
       ) : runs.length === 0 ? (
-        <p className="rounded-lg border px-3 py-2 text-sm" data-testid="disk-log-empty">
+        <p className="rounded-lg border bg-card px-3 py-2 text-sm" data-testid="disk-log-empty">
           {T.empty} <TextLink to={REAL_PATHS.disk}>{DISK.common.toHome}</TextLink>
         </p>
       ) : (
@@ -70,7 +71,7 @@ function Runs({ runs }: { runs: readonly DiskCleanupState[] }) {
       return next
     })
   return (
-    <div className="overflow-x-auto">
+    <div className={SHEET}>
       <table className="w-full text-left text-sm" aria-label={T.tableLabel} data-testid="disk-log-table">
         <thead>
           <tr className={HEAD_ROW}>

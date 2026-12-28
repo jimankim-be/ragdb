@@ -21,27 +21,32 @@ export function TextLink({
   label?: string
 }) {
   return (
-    <Link to={to} state={state} aria-label={label} className={cn('font-medium text-primary underline-offset-4 hover:underline', className)}>
+    <Link to={to} state={state} aria-label={label} className={cn('font-medium text-link underline underline-offset-3 hover:decoration-2', className)}>
       {children}
     </Link>
   )
 }
 
-export function Page({ title, children, testId }: { title: string; children: ReactNode; testId: string }) {
+/** wide 는 표나 오른쪽 칸이 있는 화면 */
+export function Page({ title, children, testId, wide = false }: { title: string; children: ReactNode; testId: string; wide?: boolean }) {
   return (
-    <div className="mx-auto max-w-5xl space-y-5 p-6" data-testid={testId}>
+    <div className={cn('mx-auto space-y-4 p-4 sm:p-6', wide ? 'max-w-7xl' : 'max-w-5xl')} data-testid={testId}>
       {/* 제목은 탭으로 닿는 자리가 아니다. 코드가 초점을 줄 때(끝 화면)만 테두리가 생기므로 그리지 않는다 — 걸음의 머리글과 같다. */}
-      <h1 className="text-xl font-semibold break-words outline-none">{title}</h1>
+      <h1 className="text-2xl font-bold tracking-tight break-words outline-none">{title}</h1>
       {children}
     </div>
   )
 }
 
-export function Section({ title, children, testId }: { title: string; children: ReactNode; testId?: string }) {
+/** 흰 판 하나. 머리 줄(제목, 오른쪽의 action)과 내용으로 나뉜다. flush 는 표나 줄 목록이 판의 끝까지 닿을 때 */
+export function Section({ title, action, children, testId, flush = false }: { title: ReactNode; action?: ReactNode; children: ReactNode; testId?: string; flush?: boolean }) {
   return (
-    <section className="space-y-2 rounded-lg border p-4" data-testid={testId}>
-      <h2 className="text-sm font-semibold">{title}</h2>
-      {children}
+    <section className="overflow-hidden rounded-xl border bg-card" data-testid={testId}>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b px-4 py-3">
+        <h2 className="text-[0.9375rem] font-bold">{title}</h2>
+        {action}
+      </div>
+      <div className={flush ? undefined : 'space-y-2 p-4'}>{children}</div>
     </section>
   )
 }

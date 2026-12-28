@@ -113,31 +113,33 @@ function Steps() {
       )}
       {dropped > 0 && <Note>{STARTER.frame2.picksDropped(formatCount(dropped))}</Note>}
 
-      {step === 'name' && (
-        <NameStep
-          initial={draft?.name ?? ''}
-          initialType={draft?.type ?? null}
-          taken={names.list ?? []}
-          onNext={(typed, type) => saveDraft({ step: 'frame', name: typed, type })}
-        />
-      )}
-      {step === 'frame' && draft !== null && <FrameStep draft={draft} name={name} frame={frame} multi={names.list !== null && names.list.length > 1} takeLost={takeLost} />}
-      {step === 'scatter' && draft !== null && <ScatterStep draft={draft} />}
-      {step === 'bind' &&
-        draft !== null &&
-        // 무엇을 묶는지(이름과 수)를 보이지 못하면 묶기 단추도 그리지 않는다.
-        // 한 번 받은 줄이 있으면, 다시 받기가 실패해도 묶기 걸음(도중 화면 · 되돌리기)을 빼지 않는다.
-        (repoRows === null || sourceRows === null ? (
-          frame.repos.isError ? (
-            <ErrorNote error={frame.repos.error} />
-          ) : frame.sourceCounts.isError ? (
-            <ErrorNote error={frame.sourceCounts.error} />
+      <div className="space-y-4 rounded-xl border bg-card p-4">
+        {step === 'name' && (
+          <NameStep
+            initial={draft?.name ?? ''}
+            initialType={draft?.type ?? null}
+            taken={names.list ?? []}
+            onNext={(typed, type) => saveDraft({ step: 'frame', name: typed, type })}
+          />
+        )}
+        {step === 'frame' && draft !== null && <FrameStep draft={draft} name={name} frame={frame} multi={names.list !== null && names.list.length > 1} takeLost={takeLost} />}
+        {step === 'scatter' && draft !== null && <ScatterStep draft={draft} />}
+        {step === 'bind' &&
+          draft !== null &&
+          // 무엇을 묶는지(이름과 수)를 보이지 못하면 묶기 단추도 그리지 않는다.
+          // 한 번 받은 줄이 있으면, 다시 받기가 실패해도 묶기 걸음(도중 화면 · 되돌리기)을 빼지 않는다.
+          (repoRows === null || sourceRows === null ? (
+            frame.repos.isError ? (
+              <ErrorNote error={frame.repos.error} />
+            ) : frame.sourceCounts.isError ? (
+              <ErrorNote error={frame.sourceCounts.error} />
+            ) : (
+              <Loading />
+            )
           ) : (
-            <Loading />
-          )
-        ) : (
-          <BindStep draft={draft} name={name ?? STARTER.frame.nameUnknown} rows={pickedRows(draft, repoRows, sourceRows)} surveyRepos={listed?.repos ?? []} />
-        ))}
+            <BindStep draft={draft} name={name ?? STARTER.frame.nameUnknown} rows={pickedRows(draft, repoRows, sourceRows)} surveyRepos={listed?.repos ?? []} />
+          ))}
+      </div>
 
       <p className="text-sm">
         {/* 아직 남은 것이 없으면(이름을 「다음」으로 넘기기 전) 남겨 둔다고 말하지 않는다. */}

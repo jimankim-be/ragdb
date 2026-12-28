@@ -82,14 +82,14 @@ export function StatusSection({
           ))}
         {progress !== null && progress.targetDocs > 0 && progress.percent < 100 && (
           <div
-            className="h-2 overflow-hidden rounded bg-muted"
+            className="h-2 overflow-hidden rounded bg-track"
             role="progressbar"
             aria-label="뜻으로 찾기 준비"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={progress.percent}
           >
-            <div className="h-full bg-primary" style={{ width: `${progress.percent}%` }} />
+            <div className="h-full bg-ok" style={{ width: `${progress.percent}%` }} />
           </div>
         )}
         {(line.actions.length > 0 || back !== null) && (

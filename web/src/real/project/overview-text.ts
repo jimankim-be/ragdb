@@ -24,8 +24,14 @@ export const OVERVIEW = {
     switch: '바꿔서 자료 목록 보기',
   },
 
+  next: {
+    title: '다음 할 일',
+    first: (group: string, n: string) => `${group} ${n} 가운데 먼저`,
+    label: (text: string) => `다음 할 일 — ${text}`,
+  },
+
   table: {
-    title: '할 일',
+    title: '할 일 모두',
     what: '무엇',
     why: '까닭',
     act: '할 일',
@@ -125,9 +131,11 @@ export const OVERVIEW = {
 
   home: {
     title: '프로젝트에서 손볼 것',
-    drift: (n: string) => `낡은 것 ${n}`,
-    missing: (n: string) => `빠진 것 ${n}`,
-    fresh: (n: string) => `새 파일 ${n}`,
+    name: '프로젝트',
+    drift: '낡은 것',
+    missing: '빠진 것',
+    fresh: '새 파일',
+    unknown: '견주지 않음',
     more: (n: string) => `그 밖에 ${n}개 프로젝트`,
   },
 } as const

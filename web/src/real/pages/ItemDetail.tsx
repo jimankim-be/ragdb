@@ -69,7 +69,7 @@ export function ItemDetail() {
       {/* 줄을 보러 왔으면 글이 먼저다. 늦게 채워지는 구역이 위에 있으면 맞춰 둔 줄을 화면 밖으로 밀어낸다 */}
       {line !== null && body}
 
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm" data-testid="item-facts">
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-xl border bg-card p-4 text-sm" data-testid="item-facts">
         <dt className="text-muted-foreground">파일 이름</dt>
         <dd className="break-all">{row.fileName}</dd>
         <dt className="text-muted-foreground">수집 경로 › 경로</dt>

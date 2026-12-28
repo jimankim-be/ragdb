@@ -95,8 +95,11 @@ export const MAP = {
   now: '지금',
   loading: '길 지도를 불러오는 중…',
   /** 개수는 한글로 적는다(서버가 센 값이 아니다). 1~5 밖이면 빈 글 */
-  count: (n: number) => (COUNT_WORDS[n - 1] === undefined ? '' : `다섯 곳 가운데 ${COUNT_WORDS[n - 1]} 곳`),
-  next: '다음은',
+  count: (n: number) => (COUNT_WORDS[n - 1] === undefined ? '' : `다섯 곳 가운데 ${COUNT_WORDS[n - 1]} 곳 지남`),
+  /** 접힌 길 지도에서 지금 할 하나의 머리말 */
+  goal: '다음 할 일',
+  /** 화면 읽개용. 지난 곳의 알약에 붙인다 */
+  passed: '(지남)',
   /** 확인하지 못한 곳만 적는다(확인한 곳까지 '못 했다'고 하지 않는다) */
   unknown: (keys: readonly PlaceKey[]) =>
     keys.length === 0 ? '' : `${keys.map(placeMark).join('와 ')}는 지금 확인하지 못했습니다`,

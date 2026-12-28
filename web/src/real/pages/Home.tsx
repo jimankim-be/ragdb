@@ -4,8 +4,11 @@ import { useProjectTodo } from '../api/projects'
 import { GuideBringBack, PathMap } from '../guide/PathMap'
 import { useGuide } from '../guide/useGuide'
 import { formatWhen } from '../lib/text'
-import { LINK_TONE } from '../lib/tone'
+import { COUNT_TAG, GOAL_TAG } from '../lib/tone'
+import type { ReactNode } from 'react'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { ErrorNote, Loading, Note, Page, Section, TextLink } from '../parts'
+import { PrimaryLink } from '../guide/links'
 import { OVERVIEW } from '../project/overview-text'
 import { FROM_NEXT_ACTION, REAL_PATHS, batchPath, itemsPath, projectPath, realGoto } from '../screens'
 
@@ -30,7 +33,7 @@ export function Home() {
   const home = useRealHome()
 
   return (
-    <Page title="홈" testId="real-home">
+    <Page title="홈" testId="real-home" wide>
       {home.isPending ? (
         <Loading />
       ) : home.isError ? (
@@ -42,6 +45,24 @@ export function Home() {
   )
 }
 
+/** 표의 수 한 칸. 손볼 것이 있을 때만 색을 입히고, 모르는 수는 0 으로 적지 않는다 */
+function Count({ n }: { n: number | null }) {
+  return (
+    <TableCell className="text-right tabular-nums">
+      {n === null ? (
+        <>
+          <span aria-hidden="true" className="text-muted-foreground">–</span>
+          <span className="sr-only">{P.unknown}</span>
+        </>
+      ) : n > 0 ? (
+        <span className={COUNT_TAG}>{formatCount(n)}</span>
+      ) : (
+        '0'
+      )}
+    </TableCell>
+  )
+}
+
 /**
  * 손볼 것이 있는 프로젝트마다 한 줄(많은 다섯). 홈의 조회와 따로 묻는다 —
  * 늦어도 홈을 막지 않게, 받는 동안과 실패했을 때와 줄이 없을 때는 아무것도 그리지 않는다.
@@ -50,34 +71,52 @@ function ProjectTodo() {
   const { data } = useProjectTodo()
   if (data == null || data.rows.length === 0) return null
   return (
-    <Section title={P.title} testId="home-projects">
-      <ul className="space-y-1 text-sm">
-        {data.rows.map((row) => {
-          // 한눈에의 '빠진 것'과 같은 수: 코드와 견준 것에 빈 갈래를 더한다. 견준 수를 모르면 아는 것만 적는다.
-          const missing = (row.missing ?? 0) + (row.emptyKinds ?? 0)
-          return (
-            <li key={row.projectId} className="break-words">
-              <TextLink to={projectPath(row.projectId)} className={LINK_TONE}>{row.name}</TextLink>
-              {' — '}
-              {[
-                row.drift > 0 ? P.drift(formatCount(row.drift)) : null,
-                missing > 0 ? P.missing(formatCount(missing)) : null,
-                row.fresh > 0 ? P.fresh(formatCount(row.fresh)) : null,
-              ]
-                .filter((part) => part !== null)
-                .join(' · ')}
-            </li>
-          )
-        })}
-      </ul>
-      {data.total > data.rows.length && (
-        <p className="text-sm">
-          <TextLink to={REAL_PATHS.projects} className={LINK_TONE}>
+    <Section
+      title={P.title}
+      testId="home-projects"
+      flush
+      action={
+        data.total > data.rows.length && (
+          <TextLink to={REAL_PATHS.projects} className="text-sm">
             {P.more(formatCount(data.total - data.rows.length))}
           </TextLink>
-        </p>
-      )}
+        )
+      }
+    >
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>{P.name}</TableHead>
+            <TableHead className="text-right">{P.drift}</TableHead>
+            <TableHead className="text-right">{P.missing}</TableHead>
+            <TableHead className="text-right">{P.fresh}</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {data.rows.map((row) => (
+            <TableRow key={row.projectId} data-testid="home-project">
+              <TableCell className="break-words whitespace-normal">
+                <TextLink to={projectPath(row.projectId)}>{row.name}</TextLink>
+              </TableCell>
+              <Count n={row.drift} />
+              {/* 한눈에의 '빠진 것'과 같은 수: 코드와 견준 것에 빈 갈래를 더한다. 견준 수를 모르면 아는 것만 적는다. */}
+              <Count n={row.missing === null && !row.emptyKinds ? null : (row.missing ?? 0) + (row.emptyKinds ?? 0)} />
+              <Count n={row.fresh} />
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
     </Section>
+  )
+}
+
+/** 받은 자료의 수 하나 */
+function Stat({ name, children }: { name: string; children: ReactNode }) {
+  return (
+    <div>
+      <dt className="text-xs text-muted-foreground">{name}</dt>{' '}
+      <dd className="text-xl font-bold tabular-nums">{children}건</dd>
+    </div>
   )
 }
 
@@ -91,104 +130,115 @@ function HomeBody({ data }: { data: NonNullable<ReturnType<typeof useRealHome>['
     <>
       <PathMap guide={guide} />
 
-      <Section title="받은 자료" testId="home-raw">
-        <p className="text-sm">
-          받은 자료 <strong data-testid="home-raw-total">{formatCount(data.raw.total)}</strong>건 · 읽기를 마친 것{' '}
-          {formatCount(data.funnel.read)}건 · 읽기를 기다리는 것{' '}
-          <span data-testid="home-pending-read">{formatCount(data.waiting.pendingRead)}</span>건 · 읽다가 실패한 것{' '}
-          {formatCount(data.funnel.readFailed)}건
-        </p>
-        {data.funnel.read > 0 && (
-          <Note>
-            읽기를 마친 것에는 그림처럼 글이 없어 파일 정보만 남긴 자료도 들어 있습니다(자료 목록에 '파일 정보만'으로
-            나옵니다).
-          </Note>
-        )}
-        {data.raw.total === 0 ? (
-          <p className="text-sm">
-            아직 받은 자료가 없습니다 — <TextLink to={REAL_PATHS.drop}>넣기</TextLink>
-          </p>
-        ) : (
-          <p className="text-sm">
-            <TextLink to={REAL_PATHS.items}>자료 목록 보기</TextLink>
-          </p>
-        )}
-      </Section>
-
-      <ProjectTodo />
-
-      <Section title="수집 경로별 건수" testId="home-sources">
-        {data.raw.sources.length === 0 ? (
-          <Note>등록된 수집 경로가 없습니다.</Note>
-        ) : (
-          <ul className="space-y-1 text-sm">
-            {data.raw.sources.map((source) => (
-              <li key={source.sourceId} className="flex justify-between gap-4">
-                <TextLink to={itemsPath({ sourceId: source.sourceId })}>{source.name}</TextLink>
-                <span>
-                  {source.status === 'receiving' && <span className="mr-2 text-xs text-primary">받는 중</span>}
-                  {formatCount(source.raw)}건
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Section>
-
-      {data.job !== null && (
-        <Section title="돌고 있는 작업" testId="home-job">
-          <p className="text-sm">
-            {data.job.label}
-            {data.job.total > 0 && ` — ${formatCount(data.job.done)} / ${formatCount(data.job.total)}`}
-          </p>
-        </Section>
-      )}
-
       {next !== null && (
-        <Section title="다음 할 일" testId="home-next">
-          <p className="text-sm">{nextTo === null ? next.text : <TextLink to={nextTo}>{next.text}</TextLink>}</p>
-          {next.effectText !== '' && <Note>{next.effectText}</Note>}
-        </Section>
+        <section className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 rounded-xl border bg-card p-4" data-testid="home-next">
+          <div className="min-w-0 flex-1 basis-64">
+            <h2 className={GOAL_TAG}>다음 할 일</h2>
+            <p className="text-lg leading-snug font-bold">{next.text}</p>
+            {next.effectText !== '' && <p className="text-sm text-muted-foreground">{next.effectText}</p>}
+          </div>
+          {nextTo !== null && (
+            <PrimaryLink to={nextTo} testId="home-next-go">
+              {next.text}
+            </PrimaryLink>
+          )}
+        </section>
       )}
 
-      {data.attention.length > 0 && (
-        <Section title="살펴볼 것" testId="home-attention">
-          <ul className="list-disc space-y-1 pl-5 text-sm">
-            {data.attention.map((line) => {
-              const to = realGoto(line.goto, line.key)
-              return <li key={line.key}>{to === null ? line.text : <TextLink to={to}>{line.text}</TextLink>}</li>
-            })}
-          </ul>
-        </Section>
-      )}
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="space-y-4">
+          <ProjectTodo />
 
-      <Section title="최근 활동" testId="home-activity">
-        {data.activity.length > 0 && (
-          <p className="text-sm">
-            <TextLink to={REAL_PATHS.activity}>활동 기록 모두 보기</TextLink>
-          </p>
-        )}
-        {data.activity.length === 0 ? (
-          <Note>아직 활동이 없습니다.</Note>
-        ) : (
-          <ul className="space-y-1 text-sm">
-            {data.activity.slice(0, 5).map((line) => (
-              <li key={line.id} className="flex gap-3">
-                <span className="shrink-0 text-xs text-muted-foreground">{formatWhen(line.at)}</span>
-                <span>
-                  {line.text}
-                  {line.kind === 'ingest' && line.refs?.batchId !== undefined && (
-                    <>
-                      {' — '}
-                      <TextLink to={batchPath(line.refs.batchId)}>영수증 보기</TextLink>
-                    </>
-                  )}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Section>
+          <Section title="받은 자료" testId="home-raw" action={data.raw.total > 0 && <TextLink to={REAL_PATHS.items} className="text-sm">자료 목록 보기</TextLink>}>
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
+              <Stat name="받은 자료">
+                <span data-testid="home-raw-total">{formatCount(data.raw.total)}</span>
+              </Stat>{' '}
+              <Stat name="읽기를 마친 것">{formatCount(data.funnel.read)}</Stat>{' '}
+              <Stat name="읽기를 기다리는 것">
+                <span data-testid="home-pending-read">{formatCount(data.waiting.pendingRead)}</span>
+              </Stat>{' '}
+              <Stat name="읽다가 실패한 것">{formatCount(data.funnel.readFailed)}</Stat>
+            </dl>
+            {data.funnel.read > 0 && (
+              <Note>
+                읽기를 마친 것에는 그림처럼 글이 없어 파일 정보만 남긴 자료도 들어 있습니다(자료 목록에 '파일 정보만'으로
+                나옵니다).
+              </Note>
+            )}
+            {data.raw.total === 0 && (
+              <p className="text-sm">
+                아직 받은 자료가 없습니다 — <TextLink to={REAL_PATHS.drop}>넣기</TextLink>
+              </p>
+            )}
+          </Section>
+        </div>
+
+        <div className="space-y-4">
+          {data.job !== null && (
+            <Section title="돌고 있는 작업" testId="home-job">
+              <p className="text-sm">
+                {data.job.label}
+                {data.job.total > 0 && ` — ${formatCount(data.job.done)} / ${formatCount(data.job.total)}`}
+              </p>
+            </Section>
+          )}
+
+          <Section title="수집 경로별 건수" testId="home-sources" flush={data.raw.sources.length > 0}>
+            {data.raw.sources.length === 0 ? (
+              <Note>등록된 수집 경로가 없습니다.</Note>
+            ) : (
+              <ul className="divide-y text-sm">
+                {data.raw.sources.map((source) => (
+                  <li key={source.sourceId} className="flex justify-between gap-4 px-4 py-2.5">
+                    <TextLink to={itemsPath({ sourceId: source.sourceId })} className="min-w-0 break-words">
+                      {source.name}
+                    </TextLink>
+                    <span className="shrink-0 text-muted-foreground tabular-nums">
+                      {source.status === 'receiving' && <span className="mr-2 text-xs text-link">받는 중</span>}
+                      {formatCount(source.raw)}건
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Section>
+
+          {data.attention.length > 0 && (
+            <Section title="살펴볼 것" testId="home-attention">
+              <ul className="space-y-1.5 text-sm">
+                {data.attention.map((line) => {
+                  const to = realGoto(line.goto, line.key)
+                  return <li key={line.key}>{to === null ? line.text : <TextLink to={to}>{line.text}</TextLink>}</li>
+                })}
+              </ul>
+            </Section>
+          )}
+
+          <Section title="최근 활동" testId="home-activity" action={data.activity.length > 0 && <TextLink to={REAL_PATHS.activity} className="text-sm">활동 기록 모두 보기</TextLink>}>
+            {data.activity.length === 0 ? (
+              <Note>아직 활동이 없습니다.</Note>
+            ) : (
+              <ul className="space-y-2.5 text-sm">
+                {data.activity.slice(0, 5).map((line) => (
+                  <li key={line.id}>
+                    <span className="block text-xs text-muted-foreground">{formatWhen(line.at)}</span>{' '}
+                    <span>
+                      {line.text}
+                      {line.kind === 'ingest' && line.refs?.batchId !== undefined && (
+                        <>
+                          {' — '}
+                          <TextLink to={batchPath(line.refs.batchId)}>영수증 보기</TextLink>
+                        </>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Section>
+        </div>
+      </div>
 
       <GuideBringBack guide={guide} />
     </>

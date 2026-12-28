@@ -12,7 +12,7 @@ export function NotYet({ screenId }: { screenId: string }) {
 
   return (
     <div className="mx-auto max-w-2xl space-y-3 p-8" data-testid="not-yet" data-kind={note.kind}>
-      <h1 className="text-xl font-semibold">{screen.name}</h1>
+      <h1 className="text-2xl font-bold tracking-tight">{screen.name}</h1>
       {note.kind === 'server' ? (
         <p className="text-sm">
           <strong>아직 서버에 없는 기능입니다.</strong> 여기서 할 수 있는 일은 없습니다.

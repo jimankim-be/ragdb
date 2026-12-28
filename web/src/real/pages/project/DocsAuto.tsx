@@ -6,7 +6,7 @@ import { formatCount } from '@/lib/format'
 import { AUTO_PAGE, useDocsAutoChange, useProjectDocsAuto, useProjectSpaceChange, useUndoDocs, type DocAutoRow, type DocsSpace } from '../../api/project-docs'
 import type { ProjectDetail } from '../../api/projects'
 import { formatWhen } from '../../lib/text'
-import { LINK_TONE } from '../../lib/tone'
+import { LINK_TONE, SHEET } from '../../lib/tone'
 import { ErrorNote, Loading, Note, TextLink } from '../../parts'
 import { DOCS, clueText, kindName, placeLine } from '../../project/docs-text'
 import { itemPath } from '../../screens'
@@ -115,7 +115,7 @@ export function DocsAuto({ detail, viewing, space, back }: { detail: ProjectDeta
             )}
           </div>
           {asking && (
-            <div ref={focusIt} tabIndex={-1} role="group" aria-label={T.all} className="space-y-2 rounded-md border p-3 text-sm outline-none" data-testid="docs-auto-ask">
+            <div ref={focusIt} tabIndex={-1} role="group" aria-label={T.all} className="space-y-2 rounded-md border bg-card p-3 text-sm outline-none" data-testid="docs-auto-ask">
               <p>{T.ask(formatCount(data.count))}</p>
               <label className="flex items-center gap-1.5">
                 <input type="checkbox" checked={askAll} onChange={(event) => setAskAll(event.target.checked)} />
@@ -137,7 +137,7 @@ export function DocsAuto({ detail, viewing, space, back }: { detail: ProjectDeta
           {data.rows.length === 0 ? (
             <p className="text-sm">{T.none}</p>
           ) : (
-            <div className="@container">
+            <div className={cn('@container', SHEET)}>
               <Table aria-busy={list.isPlaceholderData}>
                 <TableHeader>
                   <TableRow>

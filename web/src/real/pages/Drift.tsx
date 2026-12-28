@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router'
 import { cn } from 'cn'
+import { SEG, SEG_ITEM, SEG_ON } from '../lib/tone'
 import { Button } from '@/components/ui/button'
 import { formatCount } from '@/lib/format'
 import { getActiveProject } from '../api/classify'
@@ -109,7 +110,7 @@ export function Drift() {
             설명은 찾지 못합니다. 틀릴 수 있으니, 아닌 것은 '무시'로 치워 두세요. 문서와 코드는 고치지 않습니다.
           </Note>
 
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="보기">
+          <div className={SEG} role="tablist" aria-label="보기">
             <ShowTab current={show} value="sure" onPick={setShow} label={`살펴볼 것 ${formatCount(summary.sure + summary.sureStale)}`} />
             <ShowTab current={show} value="unsure" onPick={setShow} label={`확인하지 못한 것 ${formatCount(summary.unsure + summary.stale - summary.sureStale)}`} />
             <ShowTab current={show} value="ignored" onPick={setShow} label={`무시한 것 ${formatCount(summary.ignored)}`} />
@@ -146,9 +147,9 @@ export function Drift() {
 
 function ShowTab({ current, value, label, onPick }: { current: DriftShow; value: DriftShow; label: string; onPick: (value: DriftShow) => void }) {
   return (
-    <Button type="button" role="tab" aria-selected={current === value} size="sm" variant={current === value ? 'default' : 'outline'} onClick={() => onPick(value)}>
+    <button type="button" role="tab" aria-selected={current === value} className={cn(SEG_ITEM, current === value && SEG_ON)} onClick={() => onPick(value)}>
       {label}
-    </Button>
+    </button>
   )
 }
 
@@ -156,7 +157,7 @@ function DocCard({ doc, show, staleGapDays, busy, onIgnore }: { doc: DriftDoc; s
   const stale = doc.stale
 
   return (
-    <li className="space-y-3 rounded-lg border p-4" data-testid="drift-doc">
+    <li className="space-y-3 rounded-lg border bg-card p-4" data-testid="drift-doc">
       <div className="space-y-1">
         <h2 className="text-base font-medium break-all">
           <TextLink to={itemPath(doc.itemId)}>{doc.fileName}</TextLink>

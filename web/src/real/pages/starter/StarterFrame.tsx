@@ -7,7 +7,7 @@ export function StarterFrame({ line, action, children }: { line?: ReactNode; act
     <div className="mx-auto max-w-7xl space-y-4 p-6" data-testid="real-starter-project">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
-          <h1 className="text-xl font-semibold break-words">{STARTER.frame.title}</h1>
+          <h1 className="text-2xl font-bold tracking-tight break-words">{STARTER.frame.title}</h1>
           {line !== undefined && (
             <p tabIndex={-1} className="text-sm break-words text-muted-foreground outline-none" data-testid="starter-head-line">
               {line}

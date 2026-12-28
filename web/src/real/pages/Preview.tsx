@@ -82,7 +82,7 @@ export function Preview() {
   return (
     <Page title="미리 보기와 받기" testId="real-preview">
       {again && (
-        <p className="rounded-lg border px-3 py-2 text-sm" data-testid="preview-again">
+        <p className="rounded-lg border bg-card px-3 py-2 text-sm" data-testid="preview-again">
           이미 등록된 수집 경로입니다. 다시 받으면 이 수집 경로 전체(안의 저장소 모두)를 훑어 바뀐 것만 새로 받습니다.
         </p>
       )}

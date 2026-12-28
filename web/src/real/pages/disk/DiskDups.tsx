@@ -11,6 +11,7 @@ import { StateNote } from './DiskClean'
 import { DiskTray } from './DiskTray'
 import { CELL_GAP, DISK_BOX, HEAD_ROW, TIGHT, WIDE_NOWRAP, filterDrives, limitsOf, useDiskPick, useSameScan, useTitleFocus } from './helpers'
 import { CopyButton, Crumb, DiskError, DriveSelect, FirstScanRunning, MoreButton, NotScanned, OldResult, Rescanning, When } from './parts'
+import { SHEET } from '../../lib/tone'
 
 const T = DISK.dups
 const FILTERS: readonly DupFilter[] = ['all', 'undecided', 'downloads']
@@ -103,7 +104,7 @@ function Groups({ data, running }: { data: DiskOverview; running: boolean }) {
       ) : groups.length === 0 ? (
         <Note>{T.none}</Note>
       ) : (
-        <div className="overflow-x-auto">
+        <div className={SHEET}>
           <table className="w-full text-left text-sm" data-testid="disk-dups-table">
             <thead>
               <tr className={HEAD_ROW}>

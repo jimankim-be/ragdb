@@ -10,7 +10,7 @@ import { useProjectOverview } from '../../api/projects'
 import { useProjectReceives, useSurveyRepos, type ProjectReceiveRow } from '../../api/starter'
 import { PlainLink, PrimaryLink } from '../../guide/links'
 import { formatWhen } from '../../lib/text'
-import { LINK_TONE } from '../../lib/tone'
+import { LINK_TONE, SHEET } from '../../lib/tone'
 import { ErrorNote, Loading, Note, TextLink } from '../../parts'
 import { REAL_PATHS, batchPath, projectPath } from '../../screens'
 import { StarterBand } from '../../starter/StarterBand'
@@ -253,91 +253,93 @@ function Did({
   const failWhy = failed[0] === undefined ? null : `${failed[0].label}${failed[0].message === null ? '' : `: ${failed[0].message}`}`
 
   return (
-    <table className="w-full table-fixed text-sm" data-testid="starter-did">
-      <colgroup>
-        <col className="w-36 lg:w-60" />
-        <col />
-        <col className="w-28 lg:w-56" />
-      </colgroup>
-      <thead>
-        <tr className="border-b text-left text-muted-foreground">
-          <th className="px-2 py-1.5 font-semibold">{DONE.didHead}</th>
-          <th className="px-2 py-1.5 font-semibold">{DONE.resultHead}</th>
-          <th className="px-2 py-1.5 font-semibold">{DONE.todoHead}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {took && (
-          <Row
-            testId="starter-did-receive"
-            name={DONE.receive}
-            todo={
-              <span className="flex flex-wrap gap-x-3">
-                {target !== undefined && (
-                  <PlainLink to={batchPath(target.batchId)} className={LINK_TONE}>
-                    {DONE.toBatch}
-                  </PlainLink>
-                )}
-                {entry.takeSkipped > 0 && (
-                  <PlainLink to={REAL_PATHS.drop} className={LINK_TONE}>
-                    {DONE.toDrop}
-                  </PlainLink>
-                )}
-              </span>
-            }
-          >
-            {error !== null && rows.length === 0 ? (
-              <ErrorNote error={error} />
-            ) : pending ? (
-              <Loading />
-            ) : (
-              <>
-                {receiving && (
-                  <p role="status">
-                    {DONE.receiving(formatCount(rows.length), formatCount(done), formatCount(rows.reduce((sum, row) => sum + row.received, 0)))} · {DONE.closeNote}
-                  </p>
-                )}
-                {!receiving && done > 0 && <p role="status">{DONE.received(formatCount(done))}</p>}
-                {unread.length > 0 && (
-                  <p className="text-amber-700 dark:text-amber-400" data-testid="starter-did-unread">
-                    {DONE.receiveUnread(formatCount(unread.reduce((sum, row) => sum + row.unread, 0)), unread.map((row) => row.label).join(', '))}
-                  </p>
-                )}
-                {failed.length > 0 && <p>{DONE.receiveFailed(formatCount(failed.length), failWhy)}</p>}
-                {entry.takeSkipped > 0 && <p>{DONE.receiveSkipped(formatCount(entry.takeSkipped), skipWhy)}</p>}
-              </>
-            )}
-          </Row>
-        )}
-        {overview.isError && overview.data === undefined ? (
-          <Row testId="starter-did-drift" name={DONE.drift}>
-            <ErrorNote error={overview.error} />
-          </Row>
-        ) : (
-          comparable &&
-          drift !== undefined && (
-            <Row testId="starter-did-drift" name={DONE.drift} todo={<PlainLink to={projectPath(projectId)} className={LINK_TONE}>{DONE.toOverview}</PlainLink>}>
-              {drift.pending > 0 ? (
-                <p>
-                  {DONE.driftPending(formatCount(drift.pending))}
-                  {drift.docs > 0 && ` · ${DONE.driftSoFar(formatCount(drift.docs))}`}
-                </p>
+    <div className={SHEET}>
+      <table className="w-full table-fixed text-sm" data-testid="starter-did">
+        <colgroup>
+          <col className="w-36 lg:w-60" />
+          <col />
+          <col className="w-28 lg:w-56" />
+        </colgroup>
+        <thead>
+          <tr className="border-b text-left text-muted-foreground">
+            <th className="px-3 py-2 font-semibold">{DONE.didHead}</th>
+            <th className="px-3 py-2 font-semibold">{DONE.resultHead}</th>
+            <th className="px-3 py-2 font-semibold">{DONE.todoHead}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {took && (
+            <Row
+              testId="starter-did-receive"
+              name={DONE.receive}
+              todo={
+                <span className="flex flex-wrap gap-x-3">
+                  {target !== undefined && (
+                    <PlainLink to={batchPath(target.batchId)} className={LINK_TONE}>
+                      {DONE.toBatch}
+                    </PlainLink>
+                  )}
+                  {entry.takeSkipped > 0 && (
+                    <PlainLink to={REAL_PATHS.drop} className={LINK_TONE}>
+                      {DONE.toDrop}
+                    </PlainLink>
+                  )}
+                </span>
+              }
+            >
+              {error !== null && rows.length === 0 ? (
+                <ErrorNote error={error} />
+              ) : pending ? (
+                <Loading />
               ) : (
-                <p>
-                  {drift.docs > 0 ? DONE.driftFound(formatCount(drift.docs)) : DONE.driftNone}
-                  {receiving && ` · ${DONE.driftMore}`}
-                </p>
+                <>
+                  {receiving && (
+                    <p role="status">
+                      {DONE.receiving(formatCount(rows.length), formatCount(done), formatCount(rows.reduce((sum, row) => sum + row.received, 0)))} · {DONE.closeNote}
+                    </p>
+                  )}
+                  {!receiving && done > 0 && <p role="status">{DONE.received(formatCount(done))}</p>}
+                  {unread.length > 0 && (
+                    <p className="text-amber-700 dark:text-amber-400" data-testid="starter-did-unread">
+                      {DONE.receiveUnread(formatCount(unread.reduce((sum, row) => sum + row.unread, 0)), unread.map((row) => row.label).join(', '))}
+                    </p>
+                  )}
+                  {failed.length > 0 && <p>{DONE.receiveFailed(formatCount(failed.length), failWhy)}</p>}
+                  {entry.takeSkipped > 0 && <p>{DONE.receiveSkipped(formatCount(entry.takeSkipped), skipWhy)}</p>}
+                </>
               )}
             </Row>
-          )
-        )}
-        {docs !== null && (
-          <Row testId="starter-did-docs" name={DONE.docKinds} todo={<PlainLink to={docsLink(projectId)} className={LINK_TONE}>{DONE.toDocs}</PlainLink>}>
-            <p>{docsText(docs)}</p>
-          </Row>
-        )}
-      </tbody>
-    </table>
+          )}
+          {overview.isError && overview.data === undefined ? (
+            <Row testId="starter-did-drift" name={DONE.drift}>
+              <ErrorNote error={overview.error} />
+            </Row>
+          ) : (
+            comparable &&
+            drift !== undefined && (
+              <Row testId="starter-did-drift" name={DONE.drift} todo={<PlainLink to={projectPath(projectId)} className={LINK_TONE}>{DONE.toOverview}</PlainLink>}>
+                {drift.pending > 0 ? (
+                  <p>
+                    {DONE.driftPending(formatCount(drift.pending))}
+                    {drift.docs > 0 && ` · ${DONE.driftSoFar(formatCount(drift.docs))}`}
+                  </p>
+                ) : (
+                  <p>
+                    {drift.docs > 0 ? DONE.driftFound(formatCount(drift.docs)) : DONE.driftNone}
+                    {receiving && ` · ${DONE.driftMore}`}
+                  </p>
+                )}
+              </Row>
+            )
+          )}
+          {docs !== null && (
+            <Row testId="starter-did-docs" name={DONE.docKinds} todo={<PlainLink to={docsLink(projectId)} className={LINK_TONE}>{DONE.toDocs}</PlainLink>}>
+              <p>{docsText(docs)}</p>
+            </Row>
+          )}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -354,57 +356,59 @@ function docsText({ type, reading, stalled, auto, groups, none }: OverviewDocs):
 
 function Row({ testId, name, strong = false, todo, children }: { testId?: string; name: string; /** 먼저 할 만한 것 하나 */ strong?: boolean; todo?: ReactNode; children: ReactNode }) {
   return (
-    <tr className="border-b align-top" data-testid={testId}>
-      <th scope="row" className={cn('px-2 py-2 text-left', strong ? 'font-semibold' : 'font-normal')}>
+    <tr className="border-b align-top last:border-0" data-testid={testId}>
+      <th scope="row" className={cn('px-3 py-2 text-left', strong ? 'font-semibold' : 'font-normal')}>
         {name}
       </th>
-      <td className="px-2 py-2 break-words">{children}</td>
-      <td className="px-2 py-2">{todo}</td>
+      <td className="px-3 py-2 break-words">{children}</td>
+      <td className="px-3 py-2">{todo}</td>
     </tr>
   )
 }
 
 function Next({ projectId }: { projectId: string }) {
   return (
-    <table className="w-full table-fixed text-sm" data-testid="starter-next">
-      <colgroup>
-        <col className="w-44 lg:w-72" />
-        <col />
-        <col className="w-28 lg:w-56" />
-      </colgroup>
-      <thead>
-        <tr className="border-b text-left text-muted-foreground">
-          <th colSpan={3} className="px-2 py-1.5 font-semibold">
-            {DONE.nextHead}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <Row strong name={DONE.connect} todo={<PlainLink to={projectPath(projectId, 'connect')} className={LINK_TONE}>{DONE.connectGo}</PlainLink>}>
-          {DONE.connectWhat}
-        </Row>
-        <Row
-          name={DONE.add}
-          todo={
-            <span className="flex flex-wrap gap-x-3">
-              <PlainLink to={`${projectPath(projectId, 'repos')}${OPEN_ADD.repo}`} className={LINK_TONE}>{DONE.addRepo}</PlainLink>
-              <PlainLink to={`${projectPath(projectId, 'items')}${OPEN_ADD.folder}`} className={LINK_TONE}>{DONE.addFolder}</PlainLink>
-            </span>
-          }
-        >
-          {DONE.addWhat}
-        </Row>
-        <Row
-          name={DONE.find}
-          todo={
-            <TextLink to={projectPath(projectId, 'items')} state={FIND_STATE} className={LINK_TONE}>
-              {DONE.findGo}
-            </TextLink>
-          }
-        >
-          {DONE.findWhat}
-        </Row>
-      </tbody>
-    </table>
+    <div className={SHEET}>
+      <table className="w-full table-fixed text-sm" data-testid="starter-next">
+        <colgroup>
+          <col className="w-44 lg:w-72" />
+          <col />
+          <col className="w-28 lg:w-56" />
+        </colgroup>
+        <thead>
+          <tr className="border-b text-left text-muted-foreground">
+            <th colSpan={3} className="px-3 py-2 font-semibold">
+              {DONE.nextHead}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <Row strong name={DONE.connect} todo={<PlainLink to={projectPath(projectId, 'connect')} className={LINK_TONE}>{DONE.connectGo}</PlainLink>}>
+            {DONE.connectWhat}
+          </Row>
+          <Row
+            name={DONE.add}
+            todo={
+              <span className="flex flex-wrap gap-x-3">
+                <PlainLink to={`${projectPath(projectId, 'repos')}${OPEN_ADD.repo}`} className={LINK_TONE}>{DONE.addRepo}</PlainLink>
+                <PlainLink to={`${projectPath(projectId, 'items')}${OPEN_ADD.folder}`} className={LINK_TONE}>{DONE.addFolder}</PlainLink>
+              </span>
+            }
+          >
+            {DONE.addWhat}
+          </Row>
+          <Row
+            name={DONE.find}
+            todo={
+              <TextLink to={projectPath(projectId, 'items')} state={FIND_STATE} className={LINK_TONE}>
+                {DONE.findGo}
+              </TextLink>
+            }
+          >
+            {DONE.findWhat}
+          </Row>
+        </tbody>
+      </table>
+    </div>
   )
 }

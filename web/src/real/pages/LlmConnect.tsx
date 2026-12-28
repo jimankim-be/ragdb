@@ -126,7 +126,7 @@ function ProviderCard({ provider, status }: { provider: LlmProviderStatus; statu
   }
 
   return (
-    <div className="space-y-2 rounded-md border p-3" data-testid="llm-provider" data-provider={provider.id}>
+    <div className="space-y-2 rounded-md border bg-card p-3" data-testid="llm-provider" data-provider={provider.id}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-sm font-semibold">{provider.label}</h3>
         <span className="text-xs text-muted-foreground" data-testid="llm-key-state">
@@ -252,7 +252,7 @@ function KindsSection({ status }: { status: LlmStatus }) {
             {row.consentAt !== null && (
               <p className="text-xs">
                 이 종류는 묻지 않고 보냅니다({formatWhen(row.consentAt)}에 정함).{' '}
-                <button type="button" className="text-primary underline-offset-4 hover:underline disabled:opacity-50" disabled={revoke.isPending} onClick={() => revoke.mutate(row.kind)}>
+                <button type="button" className="text-link underline underline-offset-3 hover:decoration-2 disabled:opacity-50" disabled={revoke.isPending} onClick={() => revoke.mutate(row.kind)}>
                   다시 묻게 하기
                 </button>
               </p>

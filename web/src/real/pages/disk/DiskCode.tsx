@@ -11,6 +11,7 @@ import { diskSizesPath } from '../../screens'
 import { DiskTray } from './DiskTray'
 import { CELL_GAP, DISK_BOX, HEAD_ROW, SIZE_CELL, TIGHT, WIDE_NOWRAP, filterDrives, useDiskPick, useScanControl, useTitleFocus, type ScanControl } from './helpers'
 import { CopyButton, Crumb, DiskError, DriveSelect, FindingRows, MoreButton, NotScanned, OldResult, RunningBox, When } from './parts'
+import { SHEET } from '../../lib/tone'
 
 const T = DISK.code
 
@@ -40,7 +41,7 @@ export function DiskCode() {
 
 function NoRepos() {
   return (
-    <p className="rounded-lg border px-3 py-2 text-sm" data-testid="disk-code-no-repos">
+    <p className="rounded-lg border bg-card px-3 py-2 text-sm" data-testid="disk-code-no-repos">
       {T.noRepos}
     </p>
   )
@@ -85,7 +86,7 @@ function Repos({ data, control }: { data: DiskOverview; control: ScanControl }) 
             : T.subDrive(one.label, formatCount(summary.repos), formatCount(summary.dirs), sizeText(summary.bytes))}
         </p>
       )}
-      <h2 className="text-sm font-semibold" data-testid="disk-code-idle-head">
+      <h2 className="text-[0.9375rem] font-bold" data-testid="disk-code-idle-head">
         {T.idleHead(days, formatCount(summary.idleRepos), formatCount(summary.idleReposWithDirs))}
       </h2>
       {repos.length === 0 ? <Note>{one === null ? T.none : T.noneDrive}</Note> : <RepoTable repos={repos} pick={pick} held={false} />}
@@ -140,7 +141,7 @@ function RepoTable({ repos, pick, held }: { repos: DiskCodeRepo[]; pick: PickSta
       return next
     })
   return (
-    <div className="overflow-x-auto">
+    <div className={SHEET}>
       <table className="w-full text-left text-sm" data-testid="disk-code-table">
         <thead>
           <tr className={HEAD_ROW}>

@@ -20,27 +20,38 @@
 | 61 | 부품 | `web/src/components/ui/` | `web/src/components/ui/` | 확실 | 폴더가 있음 |
 | 65 | 부품 | `Page` | `web/src/real/parts.tsx` | 확실 | 정의가 한 곳 |
 | 66 | 부품 | `Section` | `service/apps/server/src/projects/sections/types.ts`, `web/src/real/parts.tsx` | 아마 | 정의가 여러 곳 |
-| 67 | 부품 | `Note` | `web/src/real/parts.tsx` | 확실 | 정의가 한 곳 |
-| 67 | 부품 | `Warning` | `web/src/real/parts.tsx` | 확실 | 정의가 한 곳 |
-| 68 | 부품 | `Loading` | `web/src/real/parts.tsx` | 확실 | 정의가 한 곳 |
-| 68 | 부품 | `ErrorNote` | `web/src/real/parts.tsx` | 확실 | 정의가 한 곳 |
-| 69 | 부품 | `TextLink` | `service/apps/server/src/projects/folder/write-text.ts`, `web/src/real/parts.tsx` | 아마 | 정의가 여러 곳 |
-| 69 | 부품 | `web/src/real/screens.ts` | `web/src/real/screens.ts` | 확실 | 경로가 있음 |
-| 70 | 부품 | `formatCount` | `web/src/lib/format.ts` | 확실 | 정의가 한 곳 |
-| 70 | 부품 | `formatMinutes` | `web/src/lib/format.ts` | 확실 | 정의가 한 곳 |
-| 71 | 부품 | `sizeText` | `web/src/real/lib/text.ts` | 확실 | 정의가 한 곳 |
-| 71 | 부품 | `formatWhen` | `web/src/real/lib/text.ts` | 확실 | 정의가 한 곳 |
-| 71 | 부품 | `placeText` | `web/src/real/lib/text.ts` | 확실 | 정의가 한 곳 |
-| 72 | 부품 | `web/src/components/ui/` | `web/src/components/ui/` | 확실 | 폴더가 있음 |
-| 72 | 부품 | `Button` | `web/src/components/ui/button.tsx` | 확실 | 정의가 한 곳 |
-| 72 | 부품 | `Input` | `web/src/components/ui/input.tsx` | 확실 | 정의가 한 곳 |
-| 72 | 부품 | `Table` | `service/scripts/lib/guide/tables.ts` | 확실 | 정의가 한 곳 |
-| 72 | 부품 | `Tooltip` | `web/src/components/ui/tooltip.tsx` | 확실 | 정의가 한 곳 |
-| 72 | 부품 | `AlertDialog` | `web/src/components/ui/alert-dialog.tsx` | 확실 | 정의가 한 곳 |
-| 74 | 부품 | `TextLink` | `service/apps/server/src/projects/folder/write-text.ts`, `web/src/real/parts.tsx` | 아마 | 정의가 여러 곳 |
-| 75 | 부품 | `web/src/index.css` | `web/src/index.css` | 확실 | 경로가 있음 |
-| 80 | 모양 | `Section` | `service/apps/server/src/projects/sections/types.ts`, `web/src/real/parts.tsx` | 아마 | 정의가 여러 곳 |
-| 87 | 모양 | `web/src/index.css` | `web/src/index.css` | 확실 | 경로가 있음 |
-| 91 | 색 | `web/src/index.css` | `web/src/index.css` | 확실 | 경로가 있음 |
-| 97 | 색 | `LINK_TONE` | `web/src/real/lib/tone.ts` | 확실 | 정의가 한 곳 |
-| 118 | 만든 뒤 점검표 | `web/src` | `web/src/` | 확실 | 폴더가 있음 |
+| 67 | 부품 | `web/src/real/lib/tone.ts` | `web/src/real/lib/tone.ts` | 확실 | 경로가 있음 |
+| 67 | 부품 | `SHEET` | `web/src/real/lib/tone.ts` | 확실 | 정의가 한 곳 |
+| 67 | 부품 | `SEG` | `web/src/real/lib/tone.ts` | 확실 | 정의가 한 곳 |
+| 67 | 부품 | `PILL` | `web/src/real/lib/tone.ts` | 확실 | 정의가 한 곳 |
+| 67 | 부품 | `GOAL_TAG` | `web/src/real/lib/tone.ts` | 확실 | 정의가 한 곳 |
+| 67 | 부품 | `COUNT_TAG` | `web/src/real/lib/tone.ts` | 확실 | 정의가 한 곳 |
+| 68 | 부품 | `Note` | `web/src/real/parts.tsx` | 확실 | 정의가 한 곳 |
+| 68 | 부품 | `Warning` | `web/src/real/parts.tsx` | 확실 | 정의가 한 곳 |
+| 69 | 부품 | `Loading` | `web/src/real/parts.tsx` | 확실 | 정의가 한 곳 |
+| 69 | 부품 | `ErrorNote` | `web/src/real/parts.tsx` | 확실 | 정의가 한 곳 |
+| 70 | 부품 | `TextLink` | `service/apps/server/src/projects/folder/write-text.ts`, `web/src/real/parts.tsx` | 아마 | 정의가 여러 곳 |
+| 70 | 부품 | `web/src/real/screens.ts` | `web/src/real/screens.ts` | 확실 | 경로가 있음 |
+| 71 | 부품 | `formatCount` | `web/src/lib/format.ts` | 확실 | 정의가 한 곳 |
+| 71 | 부품 | `formatMinutes` | `web/src/lib/format.ts` | 확실 | 정의가 한 곳 |
+| 72 | 부품 | `sizeText` | `web/src/real/lib/text.ts` | 확실 | 정의가 한 곳 |
+| 72 | 부품 | `formatWhen` | `web/src/real/lib/text.ts` | 확실 | 정의가 한 곳 |
+| 72 | 부품 | `placeText` | `web/src/real/lib/text.ts` | 확실 | 정의가 한 곳 |
+| 73 | 부품 | `web/src/components/ui/` | `web/src/components/ui/` | 확실 | 폴더가 있음 |
+| 73 | 부품 | `Button` | `web/src/components/ui/button.tsx` | 확실 | 정의가 한 곳 |
+| 73 | 부품 | `Input` | `web/src/components/ui/input.tsx` | 확실 | 정의가 한 곳 |
+| 73 | 부품 | `Table` | `service/scripts/lib/guide/tables.ts` | 확실 | 정의가 한 곳 |
+| 73 | 부품 | `Tooltip` | `web/src/components/ui/tooltip.tsx` | 확실 | 정의가 한 곳 |
+| 73 | 부품 | `AlertDialog` | `web/src/components/ui/alert-dialog.tsx` | 확실 | 정의가 한 곳 |
+| 75 | 부품 | `TextLink` | `service/apps/server/src/projects/folder/write-text.ts`, `web/src/real/parts.tsx` | 아마 | 정의가 여러 곳 |
+| 76 | 부품 | `web/src/index.css` | `web/src/index.css` | 확실 | 경로가 있음 |
+| 81 | 모양 | `Section` | `service/apps/server/src/projects/sections/types.ts`, `web/src/real/parts.tsx` | 아마 | 정의가 여러 곳 |
+| 85 | 모양 | `SHEET` | `web/src/real/lib/tone.ts` | 확실 | 정의가 한 곳 |
+| 90 | 모양 | `web/src/index.css` | `web/src/index.css` | 확실 | 경로가 있음 |
+| 94 | 색 | `link` | `service/packages/store/src/schema.ts` | 아마 | 표의 이름과 같은 낱말 |
+| 94 | 색 | `web/src/index.css` | `web/src/index.css` | 확실 | 경로가 있음 |
+| 100 | 색 | `link` | `service/packages/store/src/schema.ts` | 아마 | 표의 이름과 같은 낱말 |
+| 100 | 색 | `LINK_TONE` | `web/src/real/lib/tone.ts` | 확실 | 정의가 한 곳 |
+| 104 | 색 | `ok` | `service/packages/core/src/result.ts` | 아마 | 함수의 이름과 같은 낱말 |
+| 105 | 색 | `head` | `service/scripts/lib/guide/repo.ts` | 아마 | 함수의 이름과 같은 낱말 |
+| 127 | 만든 뒤 점검표 | `web/src` | `web/src/` | 확실 | 폴더가 있음 |

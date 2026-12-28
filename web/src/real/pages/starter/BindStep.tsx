@@ -324,7 +324,7 @@ export function BindStep({
 
   const runList = run !== null && (
     <ol className="space-y-1 text-sm" data-testid="starter-run">
-      <li className="flex flex-wrap justify-between gap-2 rounded-md border px-3 py-1.5" data-state={run.created ? 'done' : run.phase === 'running' ? 'link' : 'failed'} data-testid="starter-run-create">
+      <li className="flex flex-wrap justify-between gap-2 rounded-md border bg-card px-3 py-1.5" data-state={run.created ? 'done' : run.phase === 'running' ? 'link' : 'failed'} data-testid="starter-run-create">
         <span>{STARTER.run.create}</span>
         <span className="text-muted-foreground">{run.created ? STARTER.run.created : run.phase === 'running' ? STARTER.run.creating : STARTER.run.rowFailed}</span>
       </li>
@@ -333,7 +333,7 @@ export function BindStep({
         return (
           <li
             key={keyOf(row)}
-            className="flex flex-wrap justify-between gap-2 rounded-md border px-3 py-1.5"
+            className="flex flex-wrap justify-between gap-2 rounded-md border bg-card px-3 py-1.5"
             data-state={view?.state ?? 'wait'}
             data-kind={row.kind}
             data-testid="starter-run-row"
@@ -382,7 +382,7 @@ export function BindStep({
           {...STEP_FOCUS}
           role="group"
           aria-label={STARTER.clash.title}
-          className="space-y-3 rounded-lg border p-3 text-sm outline-none"
+          className="space-y-3 rounded-lg border bg-card p-3 text-sm outline-none"
           data-testid="starter-clash-ask"
         >
           <p>{STARTER.clash.ask(existing.name)}</p>

@@ -96,7 +96,7 @@ describe('메뉴의 「시작하기」', () => {
     expect(links[1]?.getAttribute('href')).toBe('/starters')
     await waitFor(() => expect(links[1]).toHaveAttribute('aria-current', 'page'))
     expect(links[0]).not.toHaveAttribute('aria-current')
-    expect([...menu.querySelectorAll('p')].map((p) => p.textContent)).toEqual(['① 넣기', '② 찾기·보기', '③ 정리', '④ RAG 준비', '⑤ 연결·설정', '내 PC', '기록'])
+    expect(within(menu).getAllByTestId('real-menu-group').map((group) => group.textContent)).toEqual(['① 넣기', '② 찾기·보기', '③ 정리', '④ RAG 준비', '⑤ 연결·설정', '내 PC', '기록'])
   })
 })
 
@@ -198,7 +198,7 @@ describe('걸음 1 · 이름', () => {
     expect(cells.map((cell) => cell.getAttribute('data-state'))).toEqual(['now', 'plain', 'plain', 'plain'])
     expect(cells[0]).toHaveAttribute('aria-current', 'step')
     expect(cells[0]).toHaveTextContent('1 · 이름')
-    expect(cells[2]?.textContent).toBe('3 · 흩어진 것 찾기')
+    expect(cells[2]?.textContent).toBe('→3 · 흩어진 것 찾기')
     expect(band.textContent).not.toContain('(곧)')
     // 목록 항목에는 뜻이 없는 속성을 붙이지 않는다. 띠의 이름도 '네 걸음'이라고 하지 않는다.
     expect(cells[2]).not.toHaveAttribute('aria-disabled')

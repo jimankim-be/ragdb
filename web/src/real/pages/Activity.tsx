@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router'
 import { cn } from 'cn'
+import { SEG, SEG_ITEM, SEG_ON, SHEET } from '../lib/tone'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { formatCount } from '@/lib/format'
 import type { Activity as ActivityRow, ActivityActor, ActivityKind } from '@/model/activity'
@@ -37,8 +38,8 @@ function Tab({ active, onClick, children }: { active: boolean; onClick: () => vo
       aria-selected={active}
       onClick={onClick}
       className={cn(
-        'rounded-full border px-3 py-1 text-sm',
-        active ? 'border-primary font-semibold text-primary' : 'text-muted-foreground hover:bg-muted',
+        SEG_ITEM,
+        active && SEG_ON,
       )}
     >
       {children}
@@ -61,7 +62,7 @@ export function Activity() {
 
   return (
     <Page title="활동 기록" testId="real-activity">
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="보기">
+      <div className={SEG} role="tablist" aria-label="보기">
         <Tab active={view === 'activity'} onClick={() => go({})}>
           한 일
         </Tab>
@@ -110,35 +111,37 @@ function ActivityList({ onlyIngest, setOnlyIngest }: { onlyIngest: boolean; setO
           아직 한 일이 없습니다. <TextLink to={REAL_PATHS.drop}>넣기</TextLink>에서 자료를 넣으면 여기에 남습니다.
         </p>
       ) : (
-        <Table data-testid="activity-rows">
-          <TableHeader>
-            <TableRow>
-              <TableHead className="w-32">언제</TableHead>
-              <TableHead className="w-28">누가</TableHead>
-              <TableHead className="w-24">종류</TableHead>
-              <TableHead>무엇을</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.map((row: ActivityRow) => (
-              <TableRow key={row.id} data-testid={`activity-${row.id}`}>
-                <TableCell className="text-xs text-muted-foreground">{formatWhen(row.at)}</TableCell>
-                <TableCell>{who(row.actor)}</TableCell>
-                <TableCell>{KIND_LABEL[row.kind] ?? row.kind}</TableCell>
-                <TableCell className="whitespace-normal">
-                  <span className={cn(row.undone && 'text-muted-foreground line-through')}>{row.text}</span>
-                  {row.undone && <span className="ml-2 rounded border px-1 text-xs">되돌림</span>}
-                  {row.refs.batchId !== undefined && (
-                    <>
-                      {' — '}
-                      <TextLink to={batchPath(row.refs.batchId)}>영수증 보기</TextLink>
-                    </>
-                  )}
-                </TableCell>
+        <div className={SHEET}>
+          <Table data-testid="activity-rows">
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-32">언제</TableHead>
+                <TableHead className="w-28">누가</TableHead>
+                <TableHead className="w-24">종류</TableHead>
+                <TableHead className="min-w-56">무엇을</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
+            </TableHeader>
+            <TableBody>
+              {rows.map((row: ActivityRow) => (
+                <TableRow key={row.id} data-testid={`activity-${row.id}`}>
+                  <TableCell className="text-xs text-muted-foreground">{formatWhen(row.at)}</TableCell>
+                  <TableCell>{who(row.actor)}</TableCell>
+                  <TableCell>{KIND_LABEL[row.kind] ?? row.kind}</TableCell>
+                  <TableCell className="whitespace-normal">
+                    <span className={cn(row.undone && 'text-muted-foreground line-through')}>{row.text}</span>
+                    {row.undone && <span className="ml-2 rounded border px-1 text-xs">되돌림</span>}
+                    {row.refs.batchId !== undefined && (
+                      <>
+                        {' — '}
+                        <TextLink to={batchPath(row.refs.batchId)}>영수증 보기</TextLink>
+                      </>
+                    )}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
         </Table>
+        </div>
       )}
       <Note>넣은 것을 되돌리려면 그 줄의 '영수증 보기'로 들어가 '이 묶음 되돌리기'를 누릅니다.</Note>
     </div>
@@ -160,40 +163,42 @@ function BatchList() {
   }
   return (
     <div className="space-y-3">
-      <Table data-testid="batch-rows">
-        <TableHeader>
-          <TableRow>
-            <TableHead className="w-20">묶음</TableHead>
-            <TableHead>넣은 것</TableHead>
-            <TableHead className="w-32">언제</TableHead>
-            <TableHead className="w-20">상태</TableHead>
-            <TableHead className="w-20 text-right">훑음</TableHead>
-            <TableHead className="w-28 text-right">새로 받음</TableHead>
-            <TableHead className="w-24 text-right">받지 않음</TableHead>
-            <TableHead className="w-24" />
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {rows.map((batch) => (
-            <TableRow key={batch.id} data-testid={`batch-row-${batch.id}`}>
-              <TableCell>#{batch.no}</TableCell>
-              <TableCell className="whitespace-normal break-all">{batch.label}</TableCell>
-              <TableCell className="text-xs text-muted-foreground">{formatWhen(batch.startedAt)}</TableCell>
-              <TableCell>{BATCH_STATUS[batch.status] ?? batch.status}</TableCell>
-              <TableCell className="text-right">{formatCount(batch.receipt.scanned)}</TableCell>
-              <TableCell className="text-right">
-                {formatCount(batch.receipt.received - batch.receipt.alreadyHad)}
-              </TableCell>
-              <TableCell className="text-right">{formatCount(batch.receipt.notReceived)}</TableCell>
-              <TableCell>
-                <TextLink to={batchPath(batch.id)}>
-                  {batch.status === 'done' || batch.status === 'reverted' ? '영수증' : '진행 보기'}
-                </TextLink>
-              </TableCell>
+      <div className={SHEET}>
+        <Table data-testid="batch-rows">
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-20">묶음</TableHead>
+              <TableHead>넣은 것</TableHead>
+              <TableHead className="w-32">언제</TableHead>
+              <TableHead className="w-20">상태</TableHead>
+              <TableHead className="w-20 text-right">훑음</TableHead>
+              <TableHead className="w-28 text-right">새로 받음</TableHead>
+              <TableHead className="w-24 text-right">받지 않음</TableHead>
+              <TableHead className="w-24" />
             </TableRow>
-          ))}
-        </TableBody>
+          </TableHeader>
+          <TableBody>
+            {rows.map((batch) => (
+              <TableRow key={batch.id} data-testid={`batch-row-${batch.id}`}>
+                <TableCell>#{batch.no}</TableCell>
+                <TableCell className="whitespace-normal break-all">{batch.label}</TableCell>
+                <TableCell className="text-xs text-muted-foreground">{formatWhen(batch.startedAt)}</TableCell>
+                <TableCell>{BATCH_STATUS[batch.status] ?? batch.status}</TableCell>
+                <TableCell className="text-right">{formatCount(batch.receipt.scanned)}</TableCell>
+                <TableCell className="text-right">
+                  {formatCount(batch.receipt.received - batch.receipt.alreadyHad)}
+                </TableCell>
+                <TableCell className="text-right">{formatCount(batch.receipt.notReceived)}</TableCell>
+                <TableCell>
+                  <TextLink to={batchPath(batch.id)}>
+                    {batch.status === 'done' || batch.status === 'reverted' ? '영수증' : '진행 보기'}
+                  </TextLink>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
       </Table>
+      </div>
       <Note>영수증 화면에서 그 묶음을 되돌릴 수 있습니다. 원본 파일은 건드리지 않습니다.</Note>
     </div>
   )

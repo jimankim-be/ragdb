@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { cn } from 'cn'
+import { GOAL_TAG, PILL, PILL_NOW } from '../lib/tone'
 import { REAL_PATHS } from '../screens'
 import type { PlaceState } from './checks'
 import { PlainLink, PrimaryLink } from './links'
-import { DONE_MARK, LLM_FREE, MAP, NEEDS_DATA, NUMBER_MARKS, PLACES, type PlaceText } from './text'
+import { DONE_MARK, EFFECT_LEAD, LLM_FREE, MAP, NEEDS_DATA, NUMBER_MARKS, PLACES, type PlaceText } from './text'
 import type { Guide } from './useGuide'
 
-const smallButton = 'text-xs text-primary underline-offset-4 hover:underline'
+const smallButton = 'text-xs text-link underline underline-offset-3 hover:decoration-2'
 
 type CellState = 'done' | 'now' | 'next' | 'closed'
 
@@ -24,12 +25,12 @@ function PlaceCell({ place, mark, state, cell }: { place: PlaceText; mark: strin
       data-place={place.key}
       data-state={cell}
       aria-current={cell === 'now' ? 'step' : undefined}
-      className={cn('flex flex-col gap-1.5 rounded-md border p-3 text-sm', cell === 'now' && 'border-primary', muted && 'text-muted-foreground')}
+      className={cn('flex flex-col gap-1.5 rounded-md border bg-card p-3 text-sm', cell === 'now' && 'border-pill', muted && 'text-muted-foreground')}
     >
       <p className="font-semibold">
         {mark} {place.name}
         {cell === 'now' && (
-          <span className="ml-2 rounded bg-primary px-1.5 py-0.5 text-[0.7rem] font-medium text-primary-foreground">{MAP.now}</span>
+          <span className="ml-2 rounded-full bg-pill px-2 py-0.5 text-[0.7rem] font-bold text-pill-foreground">{MAP.now}</span>
         )}
       </p>
       <p className="text-xs">{place.effect}</p>
@@ -110,57 +111,71 @@ export function PathMap({ guide }: { guide: Guide }) {
   if (mode === 'line') {
     const count = MAP.count(states.doneCount)
     return (
-      <section
-        ref={box}
-        tabIndex={-1}
-        className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border px-4 py-3 text-sm outline-none"
-        data-testid="home-guide"
-        data-view="line"
-        aria-label={MAP.title}
-      >
-        <h2 className="text-sm font-semibold">{MAP.title}</h2>
-        {guide.loading ? (
-          <span className="text-muted-foreground">{MAP.loading}</span>
-        ) : (
-          <>
-            <span className="flex gap-1" aria-hidden="true" data-testid="guide-dots">
-              {states.places.map((state) => (
-                <span
-                  key={state.key}
-                  data-on={state.done}
-                  className={cn('size-2.5 rounded-full border border-primary', state.done && 'bg-primary')}
-                />
-              ))}
-            </span>
-            <span data-testid="guide-line">
-              {count}
+      <section ref={box} tabIndex={-1} className="space-y-3 rounded-xl border bg-card p-4 outline-none" data-testid="home-guide" data-view="line" aria-label={MAP.title}>
+        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+          <h2 className="sr-only">{MAP.title}</h2>
+          {guide.loading ? (
+            <span className="text-sm text-muted-foreground">{MAP.loading}</span>
+          ) : (
+            <ol className="flex flex-wrap items-center gap-1.5" data-testid="guide-dots">
+              {states.places.map((state, index) => {
+                const place = PLACES[index]!
+                return (
+                  <li key={state.key} data-on={state.done} aria-current={place === now ? 'step' : undefined} className="flex items-center gap-1.5">
+                    {index > 0 && (
+                      <span aria-hidden="true" className="text-sm text-muted-foreground">
+                        →
+                      </span>
+                    )}
+                    <span className={cn(PILL, place === now && PILL_NOW)}>
+                      {NUMBER_MARKS[index]} {place.name}
+                      {state.done && (
+                        <>
+                          <span aria-hidden="true" className="text-ok">
+                            {DONE_MARK}
+                          </span>
+                          <span className="sr-only">{MAP.passed}</span>
+                        </>
+                      )}
+                    </span>
+                  </li>
+                )
+              })}
+            </ol>
+          )}
+          <span className="ml-auto flex gap-3">
+            <button type="button" className={smallButton} onClick={guide.open}>
+              {MAP.open}
+            </button>
+            <button type="button" className={smallButton} onClick={guide.dismiss}>
+              {MAP.dismiss}
+            </button>
+          </span>
+        </div>
+        {!guide.loading && (
+          <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
+            <div className="min-w-0 flex-1 basis-64" data-testid="guide-line">
               {now !== undefined && (
                 <>
-                  {count !== '' && ' · '}
-                  {MAP.next}{' '}
-                  <strong>
-                    {NUMBER_MARKS[PLACES.indexOf(now)]} {now.name}
-                  </strong>{' '}
-                  — {now.effect}
+                  <p className={GOAL_TAG}>{MAP.goal}</p>
+                  <p className="text-lg leading-snug font-bold">{now.name}</p>
                 </>
               )}
-            </span>
+              <p className="text-sm text-muted-foreground">
+                {[now === undefined ? '' : now.effect.replace(/^하면/, EFFECT_LEAD), count].filter((part) => part !== '').join(' · ')}
+              </p>
+              <div aria-hidden="true" className="mt-2 h-2 overflow-hidden rounded-full bg-track">
+                <div className="h-full rounded-full bg-ok" style={{ width: `${(states.doneCount / PLACES.length) * 100}%` }} />
+              </div>
+              <Unknown guide={guide} />
+            </div>
             {now !== undefined && (
               <PrimaryLink to={now.to} testId="guide-primary">
                 {now.action}
               </PrimaryLink>
             )}
-            <Unknown guide={guide} />
-          </>
+          </div>
         )}
-        <span className="ml-auto flex gap-3">
-          <button type="button" className={smallButton} onClick={guide.open}>
-            {MAP.open}
-          </button>
-          <button type="button" className={smallButton} onClick={guide.dismiss}>
-            {MAP.dismiss}
-          </button>
-        </span>
       </section>
     )
   }
@@ -169,13 +184,13 @@ export function PathMap({ guide }: { guide: Guide }) {
     <section
       ref={box}
       tabIndex={-1}
-      className="space-y-3 rounded-lg border p-4 outline-none"
+      className="space-y-3 rounded-xl border bg-card p-4 outline-none"
       data-testid="home-guide"
       data-view="open"
       aria-label={MAP.title}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-sm font-semibold">{MAP.title}</h2>
+        <h2 className="text-[0.9375rem] font-bold">{MAP.title}</h2>
         <span className="flex gap-3">
           {hasData ? (
             <>

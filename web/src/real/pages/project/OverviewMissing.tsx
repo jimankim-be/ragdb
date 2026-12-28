@@ -1,19 +1,17 @@
 import { useId, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { formatCount } from '@/lib/format'
-import type { DocKindKey, OverviewDocs } from '../../api/project-docs'
+import type { DocKindKey } from '../../api/project-docs'
 import { useProjectMissing, type ProjectMissing, type ProjectMissingList, type ProjectMissingRow } from '../../api/projects'
 import { LINK_TONE } from '../../lib/tone'
 import { ErrorNote, Loading, Note, TextLink } from '../../parts'
 import { OVERVIEW } from '../../project/overview-text'
-import { itemPath, projectPath } from '../../screens'
-import { docsLink } from './docs-link'
+import { itemPath } from '../../screens'
+import { emptyText, missingListOf, missingRepoPath, missingToggleId, missingWhat, type EmptyKind } from './missing'
 import { CELL_LINK, FIRST, TodoGroup, TodoRest, TodoRow, TodoWide } from './OverviewTable'
 
 const T = OVERVIEW.missing
 const E = OVERVIEW.empty
-
-export type EmptyKind = OverviewDocs['empty'][number]
 
 /**
  * 빠진 것 — 코드에는 있는데 문서에 없는 것과, 그 뒤에 하나는 있어야 하는데 빈 갈래.
@@ -26,6 +24,8 @@ export function MissingGroup({
   viewing,
   busy,
   onNotNeeded,
+  opened,
+  onOpen,
 }: {
   projectId: string
   /** 세지 않는 프로젝트면 null */
@@ -35,6 +35,9 @@ export function MissingGroup({
   /** [필요 없음]을 보내는 중 */
   busy: boolean
   onNotNeeded: (kind: DocKindKey, label: string) => void
+  /** 목록을 펼친 줄 */
+  opened: ReadonlySet<ProjectMissingList>
+  onOpen: (kind: ProjectMissingList, open: boolean) => void
 }) {
   const [open, setOpen] = useState(false)
   const emptyRows = empty.map((one) => <EmptyRow key={`empty:${one.kind}`} projectId={projectId} empty={one} busy={busy} onNotNeeded={onNotNeeded} />)
@@ -56,7 +59,7 @@ export function MissingGroup({
   return (
     <TodoGroup name={OVERVIEW.table.missing} n={total} testId="project-missing">
       {rows.map((row) => (
-        <MissingRow key={`${row.kind}:${row.repoId ?? ''}`} projectId={projectId} row={row} viewing={viewing} />
+        <MissingRow key={`${row.kind}:${row.repoId ?? ''}`} projectId={projectId} row={row} viewing={viewing} opened={opened} onOpen={onOpen} />
       ))}
       {open && found > rows.length && (
         <TodoWide>
@@ -72,17 +75,7 @@ export function MissingGroup({
 /** 빈 갈래 하나. 나누지 않았을 뿐일 수 있으면 '없음'이라 하지 않고 고르러 가는 길을 준다 */
 function EmptyRow({ projectId, empty, busy, onNotNeeded }: { projectId: string; empty: EmptyKind; busy: boolean; onNotNeeded: (kind: DocKindKey, label: string) => void }) {
   const { kind, label, why } = empty
-  const what = why === 'unsorted' ? E.unsorted(label) : E.none(label)
-  const reason =
-    why === 'waiting'
-      ? E.waitingWhy(label, formatCount(empty.waiting))
-      : why === 'unsorted'
-        ? E.unsortedWhy(formatCount(empty.unsorted))
-        : why === 'gone'
-          ? E.goneWhy
-          : E.noneWhy(kind)
-  const go = why === 'waiting' ? E.answer : E.pick
-  const to = docsLink(projectId, why === 'waiting' ? kind : why === 'unsorted' ? 'none' : undefined)
+  const { what, reason, go, to } = emptyText(projectId, empty)
   return (
     <TodoRow
       testId="project-empty-kind"
@@ -105,8 +98,32 @@ function EmptyRow({ projectId, empty, busy, onNotNeeded }: { projectId: string; 
   )
 }
 
-function MissingRow({ projectId, row, viewing }: { projectId: string; row: ProjectMissingRow; viewing: boolean }) {
-  const [open, setOpen] = useState(false)
+/** 빠진 것 한 줄의 까닭 */
+export function MissingWhy({ row }: { row: ProjectMissingRow }) {
+  if (row.kind === 'repo') return T.repoWhy
+  if (row.kind === 'apis-none') return T.apisNoneWhy(formatCount(row.count))
+  return (
+    <>
+      {T.inCode}
+      <Name>{row.name}</Name>
+      {row.count > 1 && T.besides(formatCount(row.count - 1))}
+    </>
+  )
+}
+
+function MissingRow({
+  projectId,
+  row,
+  viewing,
+  opened,
+  onOpen,
+}: {
+  projectId: string
+  row: ProjectMissingRow
+  viewing: boolean
+  opened: ReadonlySet<ProjectMissingList>
+  onOpen: (kind: ProjectMissingList, open: boolean) => void
+}) {
   const listId = useId()
 
   if (row.kind === 'repo') {
@@ -119,10 +136,10 @@ function MissingRow({ projectId, row, viewing }: { projectId: string; row: Proje
             {T.repoAfter}
           </>
         }
-        why={T.repoWhy}
+        why={<MissingWhy row={row} />}
         act={
           row.repoId !== null && (
-            <TextLink to={`${projectPath(projectId, 'repos')}?repo=${encodeURIComponent(row.repoId)}`} label={T.label(row.name, T.repo)} className={LINK_TONE}>
+            <TextLink to={missingRepoPath(projectId, row.repoId)} label={T.label(row.name, T.repo)} className={LINK_TONE}>
               {T.repo}
             </TextLink>
           )
@@ -131,27 +148,18 @@ function MissingRow({ projectId, row, viewing }: { projectId: string; row: Proje
     )
   }
 
-  const kind: ProjectMissingList = row.kind === 'envs' ? 'envs' : 'apis'
-  const what = row.kind === 'apis-none' ? T.apisNone : row.kind === 'envs' ? T.envs(formatCount(row.count)) : T.apis(formatCount(row.count))
+  const kind = missingListOf(row)
+  const open = opened.has(kind)
+  const what = missingWhat(row)
   const text = open ? T.hide : T.list
   return (
     <>
       <TodoRow
         testId="project-missing-row"
         what={what}
-        why={
-          row.kind === 'apis-none' ? (
-            T.apisNoneWhy(formatCount(row.count))
-          ) : (
-            <>
-              {T.inCode}
-              <Name>{row.name}</Name>
-              {row.count > 1 && T.besides(formatCount(row.count - 1))}
-            </>
-          )
-        }
+        why={<MissingWhy row={row} />}
         act={
-          <Button type="button" variant="link" size="sm" className={CELL_LINK} aria-expanded={open} aria-controls={open ? listId : undefined} aria-label={T.label(what, text)} onClick={() => setOpen(!open)}>
+          <Button id={missingToggleId(kind)} type="button" variant="link" size="sm" className={CELL_LINK} aria-expanded={open} aria-controls={open ? listId : undefined} aria-label={T.label(what, text)} onClick={() => onOpen(kind, !open)}>
             {text}
           </Button>
         }

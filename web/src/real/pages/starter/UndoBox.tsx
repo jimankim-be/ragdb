@@ -107,7 +107,7 @@ export function UndoBox({
       tabIndex={-1}
       role="group"
       aria-label={STARTER.undo.title}
-      className="w-full space-y-3 rounded-lg border p-3 text-sm outline-none"
+      className="w-full space-y-3 rounded-lg border bg-card p-3 text-sm outline-none"
       data-testid="starter-undo-ask"
     >
       {phase === 'failed' && (

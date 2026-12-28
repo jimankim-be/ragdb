@@ -25,7 +25,7 @@ export function SurveyPicker({ surveyId, onStart, onClose }: { surveyId: string 
   const shown = data?.path ?? null
 
   return (
-    <section className="space-y-3 rounded-lg border p-3 text-sm" aria-label={T.title} data-testid="starter-survey">
+    <section className="space-y-3 rounded-lg border bg-card p-3 text-sm" aria-label={T.title} data-testid="starter-survey">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-semibold">{T.title}</h3>
         <Button type="button" variant="ghost" size="sm" onClick={onClose}>

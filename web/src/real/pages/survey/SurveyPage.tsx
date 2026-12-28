@@ -25,7 +25,7 @@ function Frame({ title, band, children }: { title: string; band?: React.ReactNod
       <p className="text-xs text-muted-foreground">
         <TextLink to={REAL_PATHS.drop}>넣기</TextLink> › 살펴보기
       </p>
-      <h1 className="text-xl font-semibold">{title}</h1>
+      <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
       {band}
       {children}
     </div>
@@ -82,7 +82,7 @@ function NotDone({ state }: { state: SurveyState }) {
     >
       <p className="text-xs break-all text-muted-foreground">{state.place.path}</p>
       <div
-        className="space-y-2 rounded-lg border p-4 text-sm"
+        className="space-y-2 rounded-lg border bg-card p-4 text-sm"
         role="status"
         data-testid="survey-progress"
         data-status={state.status}
@@ -232,7 +232,7 @@ function Done({ state, leftOnly }: { state: SurveyState; leftOnly: boolean }) {
       )}
 
       {tidy ? (
-        <div className="space-y-2 rounded-lg border p-4" data-testid="survey-verdict" data-verdict={result.verdict}>
+        <div className="space-y-2 rounded-lg border bg-card p-4" data-testid="survey-verdict" data-verdict={result.verdict}>
           <p className="text-sm" data-testid="survey-tidy">
             <strong>
               {onlyRepos
@@ -271,7 +271,7 @@ function Done({ state, leftOnly }: { state: SurveyState; leftOnly: boolean }) {
                 type="button"
                 aria-expanded={showBundles}
                 onClick={() => setShowBundles((value) => !value)}
-                className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+                className="text-sm font-medium text-link underline underline-offset-3 hover:decoration-2"
                 data-testid="survey-show-bundles"
               >
                 {showBundles ? '가려 받기 접기 ▾' : '가려 받기로 보기 ▸'}
@@ -327,7 +327,7 @@ function Done({ state, leftOnly }: { state: SurveyState; leftOnly: boolean }) {
       {!tidy && canWhole && (
         <div className="text-sm">
           {askWhole ? (
-            <div className="space-y-2 rounded-lg border p-3" role="group" aria-label="통째로 받기 확인">
+            <div className="space-y-2 rounded-lg border bg-card p-3" role="group" aria-label="통째로 받기 확인">
               <p data-testid="survey-whole-warning" data-held={heldCount} data-personal={personalCount}>
                 가리지 않고 이 폴더를 통째로 받습니다. 두는 것으로 나눈 것
                 {heldCount > 0 && (

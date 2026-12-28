@@ -59,7 +59,7 @@ export function Datasets() {
           ) : (
             <ul className="space-y-3">
               {datasets.map((dataset) => (
-                <li key={dataset.id} className="space-y-1 rounded-lg border p-4" data-testid="dataset-card">
+                <li key={dataset.id} className="space-y-1 rounded-lg border bg-card p-4" data-testid="dataset-card">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <TextLink to={datasetPath(dataset.id)} className="text-base">
                       {dataset.name}

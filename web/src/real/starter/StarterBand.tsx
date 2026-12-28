@@ -1,4 +1,5 @@
 import { cn } from 'cn'
+import { PILL, PILL_NOW } from '../lib/tone'
 import { DONE_MARK } from '../guide/text'
 import { FRAME } from './frame-text'
 import { STARTER } from './text'
@@ -22,7 +23,7 @@ export function StarterBand({
   answers?: { 1?: string; 2?: string; 3?: string }
 }) {
   return (
-    <ol className="grid grid-cols-2 gap-y-2 text-sm lg:grid-cols-4" data-testid="starter-steps" aria-label={STARTER.frame.bandLabel}>
+    <ol className="flex flex-wrap items-center gap-1.5 text-sm" data-testid="starter-steps" aria-label={STARTER.frame.bandLabel}>
       {STARTER.frame.steps.map((name, index) => {
         const number = index + 1
         const state = number === now ? 'now' : done.includes(number as StarterStepNumber) ? 'done' : 'plain'
@@ -32,24 +33,26 @@ export function StarterBand({
             key={name}
             data-state={state}
             aria-current={state === 'now' ? 'step' : undefined}
-            className={cn(
-              'flex min-w-0 items-center justify-center gap-1 border-b-[3px] px-2 pb-2',
-              state === 'now' && 'border-sky-600 font-semibold',
-              state === 'done' && 'border-emerald-600',
-              state === 'plain' && 'border-border text-muted-foreground',
-            )}
+            className="flex max-w-full min-w-0 items-center gap-1.5"
           >
-            <span className="truncate" title={state === 'done' ? answer : undefined}>
+            {index > 0 && (
+              <span aria-hidden="true" className="text-muted-foreground">
+                →
+              </span>
+            )}
+            <span className={cn(PILL, 'min-w-0', state === 'now' && PILL_NOW)}>
+            <span className="max-w-72 truncate" title={state === 'done' ? answer : undefined}>
               {number} · {name}
               {state === 'now' && number === 2 && ` — ${FRAME.bandNow}`}
               {state === 'done' && answer !== undefined && ` — ${answer}`}
             </span>
             {state === 'done' && (
               <>
-                <span aria-hidden="true">{DONE_MARK}</span>
+                <span aria-hidden="true" className="text-ok">{DONE_MARK}</span>
                 <span className="sr-only">{STARTER.frame.doneSpoken}</span>
               </>
             )}
+            </span>
           </li>
         )
       })}

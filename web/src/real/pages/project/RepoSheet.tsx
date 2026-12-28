@@ -46,7 +46,7 @@ export function RepoSheet({
   const names = useProjectRepoNames(detail.project.id, fact === undefined || gone ? null : repo.id)
   const ready = names.data?.state === 'ready'
   return (
-    <section ref={box} className="min-w-0 flex-1 space-y-3" aria-label={name} data-testid="project-repo-sheet" data-id={repo.id}>
+    <section ref={box} className="min-w-0 flex-1 space-y-3 rounded-xl border bg-card p-4" aria-label={name} data-testid="project-repo-sheet" data-id={repo.id}>
       <div className="flex flex-wrap items-baseline gap-x-3">
         <h2 className="text-base font-semibold break-all">{name}</h2>
         {fact !== undefined && <span className="text-sm break-all text-muted-foreground">{fact.remoteUrl ?? `${T.remote} ${T.noRemote}`}</span>}

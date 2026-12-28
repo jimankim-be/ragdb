@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router'
 import { cn } from 'cn'
+import { SEG, SEG_ITEM, SEG_ON } from '../lib/tone'
 import { formatCount } from '@/lib/format'
 import { useLibraryDuplicates, type Confidence, type IdenticalGroup, type VersionChainGuess } from '../api/library'
 import { sizeText } from '../lib/text'
@@ -48,7 +49,7 @@ export function Duplicates() {
 
   return (
     <Page title="중복·버전" testId="real-duplicates">
-      <div className="flex gap-1 border-b" role="tablist" aria-label="묶음의 종류">
+      <div className={SEG} role="tablist" aria-label="묶음의 종류">
         {tabs.map((one) => (
           <button
             key={one.key}
@@ -57,8 +58,8 @@ export function Duplicates() {
             aria-selected={tab === one.key}
             onClick={() => setParams(one.key === 'identical' ? {} : { tab: one.key })}
             className={cn(
-              '-mb-px border-b-2 px-3 py-2 text-sm',
-              tab === one.key ? 'border-primary font-medium' : 'border-transparent text-muted-foreground hover:text-foreground',
+              SEG_ITEM,
+              tab === one.key && SEG_ON,
             )}
           >
             {one.label}
@@ -138,7 +139,7 @@ export function Duplicates() {
 
 function IdenticalCard({ group }: { group: IdenticalGroup }) {
   return (
-    <li className="space-y-2 rounded-lg border p-3" data-testid="dup-group">
+    <li className="space-y-2 rounded-lg border bg-card p-3" data-testid="dup-group">
       <p className="text-sm font-medium">
         {group.places[0]?.name ?? ''}{' '}
         <span className="font-normal text-muted-foreground">
@@ -166,7 +167,7 @@ function IdenticalCard({ group }: { group: IdenticalGroup }) {
 /** 버전 묶음 하나. 자료 상세의 계보에서도 쓴다 */
 export function ChainCard({ chain, currentItemId }: { chain: VersionChainGuess; currentItemId?: string }) {
   return (
-    <li className="list-none space-y-2 rounded-lg border p-3" data-testid="version-chain">
+    <li className="list-none space-y-2 rounded-lg border bg-card p-3" data-testid="version-chain">
       <p className="text-sm font-medium">
         {chain.title}
         {chain.extension !== '' && `.${chain.extension}`}{' '}

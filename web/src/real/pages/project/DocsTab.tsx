@@ -145,14 +145,14 @@ function Side({
   ]
   return (
     <>
-      <nav aria-label={T.nav} className="hidden xl:block" data-testid="docs-nav">
-        <ul className="divide-y text-sm">
+      <nav aria-label={T.nav} className="hidden overflow-hidden rounded-xl border bg-card p-1.5 xl:block" data-testid="docs-nav">
+        <ul className="text-sm">
           {rows.map((row) => (
             <li key={row.key}>
               <Link
                 to={docsPath(projectId, row.key)}
                 aria-current={row.key === kind ? 'page' : undefined}
-                className={cn('flex justify-between gap-2 px-2 py-2 hover:bg-muted/50', row.key === kind && 'font-semibold shadow-[inset_3px_0_0_var(--color-sky-600)]')}
+                className={cn('flex justify-between gap-2 rounded-lg px-2.5 py-1.5 hover:bg-muted/50', row.key === kind && 'bg-accent font-bold text-link hover:bg-accent')}
               >
                 <span className="min-w-0 break-words">{row.text}</span>
                 <span className="font-normal text-muted-foreground tabular-nums">{formatCount(row.count)}</span>

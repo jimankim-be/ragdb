@@ -46,7 +46,7 @@ export function DetachSource({ source, onDone }: { source: SourceView; onDone: (
   }
 
   return (
-    <div className="w-full space-y-2 rounded-lg border p-3" data-testid={`detach-${source.id}`}>
+    <div className="w-full space-y-2 rounded-lg border bg-card p-3" data-testid={`detach-${source.id}`}>
       {plan.isPending ? (
         <Loading text="이 경로로 받은 자료를 세는 중…" />
       ) : plan.isError ? (
@@ -66,7 +66,7 @@ export function DetachSource({ source, onDone }: { source: SourceView; onDone: (
             이 경로로 받은 자료가 {formatCount(plan.data.items)}건 있습니다. 자료는 어떻게 할까요?
           </p>
           <div className="grid gap-2 sm:grid-cols-2">
-            <div className="space-y-1 rounded-md border p-3">
+            <div className="space-y-1 rounded-md border bg-card p-3">
               <Button variant="outline" size="sm" disabled={detach.isPending} onClick={() => run('keep')}>
                 자료는 남기고 경로만 떼기
               </Button>
@@ -75,7 +75,7 @@ export function DetachSource({ source, onDone }: { source: SourceView; onDone: (
                 않습니다.
               </p>
             </div>
-            <div className="space-y-1 rounded-md border p-3">
+            <div className="space-y-1 rounded-md border bg-card p-3">
               <Button variant="destructive" size="sm" disabled={detach.isPending} onClick={() => run('remove')}>
                 자료도 함께 빼기
               </Button>

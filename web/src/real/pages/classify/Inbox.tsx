@@ -175,7 +175,7 @@ export function Inbox() {
     return (
       <Page title="질문함" testId="real-inbox">
         {settling ? (
-          <p className="rounded-lg border px-3 py-2 text-sm" role="status" data-testid="classify-running">
+          <p className="rounded-lg border bg-card px-3 py-2 text-sm" role="status" data-testid="classify-running">
             {classifyingText(auto)}
           </p>
         ) : (
@@ -224,14 +224,14 @@ export function Inbox() {
         그대로 있고 찾기에 나옵니다. 소스 코드와 설정 파일은 묻지 않습니다.
       </Note>
       {auto.result !== null && (
-        <p className="rounded-lg border px-3 py-2 text-sm" role="status" data-testid="classify-redone">
+        <p className="rounded-lg border bg-card px-3 py-2 text-sm" role="status" data-testid="classify-redone">
           {reclassifiedText(auto.result)}
         </p>
       )}
       {auto.error !== null && <ErrorNote error={auto.error} />}
 
       {last !== null && (
-        <p className="rounded-lg border px-3 py-2 text-sm" role="status" data-testid="inbox-done">
+        <p className="rounded-lg border bg-card px-3 py-2 text-sm" role="status" data-testid="inbox-done">
           {last.text}{' '}
           {last.undoable && (
             <button

@@ -21,12 +21,12 @@ export function LeftList() {
       ) : list.isError ? (
         <ErrorNote error={list.error} />
       ) : list.data.surveys.length === 0 ? (
-        <p className="rounded-lg border px-3 py-2 text-sm" data-testid="left-empty">
+        <p className="rounded-lg border bg-card px-3 py-2 text-sm" data-testid="left-empty">
           둔 것이 없습니다. <TextLink to={REAL_PATHS.drop}>넣기</TextLink>에서 폴더를 살펴보면, 받지 않은 것이 여기에
           남습니다.
         </p>
       ) : (
-        <ul className="divide-y rounded-lg border">
+        <ul className="divide-y rounded-lg border bg-card">
           {list.data.surveys.map((row) => (
             <li
               key={row.surveyId}
@@ -54,7 +54,7 @@ export function LeftList() {
                 </span>
                 <Link
                   to={surveyPath(row.surveyId, { left: true })}
-                  className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+                  className="text-sm font-medium text-link underline underline-offset-3 hover:decoration-2"
                   data-testid="left-open"
                 >
                   열어서 골라 받기
